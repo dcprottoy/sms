@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ফি আদায় — এডুপ্রাইম অ্যাডমিন</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <style>
+    .student-search-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(13,27,42,0.05);
+      border: 1px solid #e8eef8;
+      overflow: hidden;
+    }
+    .student-search-header {
+      background: linear-gradient(135deg, #0a1628 0%, #1a3a6e 100%);
+      padding: 1rem 1.5rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .student-search-header i { font-size: 1.1rem; color: #ffc107; }
+    .student-profile-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(13,27,42,0.05);
+      border: 1px solid #e8eef8;
+      overflow: hidden;
+    }
+    .student-profile-header {
+      background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+      padding: 1.5rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .student-avatar {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.3);
+      object-fit: cover;
+    }
+    .student-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      padding: 1.25rem;
+    }
+    .student-info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .student-info-item i { color: var(--primary); font-size: 0.9rem; }
+    .student-info-item .info-label { font-size: 0.72rem; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; }
+    .student-info-item .info-value { font-weight: 600; font-size: 0.88rem; }
+
+    .payment-form-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(13,27,42,0.05);
+      border: 1px solid #e8eef8;
+      overflow: hidden;
+    }
+    .payment-form-header {
+      background: linear-gradient(135deg, #198754 0%, #157347 100%);
+      padding: 1rem 1.5rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .payment-form-header i { font-size: 1.1rem; color: #ffc107; }
+
+    .outstanding-fee-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e8eef8;
+      border-radius: 0.5rem;
+      margin-bottom: 0.5rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .outstanding-fee-item:hover { border-color: var(--primary); background: #f8f9ff; }
+    .outstanding-fee-item.selected { border-color: var(--primary); background: #eef3ff; box-shadow: 0 0 0 2px rgba(13,110,253,0.15); }
+    .outstanding-fee-item.paid { opacity: 0.5; cursor: default; }
+
+    .receipt-card {
+      background: #fff;
+      border: 2px dashed #dee2e6;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .receipt-card .receipt-header {
+      text-align: center;
+      border-bottom: 2px solid #0a1628;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+    .receipt-card .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.35rem 0;
+      border-bottom: 1px dotted #dee2e6;
+      font-size: 0.88rem;
+    }
+    .receipt-card .receipt-row:last-child { border-bottom: none; }
+    .receipt-card .receipt-total {
+      border-top: 2px solid #0a1628;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .payment-history-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #f0f4fb;
+    }
+    .payment-history-item:last-child { border-bottom: none; }
+    .payment-history-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .no-student-placeholder {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #6c757d;
+    }
+    .no-student-placeholder i { font-size: 4rem; opacity: 0.15; margin-bottom: 1rem; display: block; }
+
+    .method-icon {
+      width: 36px; height: 36px;
+      border-radius: 0.5rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      .receipt-card { border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+<div class="sidebar-overlay"></div>
+<div class="dash-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+      <div class="logo-text"><h6>এডুপ্রাইম</h6><small>অ্যাডমিন প্যানেল</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">প্রধান মেনু</div>
+      <a href="index.html" class="nav-item-dash" data-page="index.html"><span class="nav-icon"><i class="bi bi-grid-fill"></i></span><span class="nav-label">ড্যাশবোর্ড</span></a>
+      <a href="students.html" class="nav-item-dash" data-page="students.html"><span class="nav-icon"><i class="bi bi-people-fill"></i></span><span class="nav-label">শিক্ষার্থী</span><span class="nav-badge">১২৪</span></a>
+      <a href="classes.html" class="nav-item-dash" data-page="classes.html"><span class="nav-icon"><i class="bi bi-journal-bookmark-fill"></i></span><span class="nav-label">শ্রেণি ব্যবস্থাপনা</span></a>
+      <a href="notices.html" class="nav-item-dash" data-page="notices.html"><span class="nav-icon"><i class="bi bi-bell-fill"></i></span><span class="nav-label">নোটিশ বোর্ড</span><span class="nav-badge">৬</span></a>
+      <div class="sidebar-section-title">একাডেমিক</div>
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-person-badge-fill"></i></span>
+        <span class="nav-label">শিক্ষকমণ্ডলী</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="teachers.html" class="nav-sub-item" data-page="teachers.html"><span class="sub-dot"></span>সকল শিক্ষক</a>
+        <a href="teachers.html#add" class="nav-sub-item" data-page="teachers-add.html"><span class="sub-dot"></span>নতুন শিক্ষক যোগ</a>
+        <a href="teachers.html#departments" class="nav-sub-item" data-page="teachers-dept.html"><span class="sub-dot"></span>বিভাগ অনুযায়ী</a>
+      </div>
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-calendar3"></i></span>
+        <span class="nav-label">পরীক্ষা সময়সূচি</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="exams.html" class="nav-sub-item" data-page="exams.html"><span class="sub-dot"></span>সময়সূচি তালিকা</a>
+        <a href="exams.html#add" class="nav-sub-item" data-page="exams-add.html"><span class="sub-dot"></span>নতুন পরীক্ষা যোগ</a>
+        <a href="exams.html#upcoming" class="nav-sub-item" data-page="exams-upcoming.html"><span class="sub-dot"></span>আসন্ন পরীক্ষা</a>
+        <a href="exams.html#archive" class="nav-sub-item" data-page="exams-archive.html"><span class="sub-dot"></span>আর্কাইভ</a>
+      </div>
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
+        <span class="nav-label">ফলাফল ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="results.html" class="nav-sub-item" data-page="results.html"><span class="sub-dot"></span>ফলাফল তালিকা</a>
+        <a href="results.html#publish" class="nav-sub-item" data-page="results-publish.html"><span class="sub-dot"></span>ফলাফল প্রকাশ</a>
+        <a href="results.html#marksheet" class="nav-sub-item" data-page="results-marksheet.html"><span class="sub-dot"></span>মার্কশিট</a>
+        <a href="results.html#transcript" class="nav-sub-item" data-page="results-transcript.html"><span class="sub-dot"></span>ট্রান্সক্রিপ্ট</a>
+      </div>
+      <div class="nav-item-parent open">
+        <span class="nav-icon"><i class="bi bi-cash-coin"></i></span>
+        <span class="nav-label">ফি ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu open" style="display:block">
+        <a href="fees.html" class="nav-sub-item" data-page="fees.html"><span class="sub-dot"></span>ফি তালিকা</a>
+        <a href="fees-collect.html" class="nav-sub-item active" data-page="fees-collect.html"><span class="sub-dot"></span>ফি আদায়</a>
+        <a href="fees-pending.html" class="nav-sub-item" data-page="fees-pending.html"><span class="sub-dot"></span>বকেয়া ফি</a>
+        <a href="fees-history.html" class="nav-sub-item" data-page="fees-history.html"><span class="sub-dot"></span>আদায়ের ইতিহাস</a>
+        <a href="fees-report.html" class="nav-sub-item" data-page="fees-report.html"><span class="sub-dot"></span>আর্থিক রিপোর্ট</a>
+      </div>
+      <div class="sidebar-section-title">সেটিংস</div>
+      <a href="#" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-gear-fill"></i></span><span class="nav-label">সাধারণ সেটিংস</span></a>
+      <a href="../index.html" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-house-fill"></i></span><span class="nav-label">মূল ওয়েবসাইট</span></a>
+      <a href="#" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span><span class="nav-label">লগ আউট</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" />
+        <div class="user-info"><h6>প্রফেসর ড. রফিক</h6><small>সুপার অ্যাডমিন</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area" id="mainArea">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle"><i class="bi bi-list"></i></button>
+        <div class="topbar-breadcrumb">প্রশাসন / ফি ব্যবস্থাপনা / <span>ফি আদায়</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn"><i class="bi bi-search"></i></button>
+        <button class="topbar-icon-btn"><i class="bi bi-bell-fill"></i><span class="notif-dot"></span></button>
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" class="topbar-avatar" />
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- Page Header -->
+      <div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+        <div>
+          <h4><i class="bi bi-cash-stack me-2 text-success"></i>ফি আদায়</h4>
+          <p>শিক্ষার্থীর ফি অনুসন্ধান করুন এবং আদায় প্রক্রিয়া সম্পন্ন করুন।</p>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-success px-3" id="printReceiptBtn" style="display:none">
+            <i class="bi bi-printer me-1"></i>রিসিট প্রিন্ট
+          </button>
+          <a href="fees.html" class="btn btn-sm btn-outline-primary px-3">
+            <i class="bi bi-list-ul me-1"></i>ফি তালিকা
+          </a>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#198754">
+            <div class="stat-icon-wrap" style="background:#dcfce7"><i class="bi bi-check-circle-fill text-success"></i></div>
+            <div class="stat-info"><h3 class="stat-count" id="totalCollected">৳০</h3><p>আজকের আদায়</p></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#0d6efd">
+            <div class="stat-icon-wrap" style="background:#dbeafe"><i class="bi bi-receipt text-primary"></i></div>
+            <div class="stat-info"><h3 class="stat-count" id="todayCount">০</h3><p>আজকের লেনদেন</p></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#ffc107">
+            <div class="stat-icon-wrap" style="background:#fef9c3"><i class="bi bi-currency-dollar text-warning"></i></div>
+            <div class="stat-info"><h3 class="stat-count" id="totalPending">৳০</h3><p>মোট বকেয়া</p></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#dc3545">
+            <div class="stat-icon-wrap" style="background:#fee2e2"><i class="bi bi-exclamation-triangle text-danger"></i></div>
+            <div class="stat-info"><h3 class="stat-count" id="overdueCount">০</h3><p>শেষ তারিখ পার হয়েছে</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Search -->
+      <div class="student-search-card mb-4 no-print">
+        <div class="student-search-header">
+          <i class="bi bi-search"></i>
+          <div>
+            <h6 class="mb-0 fw-bold">শিক্ষার্থী খুঁজুন</h6>
+            <small style="opacity:0.7">নাম, রোল নম্বর বা শিক্ষার্থী আইডি দিয়ে খুঁজুন</small>
+          </div>
+        </div>
+        <div class="p-3">
+          <form id="studentSearchForm" class="d-flex gap-2">
+            <div class="input-group flex-grow-1">
+              <span class="input-group-text bg-white"><i class="bi bi-person-fill text-muted"></i></span>
+              <input type="text" class="form-control" id="studentSearchInput" placeholder="যেমন: রাহুল, EDP-001, CSE-2024-045..." autofocus />
+            </div>
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="bi bi-search me-1"></i>খুঁজুন
+            </button>
+          </form>
+          <div id="searchSuggestions" class="mt-2" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- Main Content Area -->
+      <div class="row g-4" id="mainContent">
+        <!-- Left: Student Profile + Outstanding Fees -->
+        <div class="col-lg-7" id="leftPanel">
+          <div class="no-student-placeholder" id="noStudentPlaceholder">
+            <i class="bi bi-person-lines-fill"></i>
+            <h5 class="fw-bold">শিক্ষার্থী নির্বাচন করুন</h5>
+            <p class="mb-0">উপরের সার্চ বক্সে শিক্ষার্থীর নাম, রোল বা আইডি লিখে খুঁজুন</p>
+          </div>
+
+          <!-- Student Profile (hidden by default) -->
+          <div id="studentProfileSection" style="display:none">
+            <div class="student-profile-card mb-4">
+              <div class="student-profile-header">
+                <img src="" alt="" class="student-avatar" id="studentAvatar" />
+                <div>
+                  <h5 class="fw-bold mb-0" id="studentName"></h5>
+                  <small style="opacity:0.8" id="studentId"></small>
+                </div>
+                <div class="ms-auto text-end">
+                  <span class="badge bg-warning text-dark px-3 py-2" id="studentStatus"></span>
+                </div>
+              </div>
+              <div class="student-info-grid" id="studentInfoGrid">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Outstanding Fees -->
+            <div class="dash-card mb-4">
+              <div class="dash-card-header">
+                <h6><i class="bi bi-exclamation-circle"></i> বকেয়া ফি</h6>
+                <span class="badge bg-danger" id="outstandingBadge">০টি বকেয়া</span>
+              </div>
+              <div class="dash-card-body" id="outstandingFeesList">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Payment Form + History -->
+        <div class="col-lg-5" id="rightPanel">
+          <div id="paymentFormPlaceholder" class="no-student-placeholder">
+            <i class="bi bi-credit-card"></i>
+            <h5 class="fw-bold">পেমেন্ট ফরম</h5>
+            <p class="mb-0">শিক্ষার্থী নির্বাচন করলে এখানে পেমেন্ট ফরম দেখাবে</p>
+          </div>
+
+          <!-- Payment Form (hidden by default) -->
+          <div id="paymentFormSection" style="display:none">
+            <div class="payment-form-card mb-4">
+              <div class="payment-form-header">
+                <i class="bi bi-credit-card-2-front"></i>
+                <div>
+                  <h6 class="mb-0 fw-bold">পেমেন্ট প্রক্রিয়া</h6>
+                  <small style="opacity:0.7">নির্বাচিত ফি আদায় করুন</small>
+                </div>
+              </div>
+              <div class="p-3">
+                <form id="paymentForm" novalidate>
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">নির্বাচিত ফি</label>
+                    <div class="p-2 bg-light rounded" id="selectedFeeDisplay">
+                      <small class="text-muted">কোনো ফি নির্বাচন করা হয়নি</small>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">পরিশোধযোগ্য পরিমাণ (৳) <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text">৳</span>
+                      <input type="number" class="form-control" id="payAmount" min="1" step="1" required style="border-radius:0 0.5rem 0.5rem 0" />
+                    </div>
+                    <small class="text-muted" id="payAmountHint"></small>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">পেমেন্ট পদ্ধতি <span class="text-danger">*</span></label>
+                    <div class="row g-2" id="paymentMethods">
+                      <div class="col-4">
+                        <div class="form-check payment-method-check">
+                          <input class="form-check-input" type="radio" name="payMethod" id="methodCash" value="নগদ" checked />
+                          <label class="form-check-label d-flex align-items-center gap-2 p-2 rounded border" for="methodCash">
+                            <span class="method-icon" style="background:#dcfce7;color:#198754"><i class="bi bi-cash-stack"></i></span>
+                            <span class="small fw-semibold">নগদ</span>
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-4">
+                        <div class="form-check payment-method-check">
+                          <input class="form-check-input" type="radio" name="payMethod" id="methodBkash" value="bKash" />
+                          <label class="form-check-label d-flex align-items-center gap-2 p-2 rounded border" for="methodBkash">
+                            <span class="method-icon" style="background:#fce4ec;color:#e91e63"><i class="bi bi-phone"></i></span>
+                            <span class="small fw-semibold">bKash</span>
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-4">
+                        <div class="form-check payment-method-check">
+                          <input class="form-check-input" type="radio" name="payMethod" id="methodNagad" value="Nagad" />
+                          <label class="form-check-label d-flex align-items-center gap-2 p-2 rounded border" for="methodNagad">
+                            <span class="method-icon" style="background:#fff3e0;color:#ff9800"><i class="bi bi-wallet2"></i></span>
+                            <span class="small fw-semibold">Nagad</span>
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-4">
+                        <div class="form-check payment-method-check">
+                          <input class="form-check-input" type="radio" name="payMethod" id="methodBank" value="ব্যাংক ট্রান্সফার" />
+                          <label class="form-check-label d-flex align-items-center gap-2 p-2 rounded border" for="methodBank">
+                            <span class="method-icon" style="background:#e3f2fd;color:#1976d2"><i class="bi bi-bank"></i></span>
+                            <span class="small fw-semibold">ব্যাংক</span>
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-4">
+                        <div class="form-check payment-method-check">
+                          <input class="form-check-input" type="radio" name="payMethod" id="methodCard" value="কার্ড" />
+                          <label class="form-check-label d-flex align-items-center gap-2 p-2 rounded border" for="methodCard">
+                            <span class="method-icon" style="background:#ede7f6;color:#7c4dff"><i class="bi bi-credit-card"></i></span>
+                            <span class="small fw-semibold">কার্ড</span>
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-4">
+                        <div class="form-check payment-method-check">
+                          <input class="form-check-input" type="radio" name="payMethod" id="methodOnline" value="অনলাইন" />
+                          <label class="form-check-label d-flex align-items-center gap-2 p-2 rounded border" for="methodOnline">
+                            <span class="method-icon" style="background:#e0f7fa;color:#00897b"><i class="bi bi-globe"></i></span>
+                            <span class="small fw-semibold">অনলাইন</span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3" id="transactionField" style="display:none">
+                    <label class="form-label fw-semibold small">ট্রানজেকশন/রেফারেন্স নম্বর</label>
+                    <input type="text" class="form-control" id="transactionNo" placeholder="ট্রানজেকশন আইডি লিখুন" />
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-6">
+                      <label class="form-label fw-semibold small">রসিদ নম্বর</label>
+                      <input type="text" class="form-control" id="receiptNo" readonly style="background:#f0f4fb" />
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label fw-semibold small">তারিখ</label>
+                      <input type="date" class="form-control" id="payDate" />
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">মন্তব্য</label>
+                    <textarea class="form-control" id="payRemarks" rows="2" placeholder="ঐচ্ছিক মন্তব্য..."></textarea>
+                  </div>
+
+                  <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success btn-lg fw-bold" id="processPaymentBtn" disabled>
+                      <i class="bi bi-check-circle-fill me-2"></i>পেমেন্ট প্রক্রিয়া সম্পন্ন করুন
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Recent Payments -->
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h6><i class="bi bi-clock-history"></i> সাম্প্রতিক আদায়</h6>
+                <button class="btn btn-sm btn-outline-primary" id="clearHistoryBtn">পরিষ্কার</button>
+              </div>
+              <div class="dash-card-body p-0" id="recentPaymentsBody">
+                <div class="text-center text-muted py-3"><small>সাম্প্রতিক আদায় নেই</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-area -->
+</div><!-- /dash-wrapper -->
+
+<!-- Payment Success Modal -->
+<div class="modal fade" id="paymentSuccessModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body p-0">
+        <div class="text-center p-4" id="successContent">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-outline-primary" onclick="window.print()"><i class="bi bi-printer me-1"></i>রিসিট প্রিন্ট</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal"><i class="bi bi-check-lg me-1"></i>ঠিক আছে</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+$(function () {
+
+  /* ==============================
+     DATA LAYER
+     ============================== */
+  var STUDENTS_KEY = 'eduprime_students';
+  var FEES_KEY = 'eduprime_fee_structures';
+  var PAYMENTS_KEY = 'eduprime_payments';
+
+  function getStudents() {
+    var students = JSON.parse(localStorage.getItem(STUDENTS_KEY) || '[]');
+    if (students.length === 0) {
+      students = seedStudents();
+      localStorage.setItem(STUDENTS_KEY, JSON.stringify(students));
+    }
+    return students;
+  }
+
+  function getFeeStructures() {
+    var fees = JSON.parse(localStorage.getItem(FEES_KEY) || '[]');
+    if (fees.length === 0) {
+      fees = seedFeeStructures();
+      localStorage.setItem(FEES_KEY, JSON.stringify(fees));
+    }
+    return fees;
+  }
+
+  function getPayments() {
+    return JSON.parse(localStorage.getItem(PAYMENTS_KEY) || '[]');
+  }
+
+  function savePayment(payment) {
+    var payments = getPayments();
+    payments.unshift(payment);
+    localStorage.setItem(PAYMENTS_KEY, JSON.stringify(payments));
+  }
+
+  function generateReceiptNo() {
+    var today = new Date();
+    var datePart = today.getFullYear().toString() +
+      String(today.getMonth() + 1).padStart(2, '0') +
+      String(today.getDate()).padStart(2, '0');
+    var seq = getPayments().filter(function (p) {
+      return p.date && p.date.startsWith(today.toISOString().slice(0, 10));
+    }).length + 1;
+    return 'RCP-' + datePart + '-' + String(seq).padStart(3, '0');
+  }
+
+  function formatBdt(num) {
+    return num.toLocaleString('bn-BD') + ' ৳';
+  }
+
+  function banglaNum(str) {
+    var map = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
+    return String(str).replace(/[0-9]/g, function (d) { return map[d]; });
+  }
+
+  function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  /* ==============================
+     SEED DATA
+     ============================== */
+  function seedStudents() {
+    return [
+      { id: 'EDU-001', name_bn: 'মোহাম্মদ রাহুল হোসেন', name_en: 'Mohammad Rahul Hossain', roll: 'CSE-2024-001', dept: 'কম্পিউটার বিজ্ঞান', year: '২য় বর্ষ', program: 'B.Sc', shift: 'মর্নিং', phone: '01712345678', status: 'সক্রিয়', avatar: 'https://randomuser.me/api/portraits/men/32.jpg' },
+      { id: 'EDU-002', name_bn: 'ফাতিমা আক্তার', name_en: 'Fatima Akter', roll: 'BBA-2024-015', dept: 'ব্যবসায় প্রশাসন', year: '২য় বর্ষ', program: 'BBA', shift: 'ডে', phone: '01812345678', status: 'সক্রিয়', avatar: 'https://randomuser.me/api/portraits/women/44.jpg' },
+      { id: 'EDU-003', name_bn: 'তানভীর ইবনে আহমেদ', name_en: 'Tanvir Ibn Ahmed', roll: 'EEE-2024-008', dept: 'ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং', year: '২য় বর্ষ', program: 'B.Eng', shift: 'মর্নিং', phone: '01912345678', status: 'সক্রিয়', avatar: 'https://randomuser.me/api/portraits/men/75.jpg' },
+      { id: 'EDU-004', name_bn: 'সাবরিনা রহমান', name_en: 'Sabrina Rahman', roll: 'ENG-2024-022', dept: 'ইংরেজি', year: '১ম বর্ষ', program: 'BA', shift: 'ইভনিং', phone: '01612345678', status: 'সক্রিয়', avatar: 'https://randomuser.me/api/portraits/women/68.jpg' },
+      { id: 'EDU-005', name_bn: 'রাকিব হাসান', name_en: 'Rakib Hasan', roll: 'CSE-2023-045', dept: 'কম্পিউটার বিজ্ঞান', year: '৩য় বর্ষ', program: 'B.Sc', shift: 'ডে', phone: '01512345678', status: 'সক্রিয়', avatar: 'https://randomuser.me/api/portraits/men/18.jpg' },
+      { id: 'EDU-006', name_bn: 'নাদিয়া ইসলাম', name_en: 'Nadia Islam', roll: 'MATH-2024-003', dept: 'গণিত', year: '১ম বর্ষ', program: 'B.Sc', shift: 'মর্নিং', phone: '01412345678', status: 'মুলতবি', avatar: 'https://randomuser.me/api/portraits/women/29.jpg' }
+    ];
+  }
+
+  function seedFeeStructures() {
+    return [
+      { id: 'FEE-TU-001', name: 'স্নাতক টিউশন ফি', type: 'টিউশন ফি', amount: 45000, applicable: 'সকল স্নাতক', semester: 'ফল সেমিস্টার', dueDate: '2026-09-30' },
+      { id: 'FEE-AD-001', name: 'নতুন ভর্তি ফি', type: 'ভর্তি ফি', amount: 15000, applicable: 'সকল নতুন শিক্ষার্থী', semester: 'এককালীন', dueDate: '2026-08-15' },
+      { id: 'FEE-EX-001', name: 'মিড-টার্ম পরীক্ষা ফি', type: 'পরীক্ষা ফি', amount: 2500, applicable: 'সকল বিভাগ', semester: 'ফল সেমিস্টার', dueDate: '2026-08-15' },
+      { id: 'FEE-LB-001', name: 'কম্পিউটার ল্যাব ফি', type: 'ল্যাব ফি', amount: 5000, applicable: 'কম্পিউটার বিজ্ঞান', semester: 'ফল সেমিস্টার', dueDate: '2026-09-30' },
+      { id: 'FEE-LI-001', name: 'গ্রন্থাগার সদস্যপদ ফি', type: 'গ্রন্থাগার ফি', amount: 1200, applicable: 'সকল শিক্ষার্থী', semester: 'বার্ষিক', dueDate: '2026-12-31' }
+    ];
+  }
+
+  function seedPayments() {
+    return [
+      { receiptNo: 'RCP-20260718-001', studentId: 'EDU-001', studentName: 'মোহাম্মদ রাহুল হোসেন', feeId: 'FEE-AD-001', feeName: 'নতুন ভর্তি ফি', amount: 15000, method: 'নগদ', date: '2026-07-18', remarks: '' },
+      { receiptNo: 'RCP-20260717-001', studentId: 'EDU-002', studentName: 'ফাতিমা আক্তার', feeId: 'FEE-AD-001', feeName: 'নতুন ভর্তি ফি', amount: 15000, method: 'bKash', date: '2026-07-17', remarks: 'TXN: 8K3H2J1L' },
+      { receiptNo: 'RCP-20260716-001', studentId: 'EDU-005', studentName: 'রাকিব হাসান', feeId: 'FEE-TU-001', feeName: 'স্নাতক টিউশন ফি', amount: 45000, method: 'ব্যাংক ট্রান্সফার', date: '2026-07-16', remarks: 'BRAC Bank' },
+      { receiptNo: 'RCP-20260715-001', studentId: 'EDU-003', studentName: 'তানভীর ইবনে আহমেদ', feeId: 'FEE-EX-001', feeName: 'মিড-টার্ম পরীক্ষা ফি', amount: 2500, method: 'নগদ', date: '2026-07-15', remarks: '' }
+    ];
+  }
+
+  /* ==============================
+     STATE
+     ============================== */
+  var selectedStudent = null;
+  var selectedFee = null;
+
+  /* ==============================
+     SEARCH
+     ============================== */
+  $('#studentSearchForm').on('submit', function (e) {
+    e.preventDefault();
+    var query = $('#studentSearchInput').val().trim().toLowerCase();
+    if (!query) return;
+
+    var students = getStudents();
+    var matches = students.filter(function (s) {
+      return s.name_bn.toLowerCase().includes(query) ||
+             s.name_en.toLowerCase().includes(query) ||
+             s.roll.toLowerCase().includes(query) ||
+             s.id.toLowerCase().includes(query);
+    });
+
+    if (matches.length === 1) {
+      selectStudent(matches[0]);
+      $('#searchSuggestions').hide();
+    } else if (matches.length > 1) {
+      var html = '<div class="p-2 bg-light rounded">';
+      matches.forEach(function (s) {
+        html += '<div class="d-flex align-items-center gap-2 p-2 rounded suggestion-item" style="cursor:pointer" data-id="' + s.id + '">' +
+          '<img src="' + s.avatar + '" width="32" height="32" class="rounded-circle" />' +
+          '<div><strong class="d-block small">' + s.name_bn + '</strong><small class="text-muted">' + s.roll + ' | ' + s.dept + '</small></div>' +
+        '</div>';
+      });
+      html += '</div>';
+      $('#searchSuggestions').html(html).show();
+    } else {
+      $('#searchSuggestions').html('<div class="alert alert-warning py-2 mb-0 small"><i class="bi bi-exclamation-triangle me-1"></i>কোনো শিক্ষার্থী পাওয়া যায়নি।</div>').show();
+    }
+  });
+
+  $(document).on('click', '.suggestion-item', function () {
+    var id = $(this).data('id');
+    var students = getStudents();
+    var student = students.find(function (s) { return s.id === id; });
+    if (student) {
+      selectStudent(student);
+      $('#searchSuggestions').hide();
+    }
+  });
+
+  /* ==============================
+     SELECT STUDENT
+     ============================== */
+  function selectStudent(student) {
+    selectedStudent = student;
+    selectedFee = null;
+
+    // Show profile
+    $('#noStudentPlaceholder').hide();
+    $('#studentProfileSection').show();
+    $('#paymentFormPlaceholder').hide();
+    $('#paymentFormSection').show();
+    $('#printReceiptBtn').show();
+
+    // Fill profile
+    $('#studentAvatar').attr('src', student.avatar).attr('alt', student.name_bn);
+    $('#studentName').text(student.name_bn);
+    $('#studentId').text(student.id + ' | ' + student.roll);
+    $('#studentStatus').text(student.status);
+
+    var infoHtml = '';
+    var infoItems = [
+      { icon: 'bi-person-badge', label: 'রোল', value: student.roll },
+      { icon: 'bi-building', label: 'বিভাগ', value: student.dept },
+      { icon: 'bi-mortarboard', label: 'বর্ষ', value: student.year },
+      { icon: 'bi-book', label: 'প্রোগ্রাম', value: student.program },
+      { icon: 'bi-clock', label: 'শিফট', value: student.shift },
+      { icon: 'bi-phone', label: 'মোবাইল', value: student.phone }
+    ];
+    infoItems.forEach(function (item) {
+      infoHtml += '<div class="student-info-item"><i class="bi ' + item.icon + '"></i><div><div class="info-label">' + item.label + '</div><div class="info-value">' + item.value + '</div></div></div>';
+    });
+    $('#studentInfoGrid').html(infoHtml);
+
+    // Get outstanding fees for this student
+    renderOutstandingFees(student);
+    resetPaymentForm();
+    updateStats();
+  }
+
+  /* ==============================
+     OUTSTANDING FEES
+     ============================== */
+  function renderOutstandingFees(student) {
+    var fees = getFeeStructures();
+    var payments = getPayments();
+
+    // Determine which fees apply to this student
+    var studentFees = fees.filter(function (f) {
+      if (f.applicable.includes('সকল')) return true;
+      if (f.applicable.includes(student.dept)) return true;
+      if (f.type === 'ভর্তি ফি' && student.year === '১ম বর্ষ') return true;
+      return false;
+    });
+
+    // Check which fees have been paid
+    var outstanding = [];
+    studentFees.forEach(function (fee) {
+      var paid = payments.filter(function (p) {
+        return p.studentId === student.id && p.feeId === fee.id;
+      });
+      var totalPaid = paid.reduce(function (sum, p) { return sum + p.amount; }, 0);
+      var due = fee.amount - totalPaid;
+
+      outstanding.push({
+        fee: fee,
+        totalPaid: totalPaid,
+        due: Math.max(0, due),
+        isPaid: due <= 0,
+        isPartial: totalPaid > 0 && due > 0,
+        payments: paid
+      });
+    });
+
+    var $list = $('#outstandingFeesList');
+    $list.empty();
+
+    if (outstanding.length === 0) {
+      $list.html('<div class="text-center text-muted py-3"><i class="bi bi-check-circle d-block mb-2" style="font-size:2rem;opacity:0.3"></i><small>এই শিক্ষার্থীর জন্য কোনো ফি প্রযোজ্য নেই</small></div>');
+      $('#outstandingBadge').text('০টি বকেয়া');
+      return;
+    }
+
+    var pendingCount = 0;
+    outstanding.forEach(function (item, idx) {
+      var statusClass = item.isPaid ? 'paid' : (item.isPartial ? 'selected' : '');
+      var statusBadge = item.isPaid
+        ? '<span class="badge bg-success">পরিশোধিত</span>'
+        : (item.isPartial
+          ? '<span class="badge bg-warning text-dark">আংশিক</span>'
+          : '<span class="badge bg-danger">বকেয়া</span>');
+
+      var dueDate = new Date(item.fee.dueDate);
+      var isOverdue = !item.isPaid && dueDate < new Date();
+
+      $list.append(
+        '<div class="outstanding-fee-item ' + statusClass + '" data-idx="' + idx + '" data-fee-id="' + item.fee.id + '">' +
+          '<div class="d-flex align-items-center gap-3">' +
+            '<div>' +
+              '<div class="fw-semibold small">' + item.fee.name + '</div>' +
+              '<small class="text-muted">' + item.fee.id + ' | শেষ: ' + banglaNum(item.fee.dueDate) + (isOverdue ? ' <span class="text-danger fw-bold">বিলম্বিত!</span>' : '') + '</small>' +
+            '</div>' +
+          '</div>' +
+          '<div class="text-end">' +
+            '<div class="fw-bold small">' + banglaNum(item.due.toLocaleString()) + ' ৳</div>' +
+            statusBadge +
+          '</div>' +
+        '</div>'
+      );
+
+      if (!item.isPaid) pendingCount++;
+    });
+
+    $('#outstandingBadge').text(banglaNum(pendingCount) + 'টি বকেয়া');
+
+    // Store data for selection
+    $list.data('outstanding', outstanding);
+  }
+
+  $(document).on('click', '.outstanding-fee-item:not(.paid)', function () {
+    var idx = $(this).data('idx');
+    var outstanding = $('#outstandingFeesList').data('outstanding');
+    if (!outstanding || !outstanding[idx]) return;
+
+    $('.outstanding-fee-item').removeClass('selected');
+    $(this).addClass('selected');
+
+    var item = outstanding[idx];
+    selectedFee = item;
+
+    // Fill payment form
+    $('#selectedFeeDisplay').html(
+      '<div class="d-flex justify-content-between align-items-center">' +
+        '<div><strong>' + item.fee.name + '</strong><br><small class="text-muted">' + item.fee.id + '</small></div>' +
+        '<div class="text-end"><div class="fw-bold text-danger">' + banglaNum(item.due.toLocaleString()) + ' ৳</div><small class="text-muted">বকেয়া</small></div>' +
+      '</div>'
+    );
+
+    $('#payAmount').val(item.due).attr('max', item.due);
+    $('#payAmountHint').text('সর্বোচ্চ: ' + banglaNum(item.due.toLocaleString()) + ' ৳' + (item.isPartial ? ' | ইতিমধ্যে পরিশোধিত: ' + banglaNum(item.totalPaid.toLocaleString()) + ' ৳' : ''));
+    $('#receiptNo').val(generateReceiptNo());
+    $('#payDate').val(todayStr());
+    $('#processPaymentBtn').prop('disabled', false);
+  });
+
+  /* ==============================
+     PAYMENT METHOD TOGGLE
+     ============================== */
+  $('input[name="payMethod"]').on('change', function () {
+    var method = $(this).val();
+    if (method === 'নগদ') {
+      $('#transactionField').hide();
+    } else {
+      $('#transactionField').show();
+      $('#transactionNo').attr('placeholder', method + ' ট্রানজেকশন আইডি লিখুন');
+    }
+  });
+
+  /* ==============================
+     PROCESS PAYMENT
+     ============================== */
+  $('#paymentForm').on('submit', function (e) {
+    e.preventDefault();
+
+    if (!selectedStudent || !selectedFee) return;
+
+    var amount = parseInt($('#payAmount').val(), 10);
+    if (!amount || amount <= 0) {
+      window.showToast('সঠিক পরিমাণ লিখুন', 'warning');
+      return;
+    }
+    if (amount > selectedFee.due) {
+      window.showToast('পরিমাণ বকেয়ার চেয়ে বেশি হতে পারবে না', 'warning');
+      return;
+    }
+
+    var method = $('input[name="payMethod"]:checked').val();
+    var txnNo = $('#transactionNo').val().trim();
+    if (method !== 'নগদ' && !txnNo) {
+      window.showToast('ট্রানজেকশন নম্বর দিন', 'warning');
+      return;
+    }
+
+    var $btn = $('#processPaymentBtn');
+    $btn.html('<span class="spinner-border spinner-border-sm me-2"></span>প্রক্রিয়া হচ্ছে...').prop('disabled', true);
+
+    setTimeout(function () {
+      var payment = {
+        receiptNo: $('#receiptNo').val(),
+        studentId: selectedStudent.id,
+        studentName: selectedStudent.name_bn,
+        feeId: selectedFee.fee.id,
+        feeName: selectedFee.fee.name,
+        amount: amount,
+        method: method,
+        transactionNo: txnNo,
+        date: $('#payDate').val(),
+        remarks: $('#payRemarks').val(),
+        processedBy: 'প্রফেসর ড. রফিক',
+        processedAt: new Date().toISOString()
+      };
+
+      savePayment(payment);
+
+      // Show success modal
+      var methodColors = { 'নগদ': '#198754', 'bKash': '#e91e63', 'Nagad': '#ff9800', 'ব্যাংক ট্রান্সফার': '#1976d2', 'কার্ড': '#7c4dff', 'অনলাইন': '#00897b' };
+      var methodIcons = { 'নগদ': 'bi-cash-stack', 'bKash': 'bi-phone', 'Nagad': 'bi-wallet2', 'ব্যাংক ট্রান্সফার': 'bi-bank', 'কার্ড': 'bi-credit-card', 'অনলাইন': 'bi-globe' };
+
+      $('#successContent').html(
+        '<div style="width:80px;height:80px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;animation:scaleIn 0.5s">' +
+          '<i class="bi bi-check-lg" style="font-size:2rem;color:#198754"></i>' +
+        '</div>' +
+        '<h4 class="fw-bold mb-2">পেমেন্ট সফল!</h4>' +
+        '<p class="text-muted mb-3">' + selectedStudent.name_bn + '-এর ' + selectedFee.fee.name + ' ফি সফলভাবে আদায় করা হয়েছে।</p>' +
+        '<div class="receipt-card">' +
+          '<div class="receipt-header">' +
+            '<h6 class="fw-bold mb-0">এডুপ্রাইম ইনস্টিটিউট</h6>' +
+            '<small class="text-muted">ফি আদায় রিসিট</small>' +
+          '</div>' +
+          '<div class="receipt-row"><span class="text-muted">রিসিট নং</span><strong>' + payment.receiptNo + '</strong></div>' +
+          '<div class="receipt-row"><span class="text-muted">তারিখ</span><strong>' + banglaNum(payment.date) + '</strong></div>' +
+          '<div class="receipt-row"><span class="text-muted">শিক্ষার্থী</span><strong>' + payment.studentName + '</strong></div>' +
+          '<div class="receipt-row"><span class="text-muted">রোল</span><strong>' + selectedStudent.roll + '</strong></div>' +
+          '<div class="receipt-row"><span class="text-muted">ফি</span><strong>' + payment.feeName + '</strong></div>' +
+          '<div class="receipt-row"><span class="text-muted">পদ্ধতি</span><strong>' + payment.method + '</strong></div>' +
+          (payment.transactionNo ? '<div class="receipt-row"><span class="text-muted">ট্রান.</span><strong>' + payment.transactionNo + '</strong></div>' : '') +
+          '<div class="receipt-row receipt-total"><span class="fw-bold">মোট পরিশোধিত</span><span class="fw-bold text-success" style="font-size:1.1rem">' + banglaNum(payment.amount.toLocaleString()) + ' ৳</span></div>' +
+        '</div>' +
+        '<div class="mt-3"><small class="text-muted">ধন্যবাদ! এই রিসিট সংরক্ষণ করুন।</small></div>'
+      );
+
+      var modal = new bootstrap.Modal(document.getElementById('paymentSuccessModal'));
+      modal.show();
+
+      // Reset form
+      $btn.html('<i class="bi bi-check-circle-fill me-2"></i>পেমেন্ট প্রক্রিয়া সম্পন্ন করুন').prop('disabled', true);
+      resetPaymentForm();
+
+      // Refresh outstanding fees
+      renderOutstandingFees(selectedStudent);
+      renderRecentPayments();
+      updateStats();
+      window.showToast('পেমেন্ট সফলভাবে সম্পন্ন হয়েছে!', 'success');
+    }, 1500);
+  });
+
+  /* ==============================
+     RESET FORM
+     ============================== */
+  function resetPaymentForm() {
+    $('#selectedFeeDisplay').html('<small class="text-muted">কোনো ফি নির্বাচন করা হয়নি</small>');
+    $('#payAmount').val('').removeAttr('max');
+    $('#payAmountHint').text('');
+    $('#transactionNo').val('');
+    $('#payDate').val(todayStr());
+    $('#payRemarks').val('');
+    $('#receiptNo').val(generateReceiptNo());
+    $('#processPaymentBtn').prop('disabled', true);
+    selectedFee = null;
+  }
+
+  /* ==============================
+     RECENT PAYMENTS
+     ============================== */
+  function renderRecentPayments() {
+    var payments = getPayments();
+    var $body = $('#recentPaymentsBody');
+    $body.empty();
+
+    if (payments.length === 0) {
+      $body.html('<div class="text-center text-muted py-3"><small>সাম্প্রতিক আদায় নেই</small></div>');
+      return;
+    }
+
+    var methodColors = { 'নগদ': '#198754', 'bKash': '#e91e63', 'Nagad': '#ff9800', 'ব্যাংক ট্রান্সফার': '#1976d2', 'কার্ড': '#7c4dff', 'অনলাইন': '#00897b' };
+
+    payments.slice(0, 10).forEach(function (p) {
+      var color = methodColors[p.method] || '#6c757d';
+      $body.append(
+        '<div class="payment-history-item px-3">' +
+          '<div class="payment-history-dot" style="background:' + color + '"></div>' +
+          '<div class="flex-grow-1">' +
+            '<div class="d-flex justify-content-between">' +
+              '<strong class="small">' + p.studentName + '</strong>' +
+              '<span class="fw-bold small text-success">+' + banglaNum(p.amount.toLocaleString()) + ' ৳</span>' +
+            '</div>' +
+            '<div class="d-flex justify-content-between">' +
+              '<small class="text-muted">' + p.feeName + ' | ' + p.method + '</small>' +
+              '<small class="text-muted">' + banglaNum(p.receiptNo) + '</small>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    });
+  }
+
+  /* ==============================
+     STATS
+     ============================== */
+  function updateStats() {
+    var payments = getPayments();
+    var today = todayStr();
+
+    var todayPayments = payments.filter(function (p) { return p.date === today; });
+    var todayTotal = todayPayments.reduce(function (sum, p) { return sum + p.amount; }, 0);
+    var fees = getFeeStructures();
+    var students = getStudents();
+
+    var totalPending = 0;
+    var overdueCount = 0;
+    students.forEach(function (s) {
+      fees.forEach(function (f) {
+        var paid = payments.filter(function (p) { return p.studentId === s.id && p.feeId === f.id; });
+        var totalPaid = paid.reduce(function (sum, p) { return sum + p.amount; }, 0);
+        var due = f.amount - totalPaid;
+        if (due > 0) {
+          totalPending += due;
+          if (new Date(f.dueDate) < new Date()) overdueCount++;
+        }
+      });
+    });
+
+    $('#totalCollected').text('৳' + banglaNum(todayTotal.toLocaleString()));
+    $('#todayCount').text(banglaNum(todayPayments.length));
+    $('#totalPending').text('৳' + banglaNum(totalPending.toLocaleString()));
+    $('#overdueCount').text(banglaNum(overdueCount));
+  }
+
+  /* ==============================
+     CLEAR HISTORY
+     ============================== */
+  $('#clearHistoryBtn').on('click', function () {
+    if (confirm('সকল আদায়ের ইতিহাস মুছে ফেলবেন?')) {
+      localStorage.removeItem(PAYMENTS_KEY);
+      renderRecentPayments();
+      updateStats();
+      if (selectedStudent) renderOutstandingFees(selectedStudent);
+      window.showToast('ইতিহাস পরিষ্কার করা হয়েছে', 'info');
+    }
+  });
+
+  /* ==============================
+     INIT
+     ============================== */
+  // Seed payments if empty
+  if (getPayments().length === 0) {
+    localStorage.setItem(PAYMENTS_KEY, JSON.stringify(seedPayments()));
+  }
+
+  renderRecentPayments();
+  updateStats();
+  $('#receiptNo').val(generateReceiptNo());
+  $('#payDate').val(todayStr());
+
+});
+</script>
+</body>
+</html>

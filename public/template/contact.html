@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - EduPrime Institute</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top scrolled" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <i class="bi bi-mortarboard-fill fs-3 text-warning"></i>
+      <span class="fw-bold fs-4">EduPrime</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#faculty">Faculty</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="admission.html">Admission</a></li>
+      </ul>
+      <a href="admission.html" class="btn btn-warning ms-lg-3 fw-semibold">Apply Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== PAGE BANNER ===== -->
+<section class="page-banner text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold mb-2">Contact Us</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="index.html" class="text-warning text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item active text-white-50" aria-current="page">Contact</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section class="py-5 py-lg-6">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Info Cards -->
+      <div class="col-lg-4">
+        <span class="section-tag">Get in Touch</span>
+        <h2 class="section-heading mb-4">We'd Love to <span class="text-primary">Hear from You</span></h2>
+        <p class="text-muted mb-4">Whether you have a question about admissions, programs, fees, or anything else — our team is ready to answer.</p>
+
+        <div class="d-flex gap-3 p-4 bg-primary bg-opacity-10 rounded-4 mb-3">
+          <div class="flex-shrink-0 bg-primary rounded-3 d-flex align-items-center justify-content-center" style="width:46px;height:46px">
+            <i class="bi bi-geo-alt-fill text-white fs-5"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold mb-1">Our Address</h6>
+            <p class="text-muted small mb-0">123 University Avenue, Dhaka 1207, Bangladesh</p>
+          </div>
+        </div>
+
+        <div class="d-flex gap-3 p-4 bg-success bg-opacity-10 rounded-4 mb-3">
+          <div class="flex-shrink-0 bg-success rounded-3 d-flex align-items-center justify-content-center" style="width:46px;height:46px">
+            <i class="bi bi-telephone-fill text-white fs-5"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold mb-1">Phone</h6>
+            <p class="text-muted small mb-0">+880 1700-000000<br>+880 1800-111111</p>
+          </div>
+        </div>
+
+        <div class="d-flex gap-3 p-4 bg-warning bg-opacity-10 rounded-4 mb-3">
+          <div class="flex-shrink-0 bg-warning rounded-3 d-flex align-items-center justify-content-center" style="width:46px;height:46px">
+            <i class="bi bi-envelope-fill text-dark fs-5"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold mb-1">Email</h6>
+            <p class="text-muted small mb-0">info@eduprime.edu<br>admissions@eduprime.edu</p>
+          </div>
+        </div>
+
+        <div class="d-flex gap-3 p-4 bg-danger bg-opacity-10 rounded-4">
+          <div class="flex-shrink-0 bg-danger rounded-3 d-flex align-items-center justify-content-center" style="width:46px;height:46px">
+            <i class="bi bi-clock-fill text-white fs-5"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold mb-1">Office Hours</h6>
+            <p class="text-muted small mb-0">Mon – Fri: 8:00 AM – 5:00 PM<br>Sat: 9:00 AM – 1:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-lg-8">
+        <div class="p-4 p-md-5 bg-white rounded-4 shadow-sm border">
+          <h4 class="fw-bold mb-1">Send Us a Message</h4>
+          <p class="text-muted small mb-4">Fill in the form below and we'll get back to you within 24 hours.</p>
+          <form id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="firstName" class="form-label fw-semibold">First Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-lg" id="firstName" placeholder="John" required />
+                <div class="invalid-feedback">Please enter your first name.</div>
+              </div>
+              <div class="col-sm-6">
+                <label for="lastName" class="form-label fw-semibold">Last Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-lg" id="lastName" placeholder="Doe" required />
+                <div class="invalid-feedback">Please enter your last name.</div>
+              </div>
+              <div class="col-sm-6">
+                <label for="email" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                <input type="email" class="form-control form-control-lg" id="email" placeholder="john@example.com" required />
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+              <div class="col-sm-6">
+                <label for="phone" class="form-label fw-semibold">Phone Number</label>
+                <input type="tel" class="form-control form-control-lg" id="phone" placeholder="+880 1700-000000" />
+              </div>
+              <div class="col-12">
+                <label for="subject" class="form-label fw-semibold">Subject <span class="text-danger">*</span></label>
+                <select class="form-select form-select-lg" id="subject" required>
+                  <option value="" disabled selected>Select a subject</option>
+                  <option>Admissions Inquiry</option>
+                  <option>Program Information</option>
+                  <option>Tuition & Fees</option>
+                  <option>Scholarship Opportunities</option>
+                  <option>Campus Visit</option>
+                  <option>Other</option>
+                </select>
+                <div class="invalid-feedback">Please select a subject.</div>
+              </div>
+              <div class="col-12">
+                <label for="message" class="form-label fw-semibold">Message <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="message" rows="5" placeholder="Write your message here..." required></textarea>
+                <div class="invalid-feedback">Please enter your message.</div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="agreeCheck" required />
+                  <label class="form-check-label small text-muted" for="agreeCheck">
+                    I agree to the <a href="#" class="text-primary">Privacy Policy</a> and consent to being contacted by EduPrime.
+                  </label>
+                  <div class="invalid-feedback">You must agree before submitting.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary btn-lg w-100 fw-semibold">
+                  <i class="bi bi-send-fill me-2"></i>Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAP ===== -->
+<section class="pb-5">
+  <div class="container">
+    <div class="ratio ratio-21x9 rounded-4 overflow-hidden shadow-sm">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d233668.3666497251!2d90.27923878179688!3d23.780573200000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8b087026b81%3A0x8fa563bbdd5904c2!2sDhaka%2C%20Bangladesh!5e0!3m2!1sen!2sus!4v1699999999999"
+        style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="EduPrime Institute Location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="py-5 py-lg-6 bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="text-center mb-5">
+          <span class="section-tag">Common Questions</span>
+          <h2 class="section-heading">Frequently Asked <span class="text-primary">Questions</span></h2>
+        </div>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item border-0 mb-3 rounded-4 overflow-hidden shadow-sm">
+            <h2 class="accordion-header">
+              <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                When does the application period open?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-muted">
+                Applications for the Fall semester open in March each year, and Spring applications open in September. Early applications are encouraged as seats fill quickly.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item border-0 mb-3 rounded-4 overflow-hidden shadow-sm">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                What documents are required for admission?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-muted">
+                You will need your academic transcripts, national ID or passport copy, two passport-size photographs, and a completed application form. Postgraduate applicants must also submit a statement of purpose and two reference letters.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item border-0 mb-3 rounded-4 overflow-hidden shadow-sm">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                Are scholarships available?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-muted">
+                Yes. EduPrime offers merit-based scholarships covering up to 100% of tuition fees, as well as need-based financial aid and special scholarships for women in STEM and students from underprivileged backgrounds.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item border-0 rounded-4 overflow-hidden shadow-sm">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                Can international students apply?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-muted">
+                Absolutely. EduPrime welcomes international students and provides dedicated support for visa processing, housing, orientation, and cultural integration. All programs are available in English.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-section pt-5 pb-3 text-white">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-4">
+        <a class="d-flex align-items-center gap-2 text-decoration-none text-white mb-3" href="index.html">
+          <i class="bi bi-mortarboard-fill fs-3 text-warning"></i>
+          <span class="fw-bold fs-4">EduPrime</span>
+        </a>
+        <p class="text-white-50 small">Empowering minds and shaping futures since 1985.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6 class="text-warning fw-bold mb-3">Quick Links</h6>
+        <ul class="list-unstyled footer-links small">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6 class="text-warning fw-bold mb-3">Programs</h6>
+        <ul class="list-unstyled footer-links small">
+          <li><a href="courses.html">Computer Science</a></li>
+          <li><a href="courses.html">Business (BBA/MBA)</a></li>
+          <li><a href="courses.html">Engineering</a></li>
+          <li><a href="courses.html">Social Sciences</a></li>
+          <li><a href="courses.html">Law</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="text-warning fw-bold mb-3">Contact Info</h6>
+        <ul class="list-unstyled small text-white-50">
+          <li class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i>123 University Avenue, Dhaka 1207, Bangladesh</li>
+          <li class="mb-2"><i class="bi bi-telephone-fill text-warning me-2"></i>+880 1700-000000</li>
+          <li class="mb-2"><i class="bi bi-envelope-fill text-warning me-2"></i>info@eduprime.edu</li>
+          <li><i class="bi bi-clock-fill text-warning me-2"></i>Mon – Fri: 8:00 AM – 5:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary" />
+    <div class="d-flex flex-wrap justify-content-between align-items-center small text-white-50">
+      <span>&copy; 2026 EduPrime Institute. All rights reserved.</span>
+      <span>Designed with <i class="bi bi-heart-fill text-danger"></i> for education</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

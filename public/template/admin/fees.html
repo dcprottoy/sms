@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ফি ব্যবস্থাপনা — এডুপ্রাইম অ্যাডমিন</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<div class="sidebar-overlay"></div>
+<div class="dash-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+      <div class="logo-text"><h6>এডুপ্রাইম</h6><small>অ্যাডমিন প্যানেল</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">প্রধান মেনু</div>
+      <a href="index.html"    class="nav-item-dash" data-page="index.html"><span class="nav-icon"><i class="bi bi-grid-fill"></i></span><span class="nav-label">ড্যাশবোর্ড</span></a>
+      <a href="students.html" class="nav-item-dash" data-page="students.html"><span class="nav-icon"><i class="bi bi-people-fill"></i></span><span class="nav-label">শিক্ষার্থী</span><span class="nav-badge">১২৪</span></a>
+      <a href="classes.html"  class="nav-item-dash" data-page="classes.html"><span class="nav-icon"><i class="bi bi-journal-bookmark-fill"></i></span><span class="nav-label">শ্রেণি ব্যবস্থাপনা</span></a>
+      <a href="notices.html"  class="nav-item-dash" data-page="notices.html"><span class="nav-icon"><i class="bi bi-bell-fill"></i></span><span class="nav-label">নোটিশ বোর্ড</span><span class="nav-badge">৬</span></a>
+      <div class="sidebar-section-title">একাডেমিক</div>
+
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-person-badge-fill"></i></span>
+        <span class="nav-label">শিক্ষকমণ্ডলী</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="teachers.html" class="nav-sub-item" data-page="teachers.html"><span class="sub-dot"></span>সকল শিক্ষক</a>
+        <a href="teachers.html#add" class="nav-sub-item" data-page="teachers-add.html"><span class="sub-dot"></span>নতুন শিক্ষক যোগ</a>
+        <a href="teachers.html#departments" class="nav-sub-item" data-page="teachers-dept.html"><span class="sub-dot"></span>বিভাগ অনুযায়ী</a>
+      </div>
+
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-calendar3"></i></span>
+        <span class="nav-label">পরীক্ষা সময়সূচি</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="exams.html" class="nav-sub-item" data-page="exams.html"><span class="sub-dot"></span>সময়সূচি তালিকা</a>
+        <a href="exams.html#add" class="nav-sub-item" data-page="exams-add.html"><span class="sub-dot"></span>নতুন পরীক্ষা যোগ</a>
+        <a href="exams.html#upcoming" class="nav-sub-item" data-page="exams-upcoming.html"><span class="sub-dot"></span>আসন্ন পরীক্ষা</a>
+        <a href="exams.html#archive" class="nav-sub-item" data-page="exams-archive.html"><span class="sub-dot"></span>আর্কাইভ</a>
+      </div>
+
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
+        <span class="nav-label">ফলাফল ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="results.html" class="nav-sub-item" data-page="results.html"><span class="sub-dot"></span>ফলাফল তালিকা</a>
+        <a href="results.html#publish" class="nav-sub-item" data-page="results-publish.html"><span class="sub-dot"></span>ফলাফল প্রকাশ</a>
+        <a href="results.html#marksheet" class="nav-sub-item" data-page="results-marksheet.html"><span class="sub-dot"></span>মার্কশিট</a>
+        <a href="results.html#transcript" class="nav-sub-item" data-page="results-transcript.html"><span class="sub-dot"></span>ট্রান্সক্রিপ্ট</a>
+      </div>
+
+      <div class="nav-item-parent open">
+        <span class="nav-icon"><i class="bi bi-cash-coin"></i></span>
+        <span class="nav-label">ফি ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu open" style="display:block">
+        <a href="fees.html" class="nav-sub-item active" data-page="fees.html"><span class="sub-dot"></span>ফি তালিকা</a>
+        <a href="fees-collect.html" class="nav-sub-item" data-page="fees-collect.html"><span class="sub-dot"></span>ফি আদায়</a>
+        <a href="fees-pending.html" class="nav-sub-item" data-page="fees-pending.html"><span class="sub-dot"></span>বকেয়া ফি</a>
+        <a href="fees-history.html" class="nav-sub-item" data-page="fees-history.html"><span class="sub-dot"></span>আদায়ের ইতিহাস</a>
+        <a href="fees-report.html" class="nav-sub-item" data-page="fees-report.html"><span class="sub-dot"></span>আর্থিক রিপোর্ট</a>
+      </div>
+
+      <div class="sidebar-section-title">সেটিংস</div>
+      <a href="#" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-gear-fill"></i></span><span class="nav-label">সাধারণ সেটিংস</span></a>
+      <a href="../index.html" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-house-fill"></i></span><span class="nav-label">মূল ওয়েবসাইট</span></a>
+      <a href="#" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span><span class="nav-label">লগ আউট</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" />
+        <div class="user-info"><h6>প্রফেসর ড. রফিক</h6><small>সুপার অ্যাডমিন</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area" id="mainArea">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle"><i class="bi bi-list"></i></button>
+        <div class="topbar-breadcrumb">প্রশাসন / <span>ফি ব্যবস্থাপনা</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn"><i class="bi bi-search"></i></button>
+        <button class="topbar-icon-btn"><i class="bi bi-bell-fill"></i><span class="notif-dot"></span></button>
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" class="topbar-avatar" />
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- Page header -->
+      <div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+        <div>
+          <h4><i class="bi bi-cash-coin me-2 text-primary"></i>ফি ব্যবস্থাপনা</h4>
+          <p>নতুন ফি তৈরি, সম্পাদনা ও সকল ফি কাঠামো পরিচালনা করুন।</p>
+        </div>
+        <button class="btn btn-primary px-4" data-bs-toggle="modal" data-bs-target="#addFeeModal">
+          <i class="bi bi-plus-circle-fill me-2"></i>নতুন ফি তৈরি করুন
+        </button>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#0d6efd">
+            <div class="stat-icon-wrap" style="background:#dbeafe"><i class="bi bi-receipt text-primary"></i></div>
+            <div class="stat-info"><h3 class="stat-count" data-target="18">0</h3><p>মোট ফি ধরন</p></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#198754">
+            <div class="stat-icon-wrap" style="background:#dcfce7"><i class="bi bi-check2-circle text-success"></i></div>
+            <div class="stat-info"><h3 class="stat-count" data-target="14">0</h3><p>সক্রিয় ফি</p></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#ffc107">
+            <div class="stat-icon-wrap" style="background:#fef9c3"><i class="bi bi-currency-dollar text-warning"></i></div>
+            <div class="stat-info"><h3 class="stat-count" data-target="1250000">0</h3><p>মোট আদায় (৳)</p></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#dc3545">
+            <div class="stat-icon-wrap" style="background:#fee2e2"><i class="bi bi-exclamation-triangle-fill text-danger"></i></div>
+            <div class="stat-info"><h3 class="stat-count" data-target="86000">0</h3><p>মোট বকেয়া (৳)</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="dash-card mb-4">
+        <div class="dash-card-body">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label class="dash-label">ফি খুঁজুন</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                <input type="text" class="dash-input border-start-0 table-search" data-target="#feeTbody" placeholder="নাম, কোড বা ধরন দিয়ে খুঁজুন..." style="border-radius:0 0.5rem 0.5rem 0" />
+              </div>
+            </div>
+            <div class="col-md-2">
+              <label class="dash-label">ফি ধরন</label>
+              <select class="dash-input" id="feeTypeFilter">
+                <option value="">সব ধরন</option>
+                <option>টিউশন ফি</option>
+                <option>ভর্তি ফি</option>
+                <option>পরীক্ষা ফি</option>
+                <option>ল্যাব ফি</option>
+                <option>গ্রন্থাগার ফি</option>
+                <option>অন্যান্য</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="dash-label">শিক্ষাবর্ষ</label>
+              <select class="dash-input">
+                <option>২০২৬–২৭</option>
+                <option>২০২৫–২৬</option>
+                <option>২০২৪–২৫</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="dash-label">অবস্থা</label>
+              <select class="dash-input">
+                <option value="">সব</option>
+                <option>সক্রিয়</option>
+                <option>নিষ্ক্রিয়</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+              <button class="btn btn-primary w-100"><i class="bi bi-funnel-fill me-1"></i>ফিল্টার</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fee list table -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h6><i class="bi bi-list-ul"></i> ফি কাঠামো তালিকা</h6>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-success"><i class="bi bi-file-earmark-excel me-1"></i>Excel</button>
+            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</button>
+          </div>
+        </div>
+        <div class="dash-card-body p-0">
+          <div class="table-responsive">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>ফি কোড</th>
+                  <th>ফির নাম</th>
+                  <th>ধরন</th>
+                  <th>প্রযোজ্য</th>
+                  <th>পরিমাণ (৳)</th>
+                  <th>বারবারতা</th>
+                  <th>শেষ তারিখ</th>
+                  <th>অবস্থা</th>
+                  <th>কার্যক্রম</th>
+                </tr>
+              </thead>
+              <tbody id="feeTbody">
+                <tr>
+                  <td class="text-muted small">১</td>
+                  <td><span class="tag tag-primary">FEE-TU-001</span></td>
+                  <td class="fw-semibold">স্নাতক টিউশন ফি</td>
+                  <td>টিউশন ফি</td>
+                  <td class="text-muted small">সকল স্নাতক</td>
+                  <td class="fw-bold text-dark">৪৫,০০০</td>
+                  <td><span class="tag tag-info">সেমিস্টার</span></td>
+                  <td class="text-muted small">৩০ সেপ্টেম্বর, ২০২৬</td>
+                  <td><span class="tag tag-success">সক্রিয়</span></td>
+                  <td>
+                    <div class="d-flex gap-1">
+                      <button class="btn btn-xs btn-outline-primary" title="দেখুন"><i class="bi bi-eye-fill"></i></button>
+                      <button class="btn btn-xs btn-outline-warning" title="সম্পাদনা" data-bs-toggle="modal" data-bs-target="#editFeeModal"><i class="bi bi-pencil-fill"></i></button>
+                      <button class="btn btn-xs btn-outline-danger btn-delete" data-name="স্নাতক টিউশন ফি" title="মুছুন"><i class="bi bi-trash-fill"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-muted small">২</td>
+                  <td><span class="tag tag-success">FEE-AD-001</span></td>
+                  <td class="fw-semibold">নতুন ভর্তি ফি</td>
+                  <td>ভর্তি ফি</td>
+                  <td class="text-muted small">সকল নতুন শিক্ষার্থী</td>
+                  <td class="fw-bold text-dark">১৫,০০০</td>
+                  <td><span class="tag tag-dark">এককালীন</span></td>
+                  <td class="text-muted small">১৫ আগস্ট, ২০২৬</td>
+                  <td><span class="tag tag-success">সক্রিয়</span></td>
+                  <td>
+                    <div class="d-flex gap-1">
+                      <button class="btn btn-xs btn-outline-primary"><i class="bi bi-eye-fill"></i></button>
+                      <button class="btn btn-xs btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editFeeModal"><i class="bi bi-pencil-fill"></i></button>
+                      <button class="btn btn-xs btn-outline-danger btn-delete" data-name="নতুন ভর্তি ফি"><i class="bi bi-trash-fill"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-muted small">৩</td>
+                  <td><span class="tag tag-warning">FEE-EX-001</span></td>
+                  <td class="fw-semibold">মিড-টার্ম পরীক্ষা ফি</td>
+                  <td>পরীক্ষা ফি</td>
+                  <td class="text-muted small">সকল বিভাগ</td>
+                  <td class="fw-bold text-dark">২,৫০০</td>
+                  <td><span class="tag tag-dark">এককালীন</span></td>
+                  <td class="text-muted small">১৫ আগস্ট, ২০২৬</td>
+                  <td><span class="tag tag-success">সক্রিয়</span></td>
+                  <td>
+                    <div class="d-flex gap-1">
+                      <button class="btn btn-xs btn-outline-primary"><i class="bi bi-eye-fill"></i></button>
+                      <button class="btn btn-xs btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editFeeModal"><i class="bi bi-pencil-fill"></i></button>
+                      <button class="btn btn-xs btn-outline-danger btn-delete" data-name="মিড-টার্ম পরীক্ষা ফি"><i class="bi bi-trash-fill"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-muted small">৪</td>
+                  <td><span class="tag tag-danger">FEE-LB-001</span></td>
+                  <td class="fw-semibold">কম্পিউটার ল্যাব ফি</td>
+                  <td>ল্যাব ফি</td>
+                  <td class="text-muted small">কম্পিউটার বিজ্ঞান</td>
+                  <td class="fw-bold text-dark">৫,০০০</td>
+                  <td><span class="tag tag-info">সেমিস্টার</span></td>
+                  <td class="text-muted small">৩০ সেপ্টেম্বর, ২০২৬</td>
+                  <td><span class="tag tag-success">সক্রিয়</span></td>
+                  <td>
+                    <div class="d-flex gap-1">
+                      <button class="btn btn-xs btn-outline-primary"><i class="bi bi-eye-fill"></i></button>
+                      <button class="btn btn-xs btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editFeeModal"><i class="bi bi-pencil-fill"></i></button>
+                      <button class="btn btn-xs btn-outline-danger btn-delete" data-name="কম্পিউটার ল্যাব ফি"><i class="bi bi-trash-fill"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-muted small">৫</td>
+                  <td><span class="tag tag-dark">FEE-LB-002</span></td>
+                  <td class="fw-semibold">গ্রন্থাগার সদস্যপদ ফি</td>
+                  <td>গ্রন্থাগার ফি</td>
+                  <td class="text-muted small">সকল শিক্ষার্থী</td>
+                  <td class="fw-bold text-dark">১,২০০</td>
+                  <td><span class="tag tag-primary">বার্ষিক</span></td>
+                  <td class="text-muted small">৩১ ডিসেম্বর, ২০২৬</td>
+                  <td><span class="tag tag-warning">নিষ্ক্রিয়</span></td>
+                  <td>
+                    <div class="d-flex gap-1">
+                      <button class="btn btn-xs btn-outline-primary"><i class="bi bi-eye-fill"></i></button>
+                      <button class="btn btn-xs btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editFeeModal"><i class="bi bi-pencil-fill"></i></button>
+                      <button class="btn btn-xs btn-outline-danger btn-delete" data-name="গ্রন্থাগার সদস্যপদ ফি"><i class="bi bi-trash-fill"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dash-card-body border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <small class="text-muted">১৮টির মধ্যে ১–৫ দেখাচ্ছে</small>
+          <nav>
+            <ul class="pagination pagination-sm mb-0">
+              <li class="page-item disabled"><a class="page-link" href="#">পূর্ববর্তী</a></li>
+              <li class="page-item active"><a class="page-link" href="#">১</a></li>
+              <li class="page-item"><a class="page-link" href="#">২</a></li>
+              <li class="page-item"><a class="page-link" href="#">৩</a></li>
+              <li class="page-item"><a class="page-link" href="#">পরবর্তী</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-area -->
+</div><!-- /dash-wrapper -->
+
+<!-- ===== Create New Fee Modal ===== -->
+<div class="modal fade" id="addFeeModal" tabindex="-1" aria-labelledby="addFeeModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#0a1628,#1a3a6e)">
+        <h5 class="modal-title text-white" id="addFeeModalLabel">
+          <i class="bi bi-plus-circle-fill me-2 text-warning"></i>নতুন ফি তৈরি করুন
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="বন্ধ"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form class="dash-form" id="createFeeForm" novalidate>
+
+          <!-- Section: Basic info -->
+          <p class="text-muted small fw-semibold text-uppercase mb-3" style="letter-spacing:.5px">
+            <i class="bi bi-info-circle me-1"></i>মৌলিক তথ্য
+          </p>
+          <div class="row g-3 mb-4">
+            <div class="col-md-8">
+              <label class="dash-label" for="feeName">ফির নাম <span class="text-danger">*</span></label>
+              <input type="text" class="dash-input" id="feeName" name="feeName" placeholder="যেমন: স্নাতক টিউশন ফি — ফল সেমিস্টার ২০২৬" required />
+            </div>
+            <div class="col-md-4">
+              <label class="dash-label" for="feeCode">ফি কোড <span class="text-danger">*</span></label>
+              <input type="text" class="dash-input" id="feeCode" name="feeCode" placeholder="FEE-TU-002" required />
+            </div>
+            <div class="col-md-6">
+              <label class="dash-label" for="feeType">ফি ধরন <span class="text-danger">*</span></label>
+              <select class="dash-input" id="feeType" name="feeType" required>
+                <option value="" disabled selected>বেছে নিন</option>
+                <option value="tuition">টিউশন ফি</option>
+                <option value="admission">ভর্তি ফি</option>
+                <option value="exam">পরীক্ষা ফি</option>
+                <option value="lab">ল্যাব ফি</option>
+                <option value="library">গ্রন্থাগার ফি</option>
+                <option value="transport">যাতায়াত ফি</option>
+                <option value="hostel">আবাসিক ফি</option>
+                <option value="other">অন্যান্য</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="dash-label" for="feeFrequency">বারবারতা <span class="text-danger">*</span></label>
+              <select class="dash-input" id="feeFrequency" name="feeFrequency" required>
+                <option value="" disabled selected>বেছে নিন</option>
+                <option value="once">এককালীন</option>
+                <option value="monthly">মাসিক</option>
+                <option value="semester">সেমিস্টার</option>
+                <option value="annual">বার্ষিক</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Section: Amount -->
+          <p class="text-muted small fw-semibold text-uppercase mb-3" style="letter-spacing:.5px">
+            <i class="bi bi-currency-exchange me-1"></i>পরিমাণ ও জরিমানা
+          </p>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <label class="dash-label" for="feeAmount">পরিমাণ (৳) <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text">৳</span>
+                <input type="number" class="dash-input" id="feeAmount" name="feeAmount" placeholder="45000" min="0" step="1" required style="border-radius:0 0.5rem 0.5rem 0" />
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label class="dash-label" for="lateFineType">বিলম্ব জরিমানা</label>
+              <select class="dash-input" id="lateFineType" name="lateFineType">
+                <option value="none">কোনো জরিমানা নেই</option>
+                <option value="fixed">নির্দিষ্ট পরিমাণ</option>
+                <option value="percent">শতকরা (%)</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="dash-label" for="lateFineValue">জরিমানার মান</label>
+              <input type="number" class="dash-input" id="lateFineValue" name="lateFineValue" placeholder="৫০০ বা ৫%" min="0" />
+            </div>
+          </div>
+
+          <!-- Section: Applicability -->
+          <p class="text-muted small fw-semibold text-uppercase mb-3" style="letter-spacing:.5px">
+            <i class="bi bi-people me-1"></i>প্রযোজ্যতা
+          </p>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="dash-label" for="applicableTo">কার জন্য প্রযোজ্য <span class="text-danger">*</span></label>
+              <select class="dash-input" id="applicableTo" name="applicableTo" required>
+                <option value="" disabled selected>বেছে নিন</option>
+                <option value="all">সকল শিক্ষার্থী</option>
+                <option value="undergrad">স্নাতক শিক্ষার্থী</option>
+                <option value="postgrad">স্নাতকোত্তর শিক্ষার্থী</option>
+                <option value="school">স্কুল শিক্ষার্থী</option>
+                <option value="department">নির্দিষ্ট বিভাগ</option>
+                <option value="class">নির্দিষ্ট শ্রেণি/বর্ষ</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="dash-label" for="feeDepartment">বিভাগ</label>
+              <select class="dash-input" id="feeDepartment" name="feeDepartment">
+                <option value="">সব বিভাগ</option>
+                <option>কম্পিউটার বিজ্ঞান</option>
+                <option>ব্যবসায় প্রশাসন</option>
+                <option>প্রকৌশল</option>
+                <option>সমাজবিজ্ঞান</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="dash-label" for="feeClassYear">শ্রেণি / বর্ষ</label>
+              <select class="dash-input" id="feeClassYear" name="feeClassYear">
+                <option value="">সব বর্ষ</option>
+                <option>১ম বর্ষ</option>
+                <option>২য় বর্ষ</option>
+                <option>৩য় বর্ষ</option>
+                <option>৪র্থ বর্ষ</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="dash-label" for="feeProgram">প্রোগ্রাম</label>
+              <select class="dash-input" id="feeProgram" name="feeProgram">
+                <option value="">সব প্রোগ্রাম</option>
+                <option>B.Sc</option>
+                <option>BBA</option>
+                <option>B.Eng</option>
+                <option>MBA</option>
+                <option>M.Sc</option>
+                <option>ডিপ্লোমা</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Section: Schedule -->
+          <p class="text-muted small fw-semibold text-uppercase mb-3" style="letter-spacing:.5px">
+            <i class="bi bi-calendar3 me-1"></i>সময়সূচি
+          </p>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <label class="dash-label" for="academicYear">শিক্ষাবর্ষ <span class="text-danger">*</span></label>
+              <select class="dash-input" id="academicYear" name="academicYear" required>
+                <option value="2026-27" selected>২০২৬–২৭</option>
+                <option value="2025-26">২০২৫–২৬</option>
+                <option value="2024-25">২০২৪–২৫</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="dash-label" for="feeSemester">সেমিস্টার</label>
+              <select class="dash-input" id="feeSemester" name="feeSemester">
+                <option value="">সারা বছর</option>
+                <option>ফল সেমিস্টার</option>
+                <option>স্প্রিং সেমিস্টার</option>
+                <option>গ্রীষ্ম সেমিস্টার</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="dash-label" for="feeStatus">অবস্থা</label>
+              <select class="dash-input" id="feeStatus" name="feeStatus">
+                <option value="active" selected>সক্রিয়</option>
+                <option value="inactive">নিষ্ক্রিয়</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="dash-label" for="dueDate">শেষ তারিখ (Due Date) <span class="text-danger">*</span></label>
+              <input type="date" class="dash-input" id="dueDate" name="dueDate" required />
+            </div>
+            <div class="col-md-6">
+              <label class="dash-label" for="effectiveFrom">কার্যকর হবে (থেকে)</label>
+              <input type="date" class="dash-input" id="effectiveFrom" name="effectiveFrom" />
+            </div>
+          </div>
+
+          <!-- Section: Notes -->
+          <div class="mb-2">
+            <label class="dash-label" for="feeDescription">বিবরণ / নোট</label>
+            <textarea class="dash-input" id="feeDescription" name="feeDescription" rows="3" placeholder="অতিরিক্ত নির্দেশনা, শর্তাবলী বা বিশেষ নোট লিখুন..."></textarea>
+          </div>
+
+          <div class="form-check mt-3">
+            <input class="form-check-input" type="checkbox" id="feeMandatory" name="feeMandatory" checked />
+            <label class="form-check-label small text-muted" for="feeMandatory">
+              এটি বাধ্যতামূলক ফি — সকল প্রযোজ্য শিক্ষার্থীর জন্য আদায় করতে হবে
+            </label>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">বাতিল</button>
+            <button type="reset" class="btn btn-outline-primary"><i class="bi bi-arrow-counterclockwise me-1"></i>রিসেট</button>
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="bi bi-floppy-fill me-2"></i>ফি সংরক্ষণ করুন
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Edit Fee Modal ===== -->
+<div class="modal fade" id="editFeeModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#0a1628,#1a3a6e)">
+        <h5 class="modal-title text-white"><i class="bi bi-pencil-fill me-2 text-warning"></i>ফি সম্পাদনা</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form class="dash-form">
+          <div class="row g-3">
+            <div class="col-md-8"><label class="dash-label">ফির নাম</label><input type="text" class="dash-input" value="স্নাতক টিউশন ফি" /></div>
+            <div class="col-md-4"><label class="dash-label">ফি কোড</label><input type="text" class="dash-input" value="FEE-TU-001" readonly style="background:#f0f4fb" /></div>
+            <div class="col-md-4"><label class="dash-label">পরিমাণ (৳)</label><input type="number" class="dash-input" value="45000" /></div>
+            <div class="col-md-4"><label class="dash-label">শেষ তারিখ</label><input type="date" class="dash-input" value="2026-09-30" /></div>
+            <div class="col-md-4"><label class="dash-label">অবস্থা</label><select class="dash-input"><option selected>সক্রিয়</option><option>নিষ্ক্রিয়</option></select></div>
+          </div>
+          <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">বাতিল</button>
+            <button type="submit" class="btn btn-warning px-4"><i class="bi bi-floppy-fill me-2"></i>আপডেট করুন</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+  $(function () {
+    /* Close modal after successful fee create */
+    $('#createFeeForm').on('submit', function () {
+      setTimeout(function () {
+        var modal = bootstrap.Modal.getInstance(document.getElementById('addFeeModal'));
+        if (modal) modal.hide();
+        $('#createFeeForm')[0].reset();
+      }, 1300);
+    });
+
+    /* Auto-generate fee code from type */
+    $('#feeType').on('change', function () {
+      var codes = {
+        tuition: 'FEE-TU', admission: 'FEE-AD', exam: 'FEE-EX',
+        lab: 'FEE-LB', library: 'FEE-LI', transport: 'FEE-TR',
+        hostel: 'FEE-HS', other: 'FEE-OT'
+      };
+      var prefix = codes[$(this).val()] || 'FEE-XX';
+      var num = String(Math.floor(Math.random() * 900) + 100);
+      if (!$('#feeCode').val()) {
+        $('#feeCode').val(prefix + '-' + num);
+      }
+    });
+  });
+</script>
+</body>
+</html>

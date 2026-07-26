@@ -1,0 +1,11 @@
+{
+    "name": "AppSetup",
+    "alias": "appsetup",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\AppSetup\\Providers\\AppSetupServiceProvider"
+    ],
+    "files": []
+}

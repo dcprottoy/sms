@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ভর্তি ব্যবস্থাপনা — এডুপ্রাইম অ্যাডমিন</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <style>
+    .app-detail-modal .detail-row {
+      display: flex;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f0f4fb;
+    }
+    .app-detail-modal .detail-row:last-child { border-bottom: none; }
+    .app-detail-modal .detail-label { color: #6c757d; font-size: 0.85rem; min-width: 140px; }
+    .app-detail-modal .detail-value { font-weight: 600; font-size: 0.9rem; }
+
+    .app-status-tabs .nav-link {
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      color: #6c757d;
+      transition: all 0.2s;
+    }
+    .app-status-tabs .nav-link.active {
+      color: #fff;
+    }
+    .app-status-tabs .nav-link .count-badge {
+      display: inline-block;
+      min-width: 20px;
+      padding: 0.1rem 0.4rem;
+      border-radius: 1rem;
+      font-size: 0.7rem;
+      margin-left: 0.3rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 2rem;
+      padding-bottom: 1.5rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #e8eef8;
+    }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-dot {
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #e8eef8;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #6c757d;
+    }
+    .empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; }
+  </style>
+</head>
+<body>
+<div class="sidebar-overlay"></div>
+<div class="dash-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+      <div class="logo-text"><h6>এডুপ্রাইম</h6><small>অ্যাডমিন প্যানেল</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">প্রধান মেনু</div>
+      <a href="index.html" class="nav-item-dash" data-page="index.html"><span class="nav-icon"><i class="bi bi-grid-fill"></i></span><span class="nav-label">ড্যাশবোর্ড</span></a>
+      <a href="students.html" class="nav-item-dash" data-page="students.html"><span class="nav-icon"><i class="bi bi-people-fill"></i></span><span class="nav-label">শিক্ষার্থী</span><span class="nav-badge">১২৪</span></a>
+      <a href="admissions.html" class="nav-item-dash active" data-page="admissions.html"><span class="nav-icon"><i class="bi bi-file-earmark-person-fill"></i></span><span class="nav-label">ভর্তি আবেদন</span><span class="nav-badge nav-badge-warning" id="pendingBadge">০</span></a>
+      <a href="classes.html" class="nav-item-dash" data-page="classes.html"><span class="nav-icon"><i class="bi bi-journal-bookmark-fill"></i></span><span class="nav-label">শ্রেণি ব্যবস্থাপনা</span></a>
+      <a href="notices.html" class="nav-item-dash" data-page="notices.html"><span class="nav-icon"><i class="bi bi-bell-fill"></i></span><span class="nav-label">নোটিশ বোর্ড</span><span class="nav-badge">৬</span></a>
+
+      <div class="sidebar-section-title">একাডেমিক</div>
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-person-badge-fill"></i></span>
+        <span class="nav-label">শিক্ষকমণ্ডলী</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="teachers.html" class="nav-sub-item" data-page="teachers.html"><span class="sub-dot"></span>সকল শিক্ষক</a>
+        <a href="teachers.html#add" class="nav-sub-item" data-page="teachers-add.html"><span class="sub-dot"></span>নতুন শিক্ষক যোগ</a>
+        <a href="teachers.html#departments" class="nav-sub-item" data-page="teachers-dept.html"><span class="sub-dot"></span>বিভাগ অনুযায়ী</a>
+      </div>
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-calendar3"></i></span>
+        <span class="nav-label">পরীক্ষা সময়সূচি</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="exams.html" class="nav-sub-item" data-page="exams.html"><span class="sub-dot"></span>সময়সূচি তালিকা</a>
+        <a href="exams.html#add" class="nav-sub-item" data-page="exams-add.html"><span class="sub-dot"></span>নতুন পরীক্ষা যোগ</a>
+        <a href="exams.html#upcoming" class="nav-sub-item" data-page="excomes-upcoming.html"><span class="sub-dot"></span>আসন্ন পরীক্ষা</a>
+        <a href="exams.html#archive" class="nav-sub-item" data-page="exams-archive.html"><span class="sub-dot"></span>আর্কাইভ</a>
+      </div>
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
+        <span class="nav-label">ফলাফল ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="results.html" class="nav-sub-item" data-page="results.html"><span class="sub-dot"></span>ফলাফল তালিকা</a>
+        <a href="results.html#publish" class="nav-sub-item" data-page="results-publish.html"><span class="sub-dot"></span>ফলাফল প্রকাশ</a>
+        <a href="results.html#marksheet" class="nav-sub-item" data-page="results-marksheet.html"><span class="sub-dot"></span>মার্কশিট</a>
+        <a href="results.html#transcript" class="nav-sub-item" data-page="results-transcript.html"><span class="sub-dot"></span>ট্রান্সক্রিপ্ট</a>
+      </div>
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-cash-coin"></i></span>
+        <span class="nav-label">ফি ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="fees.html" class="nav-sub-item" data-page="fees.html"><span class="sub-dot"></span>ফি তালিকা</a>
+        <a href="fees-collect.html" class="nav-sub-item" data-page="fees-collect.html"><span class="sub-dot"></span>ফি আদায়</a>
+        <a href="fees-pending.html" class="nav-sub-item" data-page="fees-pending.html"><span class="sub-dot"></span>বকেয়া ফি</a>
+        <a href="fees-history.html" class="nav-sub-item" data-page="fees-history.html"><span class="sub-dot"></span>আদায়ের ইতিহাস</a>
+        <a href="fees-report.html" class="nav-sub-item" data-page="fees-report.html"><span class="sub-dot"></span>আর্থিক রিপোর্ট</a>
+      </div>
+
+      <div class="sidebar-section-title">সেটিংস</div>
+      <a href="#" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-gear-fill"></i></span><span class="nav-label">সাধারণ সেটিংস</span></a>
+      <a href="../index.html" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-house-fill"></i></span><span class="nav-label">মূল ওয়েবসাইট</span></a>
+      <a href="#" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span><span class="nav-label">লগ আউট</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" />
+        <div class="user-info"><h6>প্রফেসর ড. রফিক</h6><small>সুপার অ্যাডমিন</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area" id="mainArea">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle"><i class="bi bi-list"></i></button>
+        <div class="topbar-breadcrumb">প্রশাসন / <span>ভর্তি ব্যবস্থাপনা</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn"><i class="bi bi-search"></i></button>
+        <button class="topbar-icon-btn"><i class="bi bi-bell-fill"></i><span class="notif-dot"></span></button>
+        <button class="topbar-icon-btn"><i class="bi bi-envelope-fill"></i></button>
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" class="topbar-avatar" />
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+      <!-- Page Header -->
+      <div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+        <div>
+          <h4><i class="bi bi-file-earmark-person-fill me-2 text-primary"></i>ভর্তি ব্যবস্থাপনা</h4>
+          <p>অনলাইনে প্রাপ্ত ভর্তি আবেদনগুলো পর্যালোচনা ও ব্যবস্থাপনা করুন।</p>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-primary px-3" id="exportBtn"><i class="bi bi-download me-1"></i>এক্সপোর্ট</button>
+          <button class="btn btn-sm btn-primary px-3" id="refreshBtn"><i class="bi bi-arrow-clockwise me-1"></i>রিফ্রেশ</button>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="stat-card" style="--sc-color:#0d6efd">
+            <div class="stat-icon-wrap" style="background:#dbeafe"><i class="bi bi-file-earmark-person-fill text-primary"></i></div>
+            <div class="stat-info">
+              <h3 class="stat-count" id="totalCount">0</h3>
+              <p>মোট আবেদন</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card" style="--sc-color:#ffc107">
+            <div class="stat-icon-wrap" style="background:#fef9c3"><i class="bi bi-hourglass-split text-warning"></i></div>
+            <div class="stat-info">
+              <h3 class="stat-count" id="pendingCount">0</h3>
+              <p>পর্যালোচনাধীন</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card" style="--sc-color:#198754">
+            <div class="stat-icon-wrap" style="background:#dcfce7"><i class="bi bi-check-circle-fill text-success"></i></div>
+            <div class="stat-info">
+              <h3 class="stat-count" id="approvedCount">0</h3>
+              <p>গৃহীত</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card" style="--sc-color:#dc3545">
+            <div class="stat-icon-wrap" style="background:#fee2e2"><i class="bi bi-x-circle-fill text-danger"></i></div>
+            <div class="stat-info">
+              <h3 class="stat-count" id="rejectedCount">0</h3>
+              <p>বাতিল</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs + Search -->
+      <div class="dash-card mb-4">
+        <div class="dash-card-header">
+          <h6><i class="bi bi-funnel-fill"></i> আবেদন তালিকা</h6>
+          <input type="text" class="form-control form-control-sm table-search" data-target="#appTableBody" style="max-width:260px" placeholder="নাম, আইডি বা বিভাগ খুঁজুন..." />
+        </div>
+        <div class="dash-card-body p-0">
+          <div class="table-responsive">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>ট্র্যাকিং আইডি</th>
+                  <th>আবেদনকারী</th>
+                  <th>বিভাগ</th>
+                  <th>প্রোগ্রাম</th>
+                  <th>আবেদনের তারিখ</th>
+                  <th>অবস্থা</th>
+                  <th>কার্যক্রম</th>
+                </tr>
+              </thead>
+              <tbody id="appTableBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div id="emptyState" class="empty-state" style="display:none">
+            <i class="bi bi-inbox d-block"></i>
+            <h5 class="fw-bold">কোনো আবেদন পাওয়া যায়নি</h5>
+            <p>এখনো কোনো অনলাইন ভর্তি আবেদন জমা হয়নি। <a href="../admission.html" target="_blank">ভর্তি ফরম</a> থেকে নতুন আবেদন যোগ করুন।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Department Breakdown -->
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="dash-card h-100">
+            <div class="dash-card-header">
+              <h6><i class="bi bi-bar-chart-fill"></i> বিভাগ অনুযায়ী আবেদন</h6>
+            </div>
+            <div class="dash-card-body">
+              <div id="deptBreakdown">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="dash-card h-100">
+            <div class="dash-card-header">
+              <h6><i class="bi bi-activity"></i> সাম্প্রতিক কার্যক্রম</h6>
+            </div>
+            <div class="dash-card-body">
+              <ul class="activity-feed" id="activityFeed">
+                <!-- Populated by JS -->
+              </ul>
+              <div id="activityEmpty" class="text-center text-muted py-3" style="display:none">
+                <small>কোনো সাম্প্রতিক কার্যক্রম নেই</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-area -->
+</div><!-- /dash-wrapper -->
+
+<!-- Application Detail Modal -->
+<div class="modal fade" id="appDetailModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content app-detail-modal">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="bi bi-file-earmark-person me-2 text-primary"></i>আবেদন বিস্তারিত</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Populated by JS -->
+      </div>
+      <div class="modal-footer" id="modalFooter">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+$(function () {
+
+  var STORAGE_KEY = 'eduprime_applications';
+  var ACTIVITY_KEY = 'eduprime_admission_activity';
+
+  function getApplications() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  }
+
+  function saveApplications(apps) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+  }
+
+  function getActivity() {
+    return JSON.parse(localStorage.getItem(ACTIVITY_KEY) || '[]');
+  }
+
+  function addActivity(msg, color) {
+    var acts = getActivity();
+    acts.unshift({ msg: msg, color: color || '#0d6efd', time: new Date().toISOString() });
+    if (acts.length > 50) acts = acts.slice(0, 50);
+    localStorage.setItem(ACTIVITY_KEY, JSON.stringify(acts));
+  }
+
+  function banglaDate(isoStr) {
+    try {
+      return new Date(isoStr).toLocaleDateString('bn-BD', { year: 'numeric', month: 'short', day: 'numeric' });
+    } catch (e) { return '-'; }
+  }
+
+  function relativeTime(isoStr) {
+    var diff = Date.now() - new Date(isoStr).getTime();
+    var mins = Math.floor(diff / 60000);
+    if (mins < 1) return 'এইমাত্র';
+    if (mins < 60) return mins + ' মিনিট আগে';
+    var hrs = Math.floor(mins / 60);
+    if (hrs < 24) return hrs + ' ঘণ্টা আগে';
+    var days = Math.floor(hrs / 24);
+    if (days < 7) return days + ' দিন আগে';
+    return banglaDate(isoStr);
+  }
+
+  var statusLabels = {
+    pending: '<span class="tag tag-warning">পর্যালোচনাধীন</span>',
+    approved: '<span class="tag tag-success">গৃহীত</span>',
+    rejected: '<span class="tag tag-danger">বাতিল</span>'
+  };
+
+  var deptColors = {
+    'কম্পিউটার বিজ্ঞান': '#0d6efd', 'তথ্য ও যোগাযোগ প্রযুক্তি': '#0dcaf0',
+    'ব্যবসায় প্রশাসন': '#198754', 'ইংরেজি': '#6f42c1',
+    'ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং': '#ffc107', 'সিভিল ইঞ্জিনিয়ারিং': '#dc3545',
+    'মেকানিক্যাল ইঞ্জিনিয়ারিং': '#fd7e14', 'গণিত': '#20c997',
+    'পদার্থবিজ্ঞান': '#6610f2', 'সমাজবিজ্ঞান': '#6c757d', 'আইন': '#0d6efd'
+  };
+
+  function renderTable(filter) {
+    var apps = getApplications();
+    var filtered = filter === 'all' ? apps : apps.filter(function (a) { return a.status === filter; });
+    var $tbody = $('#appTableBody');
+    $tbody.empty();
+
+    if (filtered.length === 0) {
+      $('#emptyState').show();
+      $tbody.closest('.table-responsive').hide();
+    } else {
+      $('#emptyState').hide();
+      $tbody.closest('.table-responsive').show();
+    }
+
+    filtered.reverse().forEach(function (app) {
+      var d = app.data || {};
+      var name = d.name_bn || d.name_en || 'অজ্ঞাত';
+      var dept = d.department || '-';
+      var prog = d.program_type || '-';
+      var date = banglaDate(app.date);
+
+      $tbody.append(
+        '<tr>' +
+          '<td><strong class="text-primary">' + app.id + '</strong></td>' +
+          '<td><div class="d-flex align-items-center gap-2">' +
+            '<img src="https://randomuser.me/api/portraits/lego/' + (app.id.charCodeAt(app.id.length-1) % 10) + '.jpg" width="32" height="32" class="rounded-circle" />' +
+            '<div><span class="fw-semibold d-block">' + name + '</span><small class="text-muted">' + (d.phone || '') + '</small></div>' +
+          '</div></td>' +
+          '<td><span class="tag" style="background:' + (deptColors[dept] || '#6c757d') + '22;color:' + (deptColors[dept] || '#6c757d') + ';border:1px solid ' + (deptColors[dept] || '#6c757d') + '33">' + dept + '</span></td>' +
+          '<td>' + prog + '</td>' +
+          '<td class="text-muted">' + date + '</td>' +
+          '<td>' + (statusLabels[app.status] || '') + '</td>' +
+          '<td>' +
+            '<div class="d-flex gap-1">' +
+              '<button class="btn btn-sm btn-outline-primary view-btn" data-id="' + app.id + '" title="বিস্তারিত"><i class="bi bi-eye"></i></button>' +
+              (app.status === 'pending' ?
+                '<button class="btn btn-sm btn-outline-success approve-btn" data-id="' + app.id + '" title="গ্রহণ"><i class="bi bi-check-lg"></i></button>' +
+                '<button class="btn btn-sm btn-outline-danger reject-btn" data-id="' + app.id + '" title="বাতিল"><i class="bi bi-x-lg"></i></button>'
+              : '') +
+            '</div>' +
+          '</td>' +
+        '</tr>'
+      );
+    });
+  }
+
+  function updateStats() {
+    var apps = getApplications();
+    var pending = apps.filter(function (a) { return a.status === 'pending'; }).length;
+    var approved = apps.filter(function (a) { return a.status === 'approved'; }).length;
+    var rejected = apps.filter(function (a) { return a.status === 'rejected'; }).length;
+
+    $('#totalCount').text(apps.length);
+    $('#pendingCount').text(pending);
+    $('#approvedCount').text(approved);
+    $('#rejectedCount').text(rejected);
+
+    // Update pending badge in sidebar
+    $('#pendingBadge').text(pending > 0 ? pending : '');
+
+    // Department breakdown
+    var deptMap = {};
+    apps.forEach(function (a) {
+      var dept = (a.data && a.data.department) || 'অন্যান্য';
+      deptMap[dept] = (deptMap[dept] || 0) + 1;
+    });
+
+    var $breakdown = $('#deptBreakdown');
+    $breakdown.empty();
+    var total = apps.length || 1;
+    $.each(deptMap, function (dept, count) {
+      var pct = Math.round((count / total) * 100);
+      var color = deptColors[dept] || '#6c757d';
+      $breakdown.append(
+        '<div class="mb-3">' +
+          '<div class="d-flex justify-content-between mb-1">' +
+            '<span class="small fw-semibold">' + dept + '</span>' +
+            '<span class="small text-muted">' + count + ' (' + pct + '%)</span>' +
+          '</div>' +
+          '<div class="progress" style="height:8px;border-radius:4px">' +
+            '<div class="progress-bar" style="width:' + pct + '%;background:' + color + '"></div>' +
+          '</div>' +
+        '</div>'
+      );
+    });
+    if (apps.length === 0) {
+      $breakdown.html('<div class="text-center text-muted py-3"><small>ডেটা নেই</small></div>');
+    }
+  }
+
+  function renderActivity() {
+    var acts = getActivity();
+    var $feed = $('#activityFeed');
+    $feed.empty();
+
+    if (acts.length === 0) {
+      $('#activityEmpty').show();
+    } else {
+      $('#activityEmpty').hide();
+      acts.slice(0, 10).forEach(function (a) {
+        $feed.append(
+          '<li class="activity-item">' +
+            '<div class="activity-dot" style="background:' + a.color + '"></div>' +
+            '<div><p>' + a.msg + '</p><small>' + relativeTime(a.time) + '</small></div>' +
+          '</li>'
+        );
+      });
+    }
+  }
+
+  function updateStatus(id, newStatus, remarks) {
+    var apps = getApplications();
+    var idx = apps.findIndex(function (a) { return a.id === id; });
+    if (idx === -1) return;
+
+    var app = apps[idx];
+    var oldStatus = app.status;
+    app.status = newStatus;
+    if (remarks) app.remarks = remarks;
+    app.processedDate = new Date().toISOString();
+    saveApplications(apps);
+
+    var name = (app.data && app.data.name_bn) || app.id;
+    var color = newStatus === 'approved' ? '#198754' : '#dc3545';
+    var label = newStatus === 'approved' ? 'গৃহীত হয়েছে' : 'বাতিল করা হয়েছে';
+    addActivity('<strong>' + name + '</strong>-এর আবেদন (' + app.id + ') ' + label, color);
+
+    renderTable('all');
+    updateStats();
+    renderActivity();
+    window.showToast(name + '-এর আবেদন ' + label, newStatus === 'approved' ? 'success' : 'danger');
+  }
+
+  function showDetail(id) {
+    var apps = getApplications();
+    var app = apps.find(function (a) { return a.id === id; });
+    if (!app) return;
+
+    var d = app.data || {};
+    var fieldLabels = {
+      name_bn: 'নাম (বাংলা)', name_en: 'নাম (ইংরেজি)', father_name: 'পিতার নাম',
+      mother_name: 'মাতার নাম', dob: 'জন্ম তারিখ', gender: 'লিঙ্গ',
+      phone: 'মোবাইল', email: 'ইমেইল', address: 'ঠিকানা',
+      guardian_phone: 'অভিভাবক মোবাইল', guardian_relation: 'সম্পর্ক',
+      prev_school: 'পূর্ববর্তী শিক্ষাপ্রতিষ্ঠান', board: 'বোর্ড',
+      last_exam: 'শেষ পরীক্ষা', passing_year: 'পাসের বছর',
+      gpa: 'GPA/মার্কস', roll: 'রোল', reg: 'রেজিস্ট্রেশন',
+      extras: 'অতিরিক্ত যোগ্যতা', department: 'বিভাগ', program_type: 'প্রোগ্রাম',
+      shift: 'শিফট', campus: 'ক্যাম্পাস', motivation: 'মোটিভেশন'
+    };
+
+    var html = '';
+    html += '<div class="mb-3 d-flex justify-content-between align-items-center">';
+    html += '<div><h5 class="fw-bold mb-1">' + app.id + '</h5><small class="text-muted">আবেদনের তারিখ: ' + banglaDate(app.date) + '</small></div>';
+    html += '<div>' + (statusLabels[app.status] || '') + '</div></div>';
+
+    html += '<div class="row g-4">';
+    html += '<div class="col-md-8">';
+    html += '<h6 class="fw-bold text-primary mb-3"><i class="bi bi-person-fill me-1"></i>ব্যক্তিগত ও একাডেমিক তথ্য</h6>';
+
+    $.each(fieldLabels, function (key, label) {
+      if (d[key]) {
+        html += '<div class="detail-row"><span class="detail-label">' + label + '</span><span class="detail-value">' + d[key] + '</span></div>';
+      }
+    });
+
+    // Files
+    if (app.files && Object.keys(app.files).length > 0) {
+      html += '<h6 class="fw-bold text-primary mt-3 mb-2"><i class="bi bi-paperclip me-1"></i>আপলোডকৃত নথি</h6>';
+      $.each(app.files, function (key, fname) {
+        html += '<div class="detail-row"><span class="detail-label">' + key + '</span><span class="detail-value"><i class="bi bi-file-earmark me-1"></i>' + fname + '</span></div>';
+      });
+    }
+    html += '</div>';
+
+    // Sidebar info
+    html += '<div class="col-md-4">';
+    html += '<div class="p-3 bg-light rounded-3">';
+    html += '<h6 class="fw-bold mb-3"><i class="bi bi-info-circle me-1"></i>দ্রুত তথ্য</h6>';
+    html += '<div class="detail-row"><span class="detail-label">আইডি</span><span class="detail-value text-primary">' + app.id + '</span></div>';
+    html += '<div class="detail-row"><span class="detail-label">স্ট্যাটাস</span><span class="detail-value">' + (statusLabels[app.status] || '-') + '</span></div>';
+    html += '<div class="detail-row"><span class="detail-label">তারিখ</span><span class="detail-value">' + banglaDate(app.date) + '</span></div>';
+    if (app.processedDate) {
+      html += '<div class="detail-row"><span class="detail-label">প্রক্রিয়াকরণ</span><span class="detail-value">' + banglaDate(app.processedDate) + '</span></div>';
+    }
+    if (app.remarks) {
+      html += '<div class="detail-row"><span class="detail-label">মন্তব্য</span><span class="detail-value">' + app.remarks + '</span></div>';
+    }
+    html += '</div></div></div>';
+
+    $('#modalBody').html(html);
+
+    // Footer with actions
+    var footerHtml = '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">বন্ধ করুন</button>';
+    if (app.status === 'pending') {
+      footerHtml =
+        '<div class="d-flex gap-2">' +
+          '<input type="text" class="form-control form-control-sm" id="remarkInput" placeholder="মন্তব্য (ঐচ্ছিক)" style="max-width:250px" />' +
+          '<button class="btn btn-sm btn-success px-3 approve-detail-btn" data-id="' + app.id + '"><i class="bi bi-check-lg me-1"></i>গ্রহণ</button>' +
+          '<button class="btn btn-sm btn-danger px-3 reject-detail-btn" data-id="' + app.id + '"><i class="bi bi-x-lg me-1"></i>বাতিল</button>' +
+          '<button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">বন্ধ</button>' +
+        '</div>';
+    }
+    $('#modalFooter').html(footerHtml);
+
+    var modal = new bootstrap.Modal(document.getElementById('appDetailModal'));
+    modal.show();
+  }
+
+  // Approve / Reject buttons
+  $(document).on('click', '.approve-btn', function () {
+    var id = $(this).data('id');
+    if (confirm('এই আবেদন গ্রহণ করবেন?')) {
+      updateStatus(id, 'approved');
+    }
+  });
+
+  $(document).on('click', '.reject-btn', function () {
+    var id = $(this).data('id');
+    var reason = prompt('বাতিলের কারণ লিখুন (ঐচ্ছিক):');
+    updateStatus(id, 'rejected', reason || '');
+  });
+
+  $(document).on('click', '.approve-detail-btn', function () {
+    var id = $(this).data('id');
+    var remark = $('#remarkInput').val();
+    updateStatus(id, 'approved', remark);
+    bootstrap.Modal.getInstance(document.getElementById('appDetailModal')).hide();
+  });
+
+  $(document).on('click', '.reject-detail-btn', function () {
+    var id = $(this).data('id');
+    var remark = $('#remarkInput').val() || 'কারণ উল্লেখ করা হয়নি';
+    updateStatus(id, 'rejected', remark);
+    bootstrap.Modal.getInstance(document.getElementById('appDetailModal')).hide();
+  });
+
+  // View button
+  $(document).on('click', '.view-btn', function () {
+    showDetail($(this).data('id'));
+  });
+
+  // Filter tabs
+  $(document).on('click', '.app-filter-tab', function () {
+    $('.app-filter-tab').removeClass('active');
+    $(this).addClass('active');
+    renderTable($(this).data('filter'));
+  });
+
+  // Refresh
+  $('#refreshBtn').on('click', function () {
+    renderTable('all');
+    updateStats();
+    renderActivity();
+    window.showToast('তালিকা রিফ্রেশ করা হয়েছে', 'info');
+  });
+
+  // Export CSV
+  $('#exportBtn').on('click', function () {
+    var apps = getApplications();
+    if (apps.length === 0) { window.showToast('এক্সপোর্ট করার মতো ডেটা নেই', 'warning'); return; }
+
+    var csv = '\uFEFFট্র্যাকিং আইডি,নাম,পিতা,মোবাইল,বিভাগ,প্রোগ্রাম,GPA,স্ট্যাটাস,তারিখ\n';
+    apps.forEach(function (a) {
+      var d = a.data || {};
+      csv += [a.id, d.name_bn, d.father_name, d.phone, d.department, d.program_type, d.gpa, a.status, banglaDate(a.date)].join(',') + '\n';
+    });
+
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'admissions_export_' + new Date().toISOString().slice(0, 10) + '.csv';
+    link.click();
+    window.showToast('CSV ফাইল ডাউনলোড হচ্ছে', 'success');
+  });
+
+  // Initial render
+  renderTable('all');
+  updateStats();
+  renderActivity();
+
+  // Seed sample data if empty (for demo)
+  if (getApplications().length === 0) {
+    var sampleData = [
+      { name_bn: 'মোহাম্মদ রাহুল হোসেন', name_en: 'Mohammad Rahul Hossain', father_name: 'মোঃ করিম হোসেন', mother_name: 'রাশেদা বেগম', dob: '2004-03-15', gender: 'পুরুষ', phone: '01712345678', email: 'rahul@email.com', address: 'ধানমন্ডি, ঢাকা', guardian_phone: '01711111111', guardian_relation: 'পিতা', prev_school: 'ঢাকা কলেজ', board: 'ঢাকা বোর্ড', last_exam: 'HSC', passing_year: '2024', gpa: '5.00', department: 'কম্পিউটার বিজ্ঞান', program_type: 'B.Sc', shift: 'মর্নিং', campus: 'মূল ক্যাম্পাস' },
+      { name_bn: 'ফাতিমা আক্তার', name_en: 'Fatima Akter', father_name: 'আব্দুল হক', mother_name: 'নুরজাহান বেগম', dob: '2003-08-22', gender: 'মহিলা', phone: '01812345678', email: 'fatima@email.com', address: 'মিরপুর, ঢাকা', guardian_phone: '01811111111', guardian_relation: 'পিতা', prev_school: 'মিরপুর সরকারি কলেজ', board: 'ঢাকা বোর্ড', last_exam: 'HSC', passing_year: '2024', gpa: '4.88', department: 'ব্যবসায় প্রশাসন', program_type: 'BBA', shift: 'ডে', campus: 'মূল ক্যাম্পাস' },
+      { name_bn: 'তানভীর ইবনে আহমেদ', name_en: 'Tanvir Ibn Ahmed', father_name: 'ইবনে আহমেদ', mother_name: 'সাবরিনা ইসলাম', dob: '2002-11-05', gender: 'পুরুষ', phone: '01912345678', email: 'tanvir@email.com', address: 'উত্তরা, ঢাকা', guardian_phone: '01911111111', guardian_relation: 'পিতা', prev_school: 'উত্তরা ক্যান্টনমেন্ট কলেজ', board: 'ঢাকা বোর্ড', last_exam: 'HSC', passing_year: '2024', gpa: '4.92', department: 'ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং', program_type: 'B.Eng', shift: 'মর্নিং', campus: 'দ্বিতীয় ক্যাম্পাস' },
+      { name_bn: 'সাবরিনা রহমান', name_en: 'Sabrina Rahman', father_name: 'রহমান আলী', mother_name: 'আমিনা খানম', dob: '2005-01-20', gender: 'মহিলা', phone: '01612345678', email: 'sabrina@email.com', address: 'বনানী, ঢাকা', guardian_phone: '01611111111', guardian_relation: 'মাতা', prev_school: 'বনানী মহিলা কলেজ', board: 'ঢাকা বোর্ড', last_exam: 'HSC', passing_year: '2025', gpa: '5.00', department: 'ইংরেজি', program_type: 'BA', shift: 'ইভনিং', campus: 'মূল ক্যাম্পাস' },
+      { name_bn: 'রাকিব হাসান', name_en: 'Rakib Hasan', father_name: 'মোঃ হাসান মাহমুদ', mother_name: 'রোকেয়া বেগম', dob: '2003-06-10', gender: 'পুরুষ', phone: '01512345678', email: 'rakib@email.com', address: 'গুলশান, ঢাকা', guardian_phone: '01511111111', guardian_relation: 'পিতা', prev_school: 'গুলশান মডেল স্কুল ও কলেজ', board: 'ঢাকা বোর্ড', last_exam: 'HSC', passing_year: '2024', gpa: '4.75', department: 'কম্পিউটার বিজ্ঞান', program_type: 'B.Sc', shift: 'ডে', campus: 'মূল ক্যাম্পাস' }
+    ];
+
+    var apps = [];
+    sampleData.forEach(function (d, i) {
+      var statuses = ['pending', 'pending', 'pending', 'approved', 'rejected'];
+      apps.push({
+        id: 'EDP-2026-' + String(i + 1).padStart(4, '0'),
+        data: d,
+        files: {},
+        status: statuses[i],
+        date: new Date(Date.now() - (i * 86400000)).toISOString(),
+        remarks: i === 4 ? 'GPA অপর্যাপ্ত' : (i === 3 ? 'মেধাবী শিক্ষার্থী' : ''),
+        processedDate: (statuses[i] !== 'pending') ? new Date().toISOString() : null
+      });
+    });
+
+    saveApplications(apps);
+
+    // Seed activity
+    var sampleActivity = [
+      { msg: '<strong>সাবরিনা রহমান</strong>-এর আবেদন (EDP-2026-0004) গৃহীত হয়েছে', color: '#198754', time: new Date(Date.now() - 3600000).toISOString() },
+      { msg: '<strong>রাকিব হাসান</strong>-এর আবেদন (EDP-2026-0005) বাতিল করা হয়েছে', color: '#dc3545', time: new Date(Date.now() - 7200000).toISOString() },
+      { msg: 'নতুন ভর্তি আবেদন প্রাপ্ত হয়েছে — <strong>EDP-2026-0005</strong>', color: '#0d6efd', time: new Date(Date.now() - 86400000).toISOString() },
+      { msg: 'নতুন ভর্তি আবেদন প্রাপ্ত হয়েছে — <strong>EDP-2026-0004</strong>', color: '#0d6efd', time: new Date(Date.now() - 172800000).toISOString() },
+      { msg: 'নতুন ভর্তি আবেদন প্রাপ্ত হয়েছে — <strong>EDP-2026-0003</strong>', color: '#0d6efd', time: new Date(Date.now() - 259200000).toISOString() }
+    ];
+    localStorage.setItem(ACTIVITY_KEY, JSON.stringify(sampleActivity));
+
+    renderTable('all');
+    updateStats();
+    renderActivity();
+  }
+
+});
+</script>
+</body>
+</html>

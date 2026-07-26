@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/appsetup",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\AppSetup\\": "app/",
+            "Modules\\AppSetup\\Database\\Factories\\": "database/factories/",
+            "Modules\\AppSetup\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\AppSetup\\Tests\\": "tests/"
+        }
+    }
+}

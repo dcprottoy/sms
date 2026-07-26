@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নোটিশ বোর্ড ব্যবস্থাপনা — এডুপ্রাইম অ্যাডমিন</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<div class="sidebar-overlay"></div>
+<div class="dash-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+      <div class="logo-text"><h6>এডুপ্রাইম</h6><small>অ্যাডমিন প্যানেল</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">প্রধান মেনু</div>
+      <a href="index.html"    class="nav-item-dash"><span class="nav-icon"><i class="bi bi-grid-fill"></i></span><span class="nav-label">ড্যাশবোর্ড</span></a>
+      <a href="students.html" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-people-fill"></i></span><span class="nav-label">শিক্ষার্থী</span><span class="nav-badge">১২৪</span></a>
+      <a href="classes.html"  class="nav-item-dash"><span class="nav-icon"><i class="bi bi-journal-bookmark-fill"></i></span><span class="nav-label">শ্রেণি ব্যবস্থাপনা</span></a>
+      <a href="notices.html"  class="nav-item-dash active"><span class="nav-icon"><i class="bi bi-bell-fill"></i></span><span class="nav-label">নোটিশ বোর্ড</span><span class="nav-badge">৬</span></a>
+      <div class="sidebar-section-title">একাডেমিক</div>
+
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-person-badge-fill"></i></span>
+        <span class="nav-label">শিক্ষকমণ্ডলী</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="teachers.html" class="nav-sub-item" data-page="teachers.html"><span class="sub-dot"></span>সকল শিক্ষক</a>
+        <a href="teachers.html#add" class="nav-sub-item" data-page="teachers-add.html"><span class="sub-dot"></span>নতুন শিক্ষক যোগ</a>
+        <a href="teachers.html#departments" class="nav-sub-item" data-page="teachers-dept.html"><span class="sub-dot"></span>বিভাগ অনুযায়ী</a>
+      </div>
+
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-calendar3"></i></span>
+        <span class="nav-label">পরীক্ষা সময়সূচি</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="exams.html" class="nav-sub-item" data-page="exams.html"><span class="sub-dot"></span>সময়সূচি তালিকা</a>
+        <a href="exams.html#add" class="nav-sub-item" data-page="exams-add.html"><span class="sub-dot"></span>নতুন পরীক্ষা যোগ</a>
+        <a href="exams.html#upcoming" class="nav-sub-item" data-page="exams-upcoming.html"><span class="sub-dot"></span>আসন্ন পরীক্ষা</a>
+        <a href="exams.html#archive" class="nav-sub-item" data-page="exams-archive.html"><span class="sub-dot"></span>আর্কাইভ</a>
+      </div>
+
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
+        <span class="nav-label">ফলাফল ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="results.html" class="nav-sub-item" data-page="results.html"><span class="sub-dot"></span>ফলাফল তালিকা</a>
+        <a href="results.html#publish" class="nav-sub-item" data-page="results-publish.html"><span class="sub-dot"></span>ফলাফল প্রকাশ</a>
+        <a href="results.html#marksheet" class="nav-sub-item" data-page="results-marksheet.html"><span class="sub-dot"></span>মার্কশিট</a>
+        <a href="results.html#transcript" class="nav-sub-item" data-page="results-transcript.html"><span class="sub-dot"></span>ট্রান্সক্রিপ্ট</a>
+      </div>
+
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-cash-coin"></i></span>
+        <span class="nav-label">ফি ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="fees.html" class="nav-sub-item" data-page="fees.html"><span class="sub-dot"></span>ফি তালিকা</a>
+        <a href="fees-collect.html" class="nav-sub-item" data-page="fees-collect.html"><span class="sub-dot"></span>ফি আদায়</a>
+        <a href="fees-pending.html" class="nav-sub-item" data-page="fees-pending.html"><span class="sub-dot"></span>বকেয়া ফি</a>
+        <a href="fees-history.html" class="nav-sub-item" data-page="fees-history.html"><span class="sub-dot"></span>আদায়ের ইতিহাস</a>
+        <a href="fees-report.html" class="nav-sub-item" data-page="fees-report.html"><span class="sub-dot"></span>আর্থিক রিপোর্ট</a>
+      </div>
+
+      <div class="sidebar-section-title">সেটিংস</div>
+      <a href="#" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-gear-fill"></i></span><span class="nav-label">সাধারণ সেটিংস</span></a>
+      <a href="../index.html" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-house-fill"></i></span><span class="nav-label">মূল ওয়েবসাইট</span></a>
+      <a href="#" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span><span class="nav-label">লগ আউট</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" />
+        <div class="user-info"><h6>প্রফেসর ড. রফিক</h6><small>সুপার অ্যাডমিন</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area" id="mainArea">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle"><i class="bi bi-list"></i></button>
+        <div class="topbar-breadcrumb">প্রশাসন / <span>নোটিশ বোর্ড</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn"><i class="bi bi-search"></i></button>
+        <button class="topbar-icon-btn"><i class="bi bi-bell-fill"></i><span class="notif-dot"></span></button>
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" class="topbar-avatar" />
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+        <div>
+          <h4><i class="bi bi-bell-fill me-2 text-primary"></i>নোটিশ বোর্ড ব্যবস্থাপনা</h4>
+          <p>সকল নোটিশ, ঘোষণা এবং ইভেন্ট তৈরি, সম্পাদনা ও মুছে ফেলুন।</p>
+        </div>
+        <button class="btn btn-primary px-4" data-bs-toggle="modal" data-bs-target="#addNoticeModal">
+          <i class="bi bi-plus-circle-fill me-2"></i>নতুন নোটিশ যোগ করুন
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#0d6efd">
+            <div class="stat-icon-wrap" style="background:#dbeafe"><i class="bi bi-journals text-primary"></i></div>
+            <div class="stat-info"><h3 class="stat-count" data-target="24">0</h3><p>মোট নোটিশ</p></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#198754">
+            <div class="stat-icon-wrap" style="background:#dcfce7"><i class="bi bi-eye-fill text-success"></i></div>
+            <div class="stat-info"><h3 class="stat-count" data-target="18">0</h3><p>প্রকাশিত</p></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#ffc107">
+            <div class="stat-icon-wrap" style="background:#fef9c3"><i class="bi bi-clock-fill text-warning"></i></div>
+            <div class="stat-info"><h3 class="stat-count" data-target="4">0</h3><p>খসড়া</p></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#dc3545">
+            <div class="stat-icon-wrap" style="background:#fee2e2"><i class="bi bi-calendar-x text-danger"></i></div>
+            <div class="stat-info"><h3 class="stat-count" data-target="2">0</h3><p>মেয়াদ শেষ</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notices list -->
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h6><i class="bi bi-list-ul"></i> সকল নোটিশ</h6>
+              <input type="text" class="dash-input table-search" data-target="#noticeTbody" placeholder="নোটিশ খুঁজুন..." style="width:200px" />
+            </div>
+            <div class="dash-card-body p-0">
+              <div class="notice-list" id="noticeTbody">
+
+                <div class="notice-list-item">
+                  <div class="notice-priority bg-danger"></div>
+                  <div class="notice-content">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                      <h6 class="fw-bold mb-0">ভর্তি চলছে — ফল সেমিস্টার ২০২৬</h6>
+                      <span class="tag tag-danger">জরুরি</span>
+                    </div>
+                    <p class="text-muted small mb-2">সকল স্নাতক ও স্নাতকোত্তর প্রোগ্রামে আবেদন শুরু হয়েছে। শেষ তারিখ: ১৫ আগস্ট, ২০২৬।</p>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+                      <div class="d-flex gap-3">
+                        <span><i class="bi bi-calendar3 text-muted me-1"></i>১০ জুলাই, ২০২৬</span>
+                        <span><i class="bi bi-person text-muted me-1"></i>প্রফেসর ড. রফিক</span>
+                      </div>
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-xs btn-outline-primary"><i class="bi bi-eye-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editNoticeModal"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-danger btn-delete" data-name="ভর্তি চলছে — ফল সেমিস্টার ২০২৬"><i class="bi bi-trash-fill"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="notice-list-item">
+                  <div class="notice-priority bg-primary"></div>
+                  <div class="notice-content">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                      <h6 class="fw-bold mb-0">মেধা বৃত্তি কার্যক্রম ২০২৬–২৭</h6>
+                      <span class="tag tag-primary">বৃত্তি</span>
+                    </div>
+                    <p class="text-muted small mb-2">১০০% পর্যন্ত টিউশন ফি মওকুফ। একাডেমিক রেকর্ড সহ স্টুডেন্ট পোর্টালে আবেদন করুন।</p>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+                      <div class="d-flex gap-3">
+                        <span><i class="bi bi-calendar3 text-muted me-1"></i>৮ জুলাই, ২০২৬</span>
+                        <span><i class="bi bi-person text-muted me-1"></i>প্রফেসর ড. রফিক</span>
+                      </div>
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-xs btn-outline-primary"><i class="bi bi-eye-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editNoticeModal"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-danger btn-delete" data-name="মেধা বৃত্তি কার্যক্রম ২০২৬–২৭"><i class="bi bi-trash-fill"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="notice-list-item">
+                  <div class="notice-priority bg-success"></div>
+                  <div class="notice-content">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                      <h6 class="fw-bold mb-0">বার্ষিক টেক ফেস্ট ২০২৬ — নিবন্ধন চলছে</h6>
+                      <span class="tag tag-success">অনুষ্ঠান</span>
+                    </div>
+                    <p class="text-muted small mb-2">হ্যাকাথন, ওয়ার্কশপ ও টেক টকসহ ৩ দিনের উৎসবে যোগ দিন। সকল নিবন্ধিত শিক্ষার্থীর জন্য উন্মুক্ত।</p>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+                      <div class="d-flex gap-3">
+                        <span><i class="bi bi-calendar3 text-muted me-1"></i>৫ জুলাই, ২০২৬</span>
+                        <span><i class="bi bi-person text-muted me-1"></i>প্রফেসর ড. রফিক</span>
+                      </div>
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-xs btn-outline-primary"><i class="bi bi-eye-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editNoticeModal"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-danger btn-delete" data-name="বার্ষিক টেক ফেস্ট ২০২৬"><i class="bi bi-trash-fill"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="notice-list-item">
+                  <div class="notice-priority bg-warning"></div>
+                  <div class="notice-content">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                      <h6 class="fw-bold mb-0">মিড-টার্ম পরীক্ষার সময়সূচি প্রকাশিত</h6>
+                      <span class="tag tag-warning">পরীক্ষা</span>
+                    </div>
+                    <p class="text-muted small mb-2">সকল বিভাগের মিড-টার্ম পরীক্ষা ২০ আগস্ট, ২০২৬ থেকে শুরু হবে। সময়সূচি ডাউনলোড করুন।</p>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+                      <div class="d-flex gap-3">
+                        <span><i class="bi bi-calendar3 text-muted me-1"></i>৩ জুলাই, ২০২৬</span>
+                        <span><i class="bi bi-person text-muted me-1"></i>প্রফেসর ড. রফিক</span>
+                      </div>
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-xs btn-outline-primary"><i class="bi bi-eye-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editNoticeModal"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-danger btn-delete" data-name="মিড-টার্ম পরীক্ষার সময়সূচি"><i class="bi bi-trash-fill"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar actions -->
+        <div class="col-lg-4">
+          <div class="dash-card mb-3">
+            <div class="dash-card-header">
+              <h6><i class="bi bi-funnel-fill"></i> ফিল্টার</h6>
+            </div>
+            <div class="dash-card-body">
+              <div class="d-flex flex-column gap-2">
+                <button class="btn btn-outline-primary btn-sm text-start"><i class="bi bi-circle-fill me-2 text-danger" style="font-size:.5rem"></i>জরুরি (২)</button>
+                <button class="btn btn-outline-primary btn-sm text-start"><i class="bi bi-circle-fill me-2 text-primary" style="font-size:.5rem"></i>বৃত্তি (৪)</button>
+                <button class="btn btn-outline-primary btn-sm text-start"><i class="bi bi-circle-fill me-2 text-success" style="font-size:.5rem"></i>অনুষ্ঠান (৮)</button>
+                <button class="btn btn-outline-primary btn-sm text-start"><i class="bi bi-circle-fill me-2 text-warning" style="font-size:.5rem"></i>পরীক্ষা (৬)</button>
+                <button class="btn btn-outline-primary btn-sm text-start"><i class="bi bi-circle-fill me-2 text-info" style="font-size:.5rem"></i>বিনিময় (৪)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h6><i class="bi bi-calendar3"></i> আসন্ন ইভেন্ট</h6>
+            </div>
+            <div class="dash-card-body">
+              <div class="d-flex flex-column gap-3">
+                <div class="d-flex gap-2">
+                  <div class="event-date text-center" style="background:#f0f4fb;border-radius:.5rem;padding:.3rem .5rem;min-width:44px">
+                    <span class="d-block fw-bold">২০</span><small class="text-muted" style="font-size:.65rem">আগস্ট</small>
+                  </div>
+                  <div><h6 class="fw-semibold mb-0 small">মিড-টার্ম পরীক্ষা শুরু</h6><small class="text-muted">সকল বিভাগ</small></div>
+                </div>
+                <div class="d-flex gap-2">
+                  <div class="event-date text-center" style="background:#f0f4fb;border-radius:.5rem;padding:.3rem .5rem;min-width:44px">
+                    <span class="d-block fw-bold">২৫</span><small class="text-muted" style="font-size:.65rem">আগস্ট</small>
+                  </div>
+                  <div><h6 class="fw-semibold mb-0 small">বার্ষিক টেক ফেস্ট</h6><small class="text-muted">মূল অডিটোরিয়াম</small></div>
+                </div>
+                <div class="d-flex gap-2">
+                  <div class="event-date text-center" style="background:#f0f4fb;border-radius:.5rem;padding:.3rem .5rem;min-width:44px">
+                    <span class="d-block fw-bold">০১</span><small class="text-muted" style="font-size:.65rem">সেপ্টেম্বর</small>
+                  </div>
+                  <div><h6 class="fw-semibold mb-0 small">নবীনবরণ দিবস</h6><small class="text-muted">সকল নতুন শিক্ষার্থী</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div>
+</div>
+
+<!-- Add Notice Modal -->
+<div class="modal fade" id="addNoticeModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#0a1628,#1a3a6e)">
+        <h5 class="modal-title text-white"><i class="bi bi-plus-circle-fill me-2 text-warning"></i>নতুন নোটিশ যোগ করুন</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form class="dash-form">
+          <div class="row g-3">
+            <div class="col-12"><label class="dash-label">শিরোনাম <span class="text-danger">*</span></label><input type="text" class="dash-input" placeholder="নোটিশের শিরোনাম লিখুন" required /></div>
+            <div class="col-md-6">
+              <label class="dash-label">ক্যাটাগরি</label>
+              <select class="dash-input">
+                <option>জরুরি</option><option>বৃত্তি</option><option>অনুষ্ঠান</option><option>পরীক্ষা</option><option>বিনিময়</option><option>সাধারণ</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="dash-label">অবস্থা</label>
+              <select class="dash-input">
+                <option>প্রকাশিত</option><option>খসড়া</option>
+              </select>
+            </div>
+            <div class="col-12"><label class="dash-label">বিবরণ <span class="text-danger">*</span></label><textarea class="dash-input" rows="4" placeholder="সম্পূর্ণ বিবরণ লিখুন..." required></textarea></div>
+            <div class="col-md-6"><label class="dash-label">প্রকাশের তারিখ</label><input type="date" class="dash-input" /></div>
+            <div class="col-md-6"><label class="dash-label">মেয়াদ শেষের তারিখ</label><input type="date" class="dash-input" /></div>
+          </div>
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">বাতিল</button>
+            <button type="submit" class="btn btn-primary px-4"><i class="bi bi-floppy-fill me-2"></i>সংরক্ষণ করুন</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Notice Modal -->
+<div class="modal fade" id="editNoticeModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#0a1628,#1a3a6e)">
+        <h5 class="modal-title text-white"><i class="bi bi-pencil-fill me-2 text-warning"></i>নোটিশ সম্পাদনা</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form class="dash-form">
+          <div class="row g-3">
+            <div class="col-12"><label class="dash-label">শিরোনাম</label><input type="text" class="dash-input" value="ভর্তি চলছে — ফল সেমিস্টার ২০২৬" /></div>
+            <div class="col-12"><label class="dash-label">অবস্থা</label><select class="dash-input"><option selected>প্রকাশিত</option><option>খসড়া</option></select></div>
+          </div>
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">বাতিল</button>
+            <button type="submit" class="btn btn-warning px-4"><i class="bi bi-floppy-fill me-2"></i>আপডেট করুন</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="js/dashboard.js"></script>
+<style>
+  .btn-xs { padding: 3px 8px; font-size: .75rem; }
+  .notice-list-item { display: flex; gap: 1rem; padding: 1.1rem 1.25rem; border-bottom: 1px solid #f0f4fb; transition: var(--transition); }
+  .notice-list-item:hover { background: #f5f8ff; }
+  .notice-list-item:last-child { border-bottom: none; }
+  .notice-priority { width: 4px; border-radius: 4px; flex-shrink: 0; }
+  .notice-content { flex-grow: 1; }
+</style>
+</body>
+</html>

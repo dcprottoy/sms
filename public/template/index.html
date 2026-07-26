@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>এডুপ্রাইম ইনস্টিটিউট - শিক্ষায় শ্রেষ্ঠত্ব</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <i class="bi bi-mortarboard-fill fs-3 text-warning"></i>
+      <span class="fw-bold fs-4">এডুপ্রাইম</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">হোম</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">আমাদের সম্পর্কে</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.html">কোর্সসমূহ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faculty">শিক্ষকমণ্ডলী</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">যোগাযোগ</a></li>
+        <li class="nav-item"><a class="nav-link" href="admission.html">ভর্তি</a></li>
+      </ul>
+      <a href="admission.html" class="btn btn-warning ms-lg-3 fw-semibold">এখনই আবেদন করুন</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO CAROUSEL ===== -->
+<section id="home">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="স্লাইড ১"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="স্লাইড ২"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="স্লাইড ৩"></button>
+    </div>
+
+    <div class="carousel-inner">
+
+      <!-- Slide 1 -->
+      <div class="carousel-item active hero-slide"
+           style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1400&q=80')">
+        <div class="hero-slide-overlay"></div>
+        <div class="container hero-slide-content">
+          <div class="col-lg-7 text-white">
+            <span class="badge bg-warning text-dark mb-3 px-3 py-2 fs-6 animate-badge">
+              <i class="bi bi-star-fill me-1"></i> অঞ্চলে ১ম স্থান অর্জিত
+            </span>
+            <h1 class="display-4 fw-bold lh-sm mb-4">
+              <span class="text-warning">এডুপ্রাইম</span> ইনস্টিটিউটের সাথে গড়ুন আপনার ভবিষ্যৎ
+            </h1>
+            <p class="lead mb-4 opacity-90">
+              ১৯৮৫ সাল থেকে বিশ্বমানের শিক্ষা, উদ্ভাবনী গবেষণা এবং হাতে-কলমে শেখার অভিজ্ঞতায় শিক্ষার্থীদের ক্ষমতায়ন করছি।
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="courses.html" class="btn btn-warning btn-lg fw-semibold px-4">
+                <i class="bi bi-book-fill me-2"></i>কোর্স দেখুন
+              </a>
+              <a href="about.html" class="btn btn-outline-light btn-lg px-4">
+                আরও জানুন <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item hero-slide"
+           style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1400&q=80')">
+        <div class="hero-slide-overlay"></div>
+        <div class="container hero-slide-content">
+          <div class="col-lg-7 text-white">
+            <span class="badge bg-primary mb-3 px-3 py-2 fs-6">
+              <i class="bi bi-mortarboard-fill me-1"></i> বিশ্বমানের প্রোগ্রাম
+            </span>
+            <h1 class="display-4 fw-bold lh-sm mb-4">
+              প্রতিটি বিভাগে <span class="text-warning">৮৫টিরও বেশি প্রোগ্রাম</span>
+            </h1>
+            <p class="lead mb-4 opacity-90">
+              কম্পিউটার বিজ্ঞান থেকে ব্যবসায়, প্রকৌশল থেকে সমাজবিজ্ঞান — আপনার আবেগ জাগিয়ে তুলবে এমন প্রোগ্রাম খুঁজে নিন।
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="courses.html" class="btn btn-warning btn-lg fw-semibold px-4">
+                <i class="bi bi-grid-fill me-2"></i>প্রোগ্রাম দেখুন
+              </a>
+              <a href="admission.html" class="btn btn-outline-light btn-lg px-4">
+                এখনই আবেদন করুন <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item hero-slide"
+           style="background-image: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1400&q=80')">
+        <div class="hero-slide-overlay"></div>
+        <div class="container hero-slide-content">
+          <div class="col-lg-7 text-white">
+            <span class="badge bg-success mb-3 px-3 py-2 fs-6">
+              <i class="bi bi-graph-up-arrow me-1"></i> ৯৮% চাকরির নিশ্চয়তা
+            </span>
+            <h1 class="display-4 fw-bold lh-sm mb-4">
+              যেখানে স্নাতকরা হয় <span class="text-warning">বিশ্বনেতা</span>
+            </h1>
+            <p class="lead mb-4 opacity-90">
+              আমাদের প্রাক্তন শিক্ষার্থীরা Fortune 500 কোম্পানিতে নেতৃত্ব দেন, সফল স্টার্টআপ পরিচালনা করেন এবং বিশ্বজুড়ে উদ্ভাবন চালিয়ে যান।
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="about.html" class="btn btn-warning btn-lg fw-semibold px-4">
+                <i class="bi bi-people-fill me-2"></i>আমাদের গল্প
+              </a>
+              <a href="contact.html" class="btn btn-outline-light btn-lg px-4">
+                যোগাযোগ করুন <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /carousel-inner -->
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="hero-ctrl-btn"><i class="bi bi-chevron-left fs-4"></i></span>
+      <span class="visually-hidden">পূর্ববর্তী</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="hero-ctrl-btn"><i class="bi bi-chevron-right fs-4"></i></span>
+      <span class="visually-hidden">পরবর্তী</span>
+    </button>
+
+  </div><!-- /heroCarousel -->
+</section>
+
+<!-- ===== NEWS TICKER ===== -->
+<div class="news-ticker-bar d-flex align-items-center">
+  <div class="ticker-label flex-shrink-0">
+    <i class="bi bi-megaphone-fill me-2"></i>সর্বশেষ সংবাদ
+  </div>
+  <div class="ticker-wrapper flex-grow-1 overflow-hidden">
+    <div class="ticker-track">
+      <span class="ticker-item"><i class="bi bi-circle-fill me-2 text-warning" style="font-size:.45rem;vertical-align:middle"></i>২০২৬ সালের ফল সেমিস্টারে ভর্তি চলছে — ১৫ আগস্টের মধ্যে আবেদন করুন!</span>
+      <span class="ticker-item"><i class="bi bi-circle-fill me-2 text-warning" style="font-size:.45rem;vertical-align:middle"></i>জাতীয় শিক্ষা বোর্ড ২০২৬ কর্তৃক এডুপ্রাইম অঞ্চলের শীর্ষ বিশ্ববিদ্যালয় হিসেবে স্বীকৃত।</span>
+      <span class="ticker-item"><i class="bi bi-circle-fill me-2 text-warning" style="font-size:.45rem;vertical-align:middle"></i>নতুন বৃত্তি কার্যক্রম চালু — মেধাবী শিক্ষার্থীদের জন্য ১০০% পর্যন্ত টিউশন ফি মওকুফ।</span>
+      <span class="ticker-item"><i class="bi bi-circle-fill me-2 text-warning" style="font-size:.45rem;vertical-align:middle"></i>৪০টিরও বেশি বিশ্ববিদ্যালয়ের সাথে আন্তর্জাতিক ছাত্র বিনিময় কার্যক্রমে আবেদন গ্রহণ চলছে।</span>
+      <span class="ticker-item"><i class="bi bi-circle-fill me-2 text-warning" style="font-size:.45rem;vertical-align:middle"></i>এডুপ্রাইম গবেষণা কেন্দ্র ৫০০তম পিয়ার-রিভিউড গবেষণাপত্র প্রকাশ করেছে — এক ঐতিহাসিক মাইলফলক!</span>
+      <span class="ticker-item"><i class="bi bi-circle-fill me-2 text-warning" style="font-size:.45rem;vertical-align:middle"></i>বার্ষিক টেক ফেস্ট ২০২৬-এর নিবন্ধন শুরু — আজই স্টুডেন্ট পোর্টালে নিবন্ধন করুন।</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item"><i class="bi bi-circle-fill me-2 text-warning" style="font-size:.45rem;vertical-align:middle"></i>২০২৬ সালের ফল সেমিস্টারে ভর্তি চলছে — ১৫ আগস্টের মধ্যে আবেদন করুন!</span>
+      <span class="ticker-item"><i class="bi bi-circle-fill me-2 text-warning" style="font-size:.45rem;vertical-align:middle"></i>জাতীয় শিক্ষা বোর্ড ২০২৬ কর্তৃক এডুপ্রাইম অঞ্চলের শীর্ষ বিশ্ববিদ্যালয় হিসেবে স্বীকৃত।</span>
+      <span class="ticker-item"><i class="bi bi-circle-fill me-2 text-warning" style="font-size:.45rem;vertical-align:middle"></i>নতুন বৃত্তি কার্যক্রম চালু — মেধাবী শিক্ষার্থীদের জন্য ১০০% পর্যন্ত টিউশন ফি মওকুফ।</span>
+      <span class="ticker-item"><i class="bi bi-circle-fill me-2 text-warning" style="font-size:.45rem;vertical-align:middle"></i>৪০টিরও বেশি বিশ্ববিদ্যালয়ের সাথে আন্তর্জাতিক ছাত্র বিনিময় কার্যক্রমে আবেদন গ্রহণ চলছে।</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STATS ===== -->
+<section class="stats-section py-5 bg-warning">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <h2 class="display-5 fw-bold text-dark counter" data-target="12000">0</h2>
+          <p class="mb-0 fw-semibold text-dark">নিবন্ধিত শিক্ষার্থী</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <h2 class="display-5 fw-bold text-dark counter" data-target="250">0</h2>
+          <p class="mb-0 fw-semibold text-dark">বিশেষজ্ঞ শিক্ষকমণ্ডলী</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <h2 class="display-5 fw-bold text-dark counter" data-target="85">0</h2>
+          <p class="mb-0 fw-semibold text-dark">পরিচালিত প্রোগ্রাম</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <h2 class="display-5 fw-bold text-dark counter" data-target="98">0</h2>
+          <p class="mb-0 fw-semibold text-dark">% চাকরির হার</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT SNIPPET ===== -->
+<section class="py-5 py-lg-6" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="about-img-grid position-relative">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=500&q=80"
+               alt="ক্যাম্পাস" class="img-fluid rounded-4 shadow" />
+          <div class="about-badge bg-primary text-white rounded-4 p-3 shadow-lg position-absolute">
+            <h5 class="fw-bold mb-0">৩৮+</h5>
+            <small>বছরের শ্রেষ্ঠত্ব</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="section-tag">এডুপ্রাইম সম্পর্কে</span>
+        <h2 class="section-heading"><span class="text-primary">একাডেমিক শ্রেষ্ঠত্বের</span> উত্তরাধিকার</h2>
+        <p class="text-muted mb-3">
+          ১৯৮৫ সালে প্রতিষ্ঠিত, এডুপ্রাইম ইনস্টিটিউট অঞ্চলের অন্যতম সম্মানিত শিক্ষাপ্রতিষ্ঠানে পরিণত হয়েছে। আমরা ঐতিহ্যগত একাডেমিক কঠোরতার সাথে আধুনিক, প্রযুক্তিচালিত শিক্ষা পদ্ধতির সমন্বয় করি।
+        </p>
+        <p class="text-muted mb-4">
+          আমাদের অত্যাধুনিক ক্যাম্পাস, বিশ্বমানের ল্যাবরেটরি এবং নিবেদিত শিক্ষকমণ্ডলী এমন একটি পরিবেশ তৈরি করে যেখানে শিক্ষার্থীরা একাডেমিক ও ব্যক্তিগতভাবে বিকশিত হতে পারেন।
+        </p>
+        <div class="row g-3 mb-4">
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-success fs-5"></i>
+              <span>স্বীকৃত প্রোগ্রাম</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-success fs-5"></i>
+              <span>আধুনিক ল্যাব ও গ্রন্থাগার</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-success fs-5"></i>
+              <span>শিল্প অংশীদারিত্ব</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-success fs-5"></i>
+              <span>আন্তর্জাতিক বিনিময় কার্যক্রম</span>
+            </div>
+          </div>
+        </div>
+        <a href="about.html" class="btn btn-primary btn-lg px-4">আমাদের গল্প জানুন</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAIRMAN & PRINCIPAL SPEECH ===== -->
+<section class="speech-section py-5 py-lg-6" id="speeches">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <span class="section-tag">নেতৃত্বের বাণী</span>
+      <h2 class="section-heading">আমাদের <span class="text-primary">নেতাদের কথা</span></h2>
+      <p class="text-muted col-lg-6 mx-auto">দূরদর্শিতা ও শ্রেষ্ঠত্বের পথে পরিচালিত — সরাসরি শুনুন তাদের কাছ থেকে যারা এডুপ্রাইমের ঐতিহ্য গড়ে তুলেছেন।</p>
+    </div>
+
+    <div class="row g-5 align-items-stretch">
+
+      <!-- Chairman -->
+      <div class="col-lg-6">
+        <div class="speech-card h-100">
+          <div class="speech-card-header chairman-header">
+            <div class="speech-header-bg"></div>
+            <div class="speech-header-content d-flex align-items-end gap-4">
+              <div class="speech-avatar-wrap flex-shrink-0">
+                <img src="https://randomuser.me/api/portraits/men/60.jpg"
+                     alt="চেয়ারম্যান" class="speech-avatar" />
+                <span class="speech-avatar-icon bg-warning"><i class="bi bi-award-fill text-dark"></i></span>
+              </div>
+              <div class="pb-1">
+                <h5 class="fw-bold text-white mb-0">প্রফেসর ড. মোহাম্মদ রফিক</h5>
+                <p class="text-warning mb-0 small fw-semibold">চেয়ারম্যান, ট্রাস্টি বোর্ড</p>
+                <p class="text-white-50 mb-0" style="font-size:.78rem">এডুপ্রাইম ইনস্টিটিউট · প্রতিষ্ঠা ১৯৮৫</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="speech-card-body">
+            <div class="speech-quote-icon"><i class="bi bi-quote"></i></div>
+            <p class="speech-text">
+              অত্যন্ত গর্ব ও গভীর দায়িত্ববোধের সাথে আমি আপনাদের এডুপ্রাইম ইনস্টিটিউটে স্বাগত জানাচ্ছি। প্রায় চার দশক ধরে আমরা একাডেমিক শ্রেষ্ঠত্বের আলোকবর্তিকা হিসেবে দাঁড়িয়ে আছি, প্রজন্মের পর প্রজন্ম চিন্তাবিদ, উদ্ভাবক ও নেতা গড়ে তুলছি যারা সমাজে অর্থবহ অবদান রাখছেন।
+            </p>
+            <p class="speech-text mb-0">
+              আমাদের প্রতিশ্রুতি সবসময় সহজ ছিল — এমন একটি পরিবেশ তৈরি করা যেখানে প্রতিটি শিক্ষার্থী তাদের সম্ভাবনা আবিষ্কার করতে পারে, সীমানা অতিক্রম করতে পারে এবং নিজের সেরা সংস্করণে পরিণত হতে পারে। সততা, কৌতূহল ও সহমর্মিতার মূল্যবোধ এডুপ্রাইমের প্রতিটি কাজের কেন্দ্রে রয়ে যাবে।
+            </p>
+            <div class="speech-signature mt-4">
+              <svg viewBox="0 0 180 50" class="signature-svg" aria-hidden="true">
+                <path d="M10,35 Q30,10 50,30 T90,25 Q110,15 130,30 T170,20" stroke="#0d6efd" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M10,40 Q60,38 170,42" stroke="#ffc107" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </svg>
+              <p class="text-muted small mb-0 mt-1">প্রফেসর ড. মোহাম্মদ রফিক</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Principal -->
+      <div class="col-lg-6">
+        <div class="speech-card h-100">
+          <div class="speech-card-header principal-header">
+            <div class="speech-header-bg"></div>
+            <div class="speech-header-content d-flex align-items-end gap-4">
+              <div class="speech-avatar-wrap flex-shrink-0">
+                <img src="https://randomuser.me/api/portraits/women/55.jpg"
+                     alt="অধ্যক্ষ" class="speech-avatar" />
+                <span class="speech-avatar-icon bg-primary"><i class="bi bi-mortarboard-fill text-white"></i></span>
+              </div>
+              <div class="pb-1">
+                <h5 class="fw-bold text-white mb-0">প্রফেসর ড. ফাতেমা খানম</h5>
+                <p class="text-warning mb-0 small fw-semibold">অধ্যক্ষ ও একাডেমিক পরিচালক</p>
+                <p class="text-white-50 mb-0" style="font-size:.78rem">এডুপ্রাইম ইনস্টিটিউট · ২০১২ সাল থেকে</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="speech-card-body">
+            <div class="speech-quote-icon"><i class="bi bi-quote"></i></div>
+            <p class="speech-text">
+              এডুপ্রাইমে আপনাকে স্বাগতম — এমন একটি সম্প্রদায় যেখানে শেখা কখনো থামে না এবং প্রতিটি ধারণাকে বিকশিত হওয়ার সুযোগ দেওয়া হয়। অধ্যক্ষ হিসেবে আমার লক্ষ্য একাডেমিক তত্ত্ব ও বাস্তব জীবনের মধ্যে সেতু গড়া, যাতে আমাদের স্নাতকরা শুধু ডিগ্রিধারী নয়, সমস্যা-সমাধানকারী ও পরিবর্তনের রূপকার হয়।
+            </p>
+            <p class="speech-text mb-0">
+              আমরা প্রতিদিন আমাদের শিক্ষার্থীদের জন্য বিনিয়োগ করি — বিশ্বমানের শিক্ষকমণ্ডলী, আধুনিক অবকাঠামো, আন্তর্জাতিক সহযোগিতা এবং গবেষণা ও উদ্ভাবনের সংস্কৃতির মাধ্যমে। আমি আপনাকে এই অসাধারণ যাত্রার অংশ হতে এবং এডুপ্রাইমের ইতিহাসে আপনার নিজের অধ্যায় রচনা করতে আমন্ত্রণ জানাচ্ছি।
+            </p>
+            <div class="speech-signature mt-4">
+              <svg viewBox="0 0 180 50" class="signature-svg" aria-hidden="true">
+                <path d="M10,30 Q40,5 70,28 T120,22 Q145,12 170,28" stroke="#0d6efd" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M10,40 Q80,36 170,42" stroke="#ffc107" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </svg>
+              <p class="text-muted small mb-0 mt-1">প্রফেসর ড. ফাতেমা খানম</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== COURSES ===== -->
+<section class="py-5 py-lg-6 bg-light" id="courses">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">আমাদের প্রোগ্রাম</span>
+      <h2 class="section-heading">জনপ্রিয় <span class="text-primary">কোর্সসমূহ</span> দেখুন</h2>
+      <p class="text-muted col-lg-7 mx-auto">ভবিষ্যতের জন্য আপনাকে প্রস্তুত করতে ডিজাইন করা স্নাতক, স্নাতকোত্তর ও ডিপ্লোমা প্রোগ্রামের বিস্তৃত পরিসর আবিষ্কার করুন।</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4">
+        <div class="course-card card h-100 border-0 shadow-sm">
+          <div class="card-img-top course-thumb overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&q=80" alt="কম্পিউটার বিজ্ঞান" class="img-fluid" />
+            <span class="course-badge bg-primary">B.Sc / M.Sc</span>
+          </div>
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-laptop-fill text-primary fs-5"></i>
+              <h5 class="mb-0 fw-bold">কম্পিউটার বিজ্ঞান</h5>
+            </div>
+            <p class="text-muted small mb-3">সফটওয়্যার ইঞ্জিনিয়ারিং, AI, ডেটা সায়েন্স, সাইবার সিকিউরিটি এবং আরও অনেক কিছু। ডিজিটাল বিশ্বের জন্য প্রস্তুত হন।</p>
+            <div class="d-flex justify-content-between align-items-center small text-muted">
+              <span><i class="bi bi-people-fill me-1"></i>১,২০০ শিক্ষার্থী</span>
+              <span><i class="bi bi-clock-fill me-1"></i>৪ বছর</span>
+              <span><i class="bi bi-star-fill text-warning me-1"></i>৪.৯</span>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-0 px-4 pb-4">
+            <a href="courses.html" class="btn btn-outline-primary w-100">বিস্তারিত দেখুন</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="course-card card h-100 border-0 shadow-sm">
+          <div class="card-img-top course-thumb overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" alt="ব্যবসায় প্রশাসন" class="img-fluid" />
+            <span class="course-badge bg-success">BBA / MBA</span>
+          </div>
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-briefcase-fill text-success fs-5"></i>
+              <h5 class="mb-0 fw-bold">ব্যবসায় প্রশাসন</h5>
+            </div>
+            <p class="text-muted small mb-3">ফিন্যান্স, মার্কেটিং, HRM এবং উদ্যোক্তা। কর্পোরেট জগতের জন্য নেতৃত্বের দক্ষতা গড়ে তুলুন।</p>
+            <div class="d-flex justify-content-between align-items-center small text-muted">
+              <span><i class="bi bi-people-fill me-1"></i>৯৮০ শিক্ষার্থী</span>
+              <span><i class="bi bi-clock-fill me-1"></i>৪ বছর</span>
+              <span><i class="bi bi-star-fill text-warning me-1"></i>৪.৮</span>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-0 px-4 pb-4">
+            <a href="courses.html" class="btn btn-outline-success w-100">বিস্তারিত দেখুন</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="course-card card h-100 border-0 shadow-sm">
+          <div class="card-img-top course-thumb overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1532094349884-543559c0b254?w=400&q=80" alt="প্রকৌশল" class="img-fluid" />
+            <span class="course-badge bg-danger">B.Eng / M.Eng</span>
+          </div>
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-gear-fill text-danger fs-5"></i>
+              <h5 class="mb-0 fw-bold">প্রকৌশল</h5>
+            </div>
+            <p class="text-muted small mb-3">সিভিল, মেকানিক্যাল, ইলেকট্রিক্যাল ও কেমিক্যাল ইঞ্জিনিয়ারিং, অত্যাধুনিক ল্যাব সুবিধা সহ।</p>
+            <div class="d-flex justify-content-between align-items-center small text-muted">
+              <span><i class="bi bi-people-fill me-1"></i>১,৫০০ শিক্ষার্থী</span>
+              <span><i class="bi bi-clock-fill me-1"></i>৪ বছর</span>
+              <span><i class="bi bi-star-fill text-warning me-1"></i>৪.৭</span>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-0 px-4 pb-4">
+            <a href="courses.html" class="btn btn-outline-danger w-100">বিস্তারিত দেখুন</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5">
+      <a href="courses.html" class="btn btn-primary btn-lg px-5">সকল প্রোগ্রাম দেখুন</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NOTICE BOARD ===== -->
+<section class="notice-board-section py-5 py-lg-6" id="notices">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">আপডেট থাকুন</span>
+      <h2 class="section-heading">নোটিশ <span class="text-primary">বোর্ড</span></h2>
+      <p class="text-muted col-lg-6 mx-auto">এডুপ্রাইম ইনস্টিটিউটের গুরুত্বপূর্ণ ঘোষণা, ইভেন্ট ও আপডেট।</p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Left: pinned board -->
+      <div class="col-lg-8">
+        <div class="notice-board-frame">
+          <div class="notice-board-header d-flex align-items-center justify-content-between px-4 py-3">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-pin-angle-fill fs-5 text-warning"></i>
+              <span class="fw-bold text-white">অফিসিয়াল নোটিশ</span>
+            </div>
+            <span class="badge bg-warning text-dark">৬টি নতুন</span>
+          </div>
+          <div class="notice-board-body p-3 p-md-4">
+
+            <div class="notice-item d-flex gap-3 align-items-start">
+              <div class="notice-pin bg-danger"></div>
+              <div class="flex-grow-1">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-1 mb-1">
+                  <h6 class="fw-bold mb-0">ভর্তি চলছে — ফল সেমিস্টার ২০২৬</h6>
+                  <span class="badge bg-danger-subtle text-danger border border-danger-subtle">জরুরি</span>
+                </div>
+                <p class="text-muted small mb-1">সকল স্নাতক ও স্নাতকোত্তর প্রোগ্রামে আবেদন শুরু হয়েছে। শেষ তারিখ: <strong>১৫ আগস্ট, ২০২৬</strong>।</p>
+                <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>১০ জুলাই, ২০২৬</small>
+              </div>
+            </div>
+
+            <div class="notice-divider"></div>
+
+            <div class="notice-item d-flex gap-3 align-items-start">
+              <div class="notice-pin bg-primary"></div>
+              <div class="flex-grow-1">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-1 mb-1">
+                  <h6 class="fw-bold mb-0">মেধা বৃত্তি কার্যক্রম ২০২৬–২৭</h6>
+                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle">বৃত্তি</span>
+                </div>
+                <p class="text-muted small mb-1">মেধাবী শিক্ষার্থীদের জন্য ১০০% পর্যন্ত টিউশন ফি মওকুফ। একাডেমিক রেকর্ড সহ স্টুডেন্ট পোর্টালে আবেদন করুন।</p>
+                <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>৮ জুলাই, ২০২৬</small>
+              </div>
+            </div>
+
+            <div class="notice-divider"></div>
+
+            <div class="notice-item d-flex gap-3 align-items-start">
+              <div class="notice-pin bg-success"></div>
+              <div class="flex-grow-1">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-1 mb-1">
+                  <h6 class="fw-bold mb-0">বার্ষিক টেক ফেস্ট ২০২৬ — নিবন্ধন চলছে</h6>
+                  <span class="badge bg-success-subtle text-success border border-success-subtle">অনুষ্ঠান</span>
+                </div>
+                <p class="text-muted small mb-1">হ্যাকাথন, ওয়ার্কশপ ও টেক টকসহ ৩ দিনের উৎসবে যোগ দিন। সকল নিবন্ধিত শিক্ষার্থীর জন্য উন্মুক্ত।</p>
+                <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>৫ জুলাই, ২০২৬</small>
+              </div>
+            </div>
+
+            <div class="notice-divider"></div>
+
+            <div class="notice-item d-flex gap-3 align-items-start">
+              <div class="notice-pin bg-warning"></div>
+              <div class="flex-grow-1">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-1 mb-1">
+                  <h6 class="fw-bold mb-0">মিড-টার্ম পরীক্ষার সময়সূচি প্রকাশিত</h6>
+                  <span class="badge bg-warning-subtle text-warning border border-warning-subtle">পরীক্ষা</span>
+                </div>
+                <p class="text-muted small mb-1">সকল বিভাগের মিড-টার্ম পরীক্ষা <strong>২০ আগস্ট, ২০২৬</strong> থেকে শুরু হবে। একাডেমিক পোর্টাল থেকে পূর্ণ সময়সূচি ডাউনলোড করুন।</p>
+                <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>৩ জুলাই, ২০২৬</small>
+              </div>
+            </div>
+
+            <div class="notice-divider"></div>
+
+            <div class="notice-item d-flex gap-3 align-items-start">
+              <div class="notice-pin bg-info"></div>
+              <div class="flex-grow-1">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-1 mb-1">
+                  <h6 class="fw-bold mb-0">আন্তর্জাতিক ছাত্র বিনিময় — আবেদন চলছে</h6>
+                  <span class="badge bg-info-subtle text-info border border-info-subtle">বিনিময়</span>
+                </div>
+                <p class="text-muted small mb-1">৪০টিরও বেশি অংশীদার বিশ্ববিদ্যালয়ের সাথে স্প্রিং ২০২৭ বিনিময় কার্যক্রমে আবেদন গ্রহণ চলছে।</p>
+                <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>২৮ জুন, ২০২৬</small>
+              </div>
+            </div>
+
+          </div>
+          <div class="notice-board-footer px-4 py-3 d-flex justify-content-between align-items-center">
+            <small class="text-muted">২৪টির মধ্যে ৫টি নোটিশ দেখাচ্ছে</small>
+            <a href="#" class="btn btn-sm btn-outline-primary">সব নোটিশ দেখুন <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: upcoming events + quick links -->
+      <div class="col-lg-4 d-flex flex-column gap-4">
+
+        <!-- Upcoming Events -->
+        <div class="notice-side-card">
+          <div class="notice-side-header d-flex align-items-center gap-2 px-4 py-3">
+            <i class="bi bi-calendar-event-fill text-warning"></i>
+            <span class="fw-bold text-white">আসন্ন অনুষ্ঠান</span>
+          </div>
+          <div class="p-3">
+            <div class="event-item d-flex gap-3 align-items-center p-2 rounded-3 mb-2">
+              <div class="event-date text-center flex-shrink-0">
+                <span class="d-block fw-bold fs-5 lh-1">২০</span>
+                <small class="text-muted">আগস্ট</small>
+              </div>
+              <div>
+                <h6 class="fw-semibold mb-0 small">মিড-টার্ম পরীক্ষা শুরু</h6>
+                <small class="text-muted">সকল বিভাগ</small>
+              </div>
+            </div>
+            <div class="event-item d-flex gap-3 align-items-center p-2 rounded-3 mb-2">
+              <div class="event-date text-center flex-shrink-0">
+                <span class="d-block fw-bold fs-5 lh-1">২৫</span>
+                <small class="text-muted">আগস্ট</small>
+              </div>
+              <div>
+                <h6 class="fw-semibold mb-0 small">বার্ষিক টেক ফেস্ট ২০২৬</h6>
+                <small class="text-muted">মূল অডিটোরিয়াম</small>
+              </div>
+            </div>
+            <div class="event-item d-flex gap-3 align-items-center p-2 rounded-3 mb-2">
+              <div class="event-date text-center flex-shrink-0">
+                <span class="d-block fw-bold fs-5 lh-1">০১</span>
+                <small class="text-muted">সেপ্টেম্বর</small>
+              </div>
+              <div>
+                <h6 class="fw-semibold mb-0 small">নবীনবরণ দিবস</h6>
+                <small class="text-muted">সকল নতুন শিক্ষার্থী</small>
+              </div>
+            </div>
+            <div class="event-item d-flex gap-3 align-items-center p-2 rounded-3">
+              <div class="event-date text-center flex-shrink-0">
+                <span class="d-block fw-bold fs-5 lh-1">১০</span>
+                <small class="text-muted">সেপ্টেম্বর</small>
+              </div>
+              <div>
+                <h6 class="fw-semibold mb-0 small">শিল্প অতিথি বক্তৃতা সিরিজ</h6>
+                <small class="text-muted">CS ও প্রকৌশল বিভাগ</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Downloads -->
+        <div class="notice-side-card">
+          <div class="notice-side-header d-flex align-items-center gap-2 px-4 py-3">
+            <i class="bi bi-download text-warning"></i>
+            <span class="fw-bold text-white">দ্রুত ডাউনলোড</span>
+          </div>
+          <div class="p-3">
+            <a href="#" class="download-item d-flex align-items-center gap-3 p-2 rounded-3 text-decoration-none mb-2">
+              <div class="download-icon bg-danger-subtle rounded-3 p-2">
+                <i class="bi bi-file-earmark-pdf-fill text-danger fs-5"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="fw-semibold mb-0 small text-dark">ভর্তি ব্রোশার ২০২৬</h6>
+                <small class="text-muted">PDF · ২.৪ MB</small>
+              </div>
+              <i class="bi bi-cloud-arrow-down text-muted"></i>
+            </a>
+            <a href="#" class="download-item d-flex align-items-center gap-3 p-2 rounded-3 text-decoration-none mb-2">
+              <div class="download-icon bg-primary-subtle rounded-3 p-2">
+                <i class="bi bi-file-earmark-word-fill text-primary fs-5"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="fw-semibold mb-0 small text-dark">পরীক্ষার সময়সূচি ফল ২০২৬</h6>
+                <small class="text-muted">DOCX · ১৮০ KB</small>
+              </div>
+              <i class="bi bi-cloud-arrow-down text-muted"></i>
+            </a>
+            <a href="#" class="download-item d-flex align-items-center gap-3 p-2 rounded-3 text-decoration-none">
+              <div class="download-icon bg-success-subtle rounded-3 p-2">
+                <i class="bi bi-file-earmark-excel-fill text-success fs-5"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="fw-semibold mb-0 small text-dark">ফি কাঠামো ২০২৬–২৭</h6>
+                <small class="text-muted">XLSX · ৯৫ KB</small>
+              </div>
+              <i class="bi bi-cloud-arrow-down text-muted"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FACULTY ===== -->
+<section class="py-5 py-lg-6" id="faculty">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">আমাদের দল</span>
+      <h2 class="section-heading">আমাদের <span class="text-primary">বিশেষজ্ঞ শিক্ষকমণ্ডলী</span></h2>
+      <p class="text-muted col-lg-6 mx-auto">আমাদের শিক্ষকমণ্ডলী দশকের একাডেমিক ও শিল্প অভিজ্ঞতা শ্রেণিকক্ষে নিয়ে আসেন।</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="faculty-card text-center p-4 rounded-4 shadow-sm h-100">
+          <div class="faculty-img mx-auto mb-3">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="প্রফেসর আহমেদ" class="rounded-circle img-fluid" />
+          </div>
+          <h6 class="fw-bold mb-1">প্রফেসর ড. আহমেদ খান</h6>
+          <p class="text-primary small mb-2">কম্পিউটার বিজ্ঞান বিভাগ প্রধান</p>
+          <p class="text-muted small">MIT থেকে পিএইচডি। AI গবেষণা ও সফটওয়্যার ইঞ্জিনিয়ারিংয়ে ২০+ বছরের অভিজ্ঞতা।</p>
+          <div class="d-flex justify-content-center gap-2 mt-3">
+            <a href="#" class="btn btn-sm btn-outline-primary rounded-circle"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="btn btn-sm btn-outline-danger rounded-circle"><i class="bi bi-envelope-fill"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="faculty-card text-center p-4 rounded-4 shadow-sm h-100">
+          <div class="faculty-img mx-auto mb-3">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="ড. সারাহ" class="rounded-circle img-fluid" />
+          </div>
+          <h6 class="fw-bold mb-1">ড. সারাহ জনসন</h6>
+          <p class="text-success small mb-2">ব্যবসায় অনুষদের ডিন</p>
+          <p class="text-muted small">Harvard থেকে MBA। সাংগঠনিক আচরণ ও কৌশলগত ব্যবস্থাপনায় বিশেষজ্ঞ।</p>
+          <div class="d-flex justify-content-center gap-2 mt-3">
+            <a href="#" class="btn btn-sm btn-outline-primary rounded-circle"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="btn btn-sm btn-outline-danger rounded-circle"><i class="bi bi-envelope-fill"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="faculty-card text-center p-4 rounded-4 shadow-sm h-100">
+          <div class="faculty-img mx-auto mb-3">
+            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="প্রফেসর উইলিয়ামস" class="rounded-circle img-fluid" />
+          </div>
+          <h6 class="fw-bold mb-1">প্রফেসর জেমস উইলিয়ামস</h6>
+          <p class="text-danger small mb-2">প্রকৌশল বিভাগ চেয়ার</p>
+          <p class="text-muted small">Stanford থেকে পিএইচডি। নবায়নযোগ্য শক্তি ব্যবস্থায় অগ্রণী গবেষণা।</p>
+          <div class="d-flex justify-content-center gap-2 mt-3">
+            <a href="#" class="btn btn-sm btn-outline-primary rounded-circle"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="btn btn-sm btn-outline-danger rounded-circle"><i class="bi bi-envelope-fill"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="faculty-card text-center p-4 rounded-4 shadow-sm h-100">
+          <div class="faculty-img mx-auto mb-3">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="ড. প্রিয়া" class="rounded-circle img-fluid" />
+          </div>
+          <h6 class="fw-bold mb-1">ড. প্রিয়া শর্মা</h6>
+          <p class="text-warning small mb-2">গণিত বিভাগের অধ্যাপক</p>
+          <p class="text-muted small">প্রকাশিত লেখক। ফলিত গণিত ও পরিসংখ্যানে বিশেষজ্ঞতা।</p>
+          <div class="d-flex justify-content-center gap-2 mt-3">
+            <a href="#" class="btn btn-sm btn-outline-primary rounded-circle"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="btn btn-sm btn-outline-danger rounded-circle"><i class="bi bi-envelope-fill"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLASS LIST ===== -->
+<section class="py-5 py-lg-6 bg-light" id="class-list">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <span class="section-tag">একাডেমিক কাঠামো</span>
+      <h2 class="section-heading">শ্রেণি <span class="text-primary">তালিকা</span></h2>
+      <p class="text-muted col-lg-6 mx-auto">বিভাগ, শিক্ষার্থী সংখ্যা, সময়সূচি এবং দায়িত্বপ্রাপ্ত শিক্ষকসহ সকল শ্রেণির সম্পূর্ণ তালিকা।</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="classFilter">
+      <button class="btn btn-primary active px-4" data-dept="all">সকল বিভাগ</button>
+      <button class="btn btn-outline-primary px-4" data-dept="cs">কম্পিউটার বিজ্ঞান</button>
+      <button class="btn btn-outline-primary px-4" data-dept="bba">ব্যবসায় প্রশাসন</button>
+      <button class="btn btn-outline-primary px-4" data-dept="eng">প্রকৌশল</button>
+      <button class="btn btn-outline-primary px-4" data-dept="sci">সমাজবিজ্ঞান</button>
+    </div>
+
+    <!-- Table Card -->
+    <div class="class-table-card">
+      <div class="class-table-header d-flex align-items-center justify-content-between px-4 py-3 flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-journals text-warning fs-5"></i>
+          <span class="fw-bold text-white">সক্রিয় শ্রেণিসমূহ — ২০২৬ ফল সেমিস্টার</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-warning text-dark">মোট ১২টি শ্রেণি</span>
+          <input type="text" id="classSearch" class="form-control form-control-sm class-search" placeholder="শ্রেণি খুঁজুন..." />
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table class-table mb-0">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>শ্রেণির নাম</th>
+              <th>বিভাগ</th>
+              <th>দায়িত্বপ্রাপ্ত শিক্ষক</th>
+              <th>সময়সূচি</th>
+              <th>কক্ষ</th>
+              <th>শিক্ষার্থী</th>
+              <th>অবস্থা</th>
+            </tr>
+          </thead>
+          <tbody id="classTableBody">
+
+            <tr class="class-row" data-dept="cs">
+              <td><span class="row-num">০১</span></td>
+              <td>
+                <div class="class-name-cell">
+                  <div class="class-icon bg-primary-subtle"><i class="bi bi-laptop-fill text-primary"></i></div>
+                  <div>
+                    <span class="fw-semibold d-block">ডেটা স্ট্রাকচার ও অ্যালগরিদম</span>
+                    <small class="text-muted">CSE-২০১ · ৩ ক্রেডিট</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="dept-badge dept-cs">কম্পিউটার বিজ্ঞান</span></td>
+              <td>
+                <div class="teacher-cell">
+                  <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="শিক্ষক" />
+                  <span>প্রফেসর ড. আহমেদ খান</span>
+                </div>
+              </td>
+              <td><i class="bi bi-clock text-muted me-1"></i>রবি, মঙ্গল · ১০:০০–১১:৩০</td>
+              <td><i class="bi bi-geo-alt text-muted me-1"></i>CSE-৩০১</td>
+              <td>
+                <div class="student-count">
+                  <span class="fw-semibold">৪৫</span><span class="text-muted">/৫০</span>
+                  <div class="mini-progress"><div style="width:90%" class="bg-warning"></div></div>
+                </div>
+              </td>
+              <td><span class="status-badge status-active">চলমান</span></td>
+            </tr>
+
+            <tr class="class-row" data-dept="cs">
+              <td><span class="row-num">০২</span></td>
+              <td>
+                <div class="class-name-cell">
+                  <div class="class-icon bg-primary-subtle"><i class="bi bi-braces text-primary"></i></div>
+                  <div>
+                    <span class="fw-semibold d-block">অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং</span>
+                    <small class="text-muted">CSE-১০৫ · ৩ ক্রেডিট</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="dept-badge dept-cs">কম্পিউটার বিজ্ঞান</span></td>
+              <td>
+                <div class="teacher-cell">
+                  <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="শিক্ষক" />
+                  <span>প্রফেসর ড. আহমেদ খান</span>
+                </div>
+              </td>
+              <td><i class="bi bi-clock text-muted me-1"></i>সোম, বুধ · ০৮:০০–০৯:৩০</td>
+              <td><i class="bi bi-geo-alt text-muted me-1"></i>CSE-১০২</td>
+              <td>
+                <div class="student-count">
+                  <span class="fw-semibold">৫০</span><span class="text-muted">/৫০</span>
+                  <div class="mini-progress"><div style="width:100%" class="bg-danger"></div></div>
+                </div>
+              </td>
+              <td><span class="status-badge status-full">পূর্ণ</span></td>
+            </tr>
+
+            <tr class="class-row" data-dept="cs">
+              <td><span class="row-num">০৩</span></td>
+              <td>
+                <div class="class-name-cell">
+                  <div class="class-icon bg-primary-subtle"><i class="bi bi-cpu text-primary"></i></div>
+                  <div>
+                    <span class="fw-semibold d-block">আর্টিফিশিয়াল ইন্টেলিজেন্স</span>
+                    <small class="text-muted">CSE-৪০৫ · ৩ ক্রেডিট</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="dept-badge dept-cs">কম্পিউটার বিজ্ঞান</span></td>
+              <td>
+                <div class="teacher-cell">
+                  <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="শিক্ষক" />
+                  <span>প্রফেসর ড. আহমেদ খান</span>
+                </div>
+              </td>
+              <td><i class="bi bi-clock text-muted me-1"></i>বৃহস্পতি · ১৪:০০–১৭:০০</td>
+              <td><i class="bi bi-geo-alt text-muted me-1"></i>AI-ল্যাব</td>
+              <td>
+                <div class="student-count">
+                  <span class="fw-semibold">৩২</span><span class="text-muted">/৪০</span>
+                  <div class="mini-progress"><div style="width:80%" class="bg-success"></div></div>
+                </div>
+              </td>
+              <td><span class="status-badge status-active">চলমান</span></td>
+            </tr>
+
+            <tr class="class-row" data-dept="bba">
+              <td><span class="row-num">০৪</span></td>
+              <td>
+                <div class="class-name-cell">
+                  <div class="class-icon bg-success-subtle"><i class="bi bi-bar-chart-fill text-success"></i></div>
+                  <div>
+                    <span class="fw-semibold d-block">বিপণন ব্যবস্থাপনা</span>
+                    <small class="text-muted">BBA-২১০ · ৩ ক্রেডিট</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="dept-badge dept-bba">ব্যবসায় প্রশাসন</span></td>
+              <td>
+                <div class="teacher-cell">
+                  <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="শিক্ষক" />
+                  <span>ড. সারাহ জনসন</span>
+                </div>
+              </td>
+              <td><i class="bi bi-clock text-muted me-1"></i>রবি, মঙ্গল · ১২:০০–১৩:৩০</td>
+              <td><i class="bi bi-geo-alt text-muted me-1"></i>BBA-২০৫</td>
+              <td>
+                <div class="student-count">
+                  <span class="fw-semibold">৩৮</span><span class="text-muted">/৪৫</span>
+                  <div class="mini-progress"><div style="width:84%" class="bg-success"></div></div>
+                </div>
+              </td>
+              <td><span class="status-badge status-active">চলমান</span></td>
+            </tr>
+
+            <tr class="class-row" data-dept="bba">
+              <td><span class="row-num">০৫</span></td>
+              <td>
+                <div class="class-name-cell">
+                  <div class="class-icon bg-success-subtle"><i class="bi bi-cash-coin text-success"></i></div>
+                  <div>
+                    <span class="fw-semibold d-block">কর্পোরেট ফিন্যান্স</span>
+                    <small class="text-muted">BBA-৩১৫ · ৩ ক্রেডিট</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="dept-badge dept-bba">ব্যবসায় প্রশাসন</span></td>
+              <td>
+                <div class="teacher-cell">
+                  <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="শিক্ষক" />
+                  <span>ড. সারাহ জনসন</span>
+                </div>
+              </td>
+              <td><i class="bi bi-clock text-muted me-1"></i>সোম, বুধ · ১১:০০–১২:৩০</td>
+              <td><i class="bi bi-geo-alt text-muted me-1"></i>BBA-১১০</td>
+              <td>
+                <div class="student-count">
+                  <span class="fw-semibold">২৮</span><span class="text-muted">/৪৫</span>
+                  <div class="mini-progress"><div style="width:62%" class="bg-success"></div></div>
+                </div>
+              </td>
+              <td><span class="status-badge status-open">আসন আছে</span></td>
+            </tr>
+
+            <tr class="class-row" data-dept="bba">
+              <td><span class="row-num">০৬</span></td>
+              <td>
+                <div class="class-name-cell">
+                  <div class="class-icon bg-success-subtle"><i class="bi bi-people-fill text-success"></i></div>
+                  <div>
+                    <span class="fw-semibold d-block">মানব সম্পদ ব্যবস্থাপনা</span>
+                    <small class="text-muted">MBA-৫০২ · ৩ ক্রেডিট</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="dept-badge dept-bba">ব্যবসায় প্রশাসন</span></td>
+              <td>
+                <div class="teacher-cell">
+                  <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="শিক্ষক" />
+                  <span>ড. সারাহ জনসন</span>
+                </div>
+              </td>
+              <td><i class="bi bi-clock text-muted me-1"></i>বৃহস্পতি · ১০:০০–১৩:০০</td>
+              <td><i class="bi bi-geo-alt text-muted me-1"></i>MBA-হল</td>
+              <td>
+                <div class="student-count">
+                  <span class="fw-semibold">৪০</span><span class="text-muted">/৪০</span>
+                  <div class="mini-progress"><div style="width:100%" class="bg-danger"></div></div>
+                </div>
+              </td>
+              <td><span class="status-badge status-full">পূর্ণ</span></td>
+            </tr>
+
+            <tr class="class-row" data-dept="eng">
+              <td><span class="row-num">০৭</span></td>
+              <td>
+                <div class="class-name-cell">
+                  <div class="class-icon bg-danger-subtle"><i class="bi bi-lightning-charge-fill text-danger"></i></div>
+                  <div>
+                    <span class="fw-semibold d-block">ইলেকট্রিক্যাল সার্কিট বিশ্লেষণ</span>
+                    <small class="text-muted">EEE-২০৩ · ৩ ক্রেডিট</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="dept-badge dept-eng">প্রকৌশল</span></td>
+              <td>
+                <div class="teacher-cell">
+                  <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="শিক্ষক" />
+                  <span>প্রফেসর জেমস উইলিয়ামস</span>
+                </div>
+              </td>
+              <td><i class="bi bi-clock text-muted me-1"></i>রবি, মঙ্গল · ০৮:০০–০৯:৩০</td>
+              <td><i class="bi bi-geo-alt text-muted me-1"></i>EEE-ল্যাব-A</td>
+              <td>
+                <div class="student-count">
+                  <span class="fw-semibold">৫৫</span><span class="text-muted">/৬০</span>
+                  <div class="mini-progress"><div style="width:92%" class="bg-warning"></div></div>
+                </div>
+              </td>
+              <td><span class="status-badge status-active">চলমান</span></td>
+            </tr>
+
+            <tr class="class-row" data-dept="eng">
+              <td><span class="row-num">০৮</span></td>
+              <td>
+                <div class="class-name-cell">
+                  <div class="class-icon bg-danger-subtle"><i class="bi bi-gear-fill text-danger"></i></div>
+                  <div>
+                    <span class="fw-semibold d-block">থার্মোডাইনামিক্স</span>
+                    <small class="text-muted">ME-৩০১ · ৩ ক্রেডিট</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="dept-badge dept-eng">প্রকৌশল</span></td>
+              <td>
+                <div class="teacher-cell">
+                  <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="শিক্ষক" />
+                  <span>প্রফেসর জেমস উইলিয়ামস</span>
+                </div>
+              </td>
+              <td><i class="bi bi-clock text-muted me-1"></i>সোম, বুধ, শুক্র · ০৯:০০–১০:০০</td>
+              <td><i class="bi bi-geo-alt text-muted me-1"></i>ME-২০৫</td>
+              <td>
+                <div class="student-count">
+                  <span class="fw-semibold">৪৮</span><span class="text-muted">/৬০</span>
+                  <div class="mini-progress"><div style="width:80%" class="bg-success"></div></div>
+                </div>
+              </td>
+              <td><span class="status-badge status-active">চলমান</span></td>
+            </tr>
+
+            <tr class="class-row" data-dept="eng">
+              <td><span class="row-num">০৯</span></td>
+              <td>
+                <div class="class-name-cell">
+                  <div class="class-icon bg-danger-subtle"><i class="bi bi-buildings-fill text-danger"></i></div>
+                  <div>
+                    <span class="fw-semibold d-block">স্ট্রাকচারাল ইঞ্জিনিয়ারিং</span>
+                    <small class="text-muted">CE-৪০২ · ৩ ক্রেডিট</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="dept-badge dept-eng">প্রকৌশল</span></td>
+              <td>
+                <div class="teacher-cell">
+                  <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="শিক্ষক" />
+                  <span>প্রফেসর জেমস উইলিয়ামস</span>
+                </div>
+              </td>
+              <td><i class="bi bi-clock text-muted me-1"></i>মঙ্গল, বৃহস্পতি · ১৩:০০–১৪:৩০</td>
+              <td><i class="bi bi-geo-alt text-muted me-1"></i>CE-৩০৩</td>
+              <td>
+                <div class="student-count">
+                  <span class="fw-semibold">২২</span><span class="text-muted">/৫০</span>
+                  <div class="mini-progress"><div style="width:44%" class="bg-success"></div></div>
+                </div>
+              </td>
+              <td><span class="status-badge status-open">আসন আছে</span></td>
+            </tr>
+
+            <tr class="class-row" data-dept="sci">
+              <td><span class="row-num">১০</span></td>
+              <td>
+                <div class="class-name-cell">
+                  <div class="class-icon bg-warning-subtle"><i class="bi bi-globe2 text-warning"></i></div>
+                  <div>
+                    <span class="fw-semibold d-block">সমাজতত্ত্ব পরিচিতি</span>
+                    <small class="text-muted">SOC-১০১ · ৩ ক্রেডিট</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="dept-badge dept-sci">সমাজবিজ্ঞান</span></td>
+              <td>
+                <div class="teacher-cell">
+                  <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="শিক্ষক" />
+                  <span>ড. প্রিয়া শর্মা</span>
+                </div>
+              </td>
+              <td><i class="bi bi-clock text-muted me-1"></i>রবি, মঙ্গল · ১৫:০০–১৬:৩০</td>
+              <td><i class="bi bi-geo-alt text-muted me-1"></i>HUM-১০১</td>
+              <td>
+                <div class="student-count">
+                  <span class="fw-semibold">৬০</span><span class="text-muted">/৬০</span>
+                  <div class="mini-progress"><div style="width:100%" class="bg-danger"></div></div>
+                </div>
+              </td>
+              <td><span class="status-badge status-full">পূর্ণ</span></td>
+            </tr>
+
+            <tr class="class-row" data-dept="sci">
+              <td><span class="row-num">১১</span></td>
+              <td>
+                <div class="class-name-cell">
+                  <div class="class-icon bg-warning-subtle"><i class="bi bi-journal-richtext text-warning"></i></div>
+                  <div>
+                    <span class="fw-semibold d-block">রাষ্ট্রবিজ্ঞান ও গণতন্ত্র</span>
+                    <small class="text-muted">POL-২০৫ · ৩ ক্রেডিট</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="dept-badge dept-sci">সমাজবিজ্ঞান</span></td>
+              <td>
+                <div class="teacher-cell">
+                  <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="শিক্ষক" />
+                  <span>ড. প্রিয়া শর্মা</span>
+                </div>
+              </td>
+              <td><i class="bi bi-clock text-muted me-1"></i>সোম, বুধ · ১৪:০০–১৫:৩০</td>
+              <td><i class="bi bi-geo-alt text-muted me-1"></i>HUM-২০৩</td>
+              <td>
+                <div class="student-count">
+                  <span class="fw-semibold">৩৫</span><span class="text-muted">/৫০</span>
+                  <div class="mini-progress"><div style="width:70%" class="bg-success"></div></div>
+                </div>
+              </td>
+              <td><span class="status-badge status-active">চলমান</span></td>
+            </tr>
+
+            <tr class="class-row" data-dept="sci">
+              <td><span class="row-num">১২</span></td>
+              <td>
+                <div class="class-name-cell">
+                  <div class="class-icon bg-warning-subtle"><i class="bi bi-calculator-fill text-warning"></i></div>
+                  <div>
+                    <span class="fw-semibold d-block">ফলিত গণিত ও পরিসংখ্যান</span>
+                    <small class="text-muted">MATH-৩০৩ · ৩ ক্রেডিট</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="dept-badge dept-sci">সমাজবিজ্ঞান</span></td>
+              <td>
+                <div class="teacher-cell">
+                  <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="শিক্ষক" />
+                  <span>ড. প্রিয়া শর্মা</span>
+                </div>
+              </td>
+              <td><i class="bi bi-clock text-muted me-1"></i>বৃহস্পতি · ০৮:০০–১১:০০</td>
+              <td><i class="bi bi-geo-alt text-muted me-1"></i>MATH-১০১</td>
+              <td>
+                <div class="student-count">
+                  <span class="fw-semibold">৪২</span><span class="text-muted">/৫০</span>
+                  <div class="mini-progress"><div style="width:84%" class="bg-success"></div></div>
+                </div>
+              </td>
+              <td><span class="status-badge status-active">চলমান</span></td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Table Footer -->
+      <div class="class-table-footer px-4 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <small class="text-muted"><span id="visibleCount">১২</span>টি শ্রেণির মধ্যে সকল দেখাচ্ছে</small>
+        <div class="d-flex gap-3 flex-wrap">
+          <span class="d-flex align-items-center gap-1 small"><span class="status-dot bg-success rounded-circle" style="width:10px;height:10px;display:inline-block"></span> চলমান</span>
+          <span class="d-flex align-items-center gap-1 small"><span class="status-dot rounded-circle" style="width:10px;height:10px;display:inline-block;background:#ffc107"></span> আসন আছে</span>
+          <span class="d-flex align-items-center gap-1 small"><span class="status-dot bg-danger rounded-circle" style="width:10px;height:10px;display:inline-block"></span> পূর্ণ</span>
+        </div>
+      </div>
+    </div><!-- /class-table-card -->
+
+  </div>
+</section>
+
+<!-- ===== SCHOOL CLASS LIST ===== -->
+<section class="school-class-section py-5 py-lg-6" id="school-classes">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">বিদ্যালয় বিভাগ</span>
+      <h2 class="section-heading">শ্রেণি <span class="text-primary">তালিকা</span> (স্কুল)</h2>
+      <p class="text-muted col-lg-6 mx-auto">প্রি-স্কুল থেকে দশম শ্রেণি পর্যন্ত সকল শ্রেণির বিভাগ, শিক্ষক ও সময়সূচির বিস্তারিত তথ্য।</p>
+    </div>
+
+    <!-- Level tabs -->
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="schoolLevelFilter">
+      <button class="school-tab-btn active" data-level="all"><i class="bi bi-grid-fill me-1"></i>সকল</button>
+      <button class="school-tab-btn" data-level="pre"><i class="bi bi-star-fill me-1"></i>প্রি-স্কুল</button>
+      <button class="school-tab-btn" data-level="primary"><i class="bi bi-1-circle-fill me-1"></i>প্রাথমিক (১–৫)</button>
+      <button class="school-tab-btn" data-level="middle"><i class="bi bi-6-circle-fill me-1"></i>মাধ্যমিক (৬–৮)</button>
+      <button class="school-tab-btn" data-level="secondary"><i class="bi bi-9-circle-fill me-1"></i>উচ্চ মাধ্যমিক (৯–১০)</button>
+    </div>
+
+    <div class="row g-4" id="schoolClassGrid">
+
+      <!-- ===== PRE-SCHOOL ===== -->
+      <div class="col-12 school-level-group" data-level="pre">
+        <div class="school-level-heading d-flex align-items-center gap-3 mb-3">
+          <div class="level-icon-wrap bg-pink-subtle">
+            <i class="bi bi-balloon-heart-fill text-pink"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-0">প্রি-স্কুল বিভাগ</h5>
+            <small class="text-muted">বয়স: ৩–৫ বছর</small>
+          </div>
+          <span class="badge bg-pink-subtle text-pink ms-auto border border-pink">২টি শ্রেণি</span>
+        </div>
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <div class="school-class-card">
+              <div class="scc-color-bar" style="background:#f472b6"></div>
+              <div class="scc-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h6 class="fw-bold mb-0">নার্সারি</h6>
+                    <small class="text-muted">Nursery · বয়স ৩+</small>
+                  </div>
+                  <span class="status-badge status-active">চলমান</span>
+                </div>
+                <div class="scc-info-grid">
+                  <div><i class="bi bi-person-fill text-pink"></i><span>রাহেলা বেগম</span></div>
+                  <div><i class="bi bi-people-fill text-pink"></i><span>২০/২৫ শিক্ষার্থী</span></div>
+                  <div><i class="bi bi-clock-fill text-pink"></i><span>সকাল ৮:০০ – ১১:০০</span></div>
+                  <div><i class="bi bi-door-closed-fill text-pink"></i><span>কক্ষ NUR-A</span></div>
+                </div>
+                <div class="mini-progress mt-2"><div style="width:80%" class="bg-pink-bar"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="school-class-card">
+              <div class="scc-color-bar" style="background:#fb923c"></div>
+              <div class="scc-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h6 class="fw-bold mb-0">কেজি (কিন্ডারগার্টেন)</h6>
+                    <small class="text-muted">KG · বয়স ৪–৫</small>
+                  </div>
+                  <span class="status-badge status-full">পূর্ণ</span>
+                </div>
+                <div class="scc-info-grid">
+                  <div><i class="bi bi-person-fill text-orange"></i><span>সালমা আক্তার</span></div>
+                  <div><i class="bi bi-people-fill text-orange"></i><span>২৫/২৫ শিক্ষার্থী</span></div>
+                  <div><i class="bi bi-clock-fill text-orange"></i><span>সকাল ৮:০০ – ১১:০০</span></div>
+                  <div><i class="bi bi-door-closed-fill text-orange"></i><span>কক্ষ KG-B</span></div>
+                </div>
+                <div class="mini-progress mt-2"><div style="width:100%" class="bg-danger"></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== PRIMARY (1-5) ===== -->
+      <div class="col-12 school-level-group" data-level="primary">
+        <div class="school-level-heading d-flex align-items-center gap-3 mb-3">
+          <div class="level-icon-wrap bg-primary-subtle">
+            <i class="bi bi-book-fill text-primary"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-0">প্রাথমিক বিভাগ</h5>
+            <small class="text-muted">শ্রেণি: ১ম – ৫ম · বয়স: ৬–১১ বছর</small>
+          </div>
+          <span class="badge bg-primary-subtle text-primary ms-auto border border-primary-subtle">৫টি শ্রেণি</span>
+        </div>
+        <div class="row g-3">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="school-class-card">
+              <div class="scc-color-bar" style="background:#3b82f6"></div>
+              <div class="scc-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h6 class="fw-bold mb-0">প্রথম শ্রেণি</h6>
+                    <small class="text-muted">Class One · বয়স ৬+</small>
+                  </div>
+                  <span class="status-badge status-active">চলমান</span>
+                </div>
+                <div class="scc-info-grid">
+                  <div><i class="bi bi-person-fill text-primary"></i><span>নাসরিন সুলতানা</span></div>
+                  <div><i class="bi bi-people-fill text-primary"></i><span>৩৫/৪০ শিক্ষার্থী</span></div>
+                  <div><i class="bi bi-clock-fill text-primary"></i><span>সকাল ৯:০০ – দুপুর ১:০০</span></div>
+                  <div><i class="bi bi-door-closed-fill text-primary"></i><span>কক্ষ P-101</span></div>
+                </div>
+                <div class="mini-progress mt-2"><div style="width:87%" class="bg-primary"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="school-class-card">
+              <div class="scc-color-bar" style="background:#06b6d4"></div>
+              <div class="scc-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h6 class="fw-bold mb-0">দ্বিতীয় শ্রেণি</h6>
+                    <small class="text-muted">Class Two · বয়স ৭+</small>
+                  </div>
+                  <span class="status-badge status-active">চলমান</span>
+                </div>
+                <div class="scc-info-grid">
+                  <div><i class="bi bi-person-fill text-info"></i><span>মোসাম্মৎ রুবি</span></div>
+                  <div><i class="bi bi-people-fill text-info"></i><span>৩৮/৪০ শিক্ষার্থী</span></div>
+                  <div><i class="bi bi-clock-fill text-info"></i><span>সকাল ৯:০০ – দুপুর ১:০০</span></div>
+                  <div><i class="bi bi-door-closed-fill text-info"></i><span>কক্ষ P-102</span></div>
+                </div>
+                <div class="mini-progress mt-2"><div style="width:95%" class="bg-info"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="school-class-card">
+              <div class="scc-color-bar" style="background:#8b5cf6"></div>
+              <div class="scc-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h6 class="fw-bold mb-0">তৃতীয় শ্রেণি</h6>
+                    <small class="text-muted">Class Three · বয়স ৮+</small>
+                  </div>
+                  <span class="status-badge status-open">আসন আছে</span>
+                </div>
+                <div class="scc-info-grid">
+                  <div><i class="bi bi-person-fill text-purple"></i><span>করিম মাস্টার</span></div>
+                  <div><i class="bi bi-people-fill text-purple"></i><span>২৮/৪০ শিক্ষার্থী</span></div>
+                  <div><i class="bi bi-clock-fill text-purple"></i><span>সকাল ৯:০০ – দুপুর ১:০০</span></div>
+                  <div><i class="bi bi-door-closed-fill text-purple"></i><span>কক্ষ P-103</span></div>
+                </div>
+                <div class="mini-progress mt-2"><div style="width:70%" class="bg-success"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="school-class-card">
+              <div class="scc-color-bar" style="background:#10b981"></div>
+              <div class="scc-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h6 class="fw-bold mb-0">চতুর্থ শ্রেণি</h6>
+                    <small class="text-muted">Class Four · বয়স ৯+</small>
+                  </div>
+                  <span class="status-badge status-active">চলমান</span>
+                </div>
+                <div class="scc-info-grid">
+                  <div><i class="bi bi-person-fill text-success"></i><span>শিরিন আক্তার</span></div>
+                  <div><i class="bi bi-people-fill text-success"></i><span>৪০/৪০ শিক্ষার্থী</span></div>
+                  <div><i class="bi bi-clock-fill text-success"></i><span>সকাল ৯:০০ – দুপুর ১:০০</span></div>
+                  <div><i class="bi bi-door-closed-fill text-success"></i><span>কক্ষ P-104</span></div>
+                </div>
+                <div class="mini-progress mt-2"><div style="width:100%" class="bg-danger"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="school-class-card">
+              <div class="scc-color-bar" style="background:#f59e0b"></div>
+              <div class="scc-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h6 class="fw-bold mb-0">পঞ্চম শ্রেণি</h6>
+                    <small class="text-muted">Class Five · বয়স ১০+</small>
+                  </div>
+                  <span class="status-badge status-active">চলমান</span>
+                </div>
+                <div class="scc-info-grid">
+                  <div><i class="bi bi-person-fill text-warning"></i><span>আবদুর রহমান</span></div>
+                  <div><i class="bi bi-people-fill text-warning"></i><span>৩৬/৪০ শিক্ষার্থী</span></div>
+                  <div><i class="bi bi-clock-fill text-warning"></i><span>সকাল ৯:০০ – দুপুর ১:০০</span></div>
+                  <div><i class="bi bi-door-closed-fill text-warning"></i><span>কক্ষ P-105</span></div>
+                </div>
+                <div class="mini-progress mt-2"><div style="width:90%" class="bg-warning"></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== MIDDLE (6-8) ===== -->
+      <div class="col-12 school-level-group" data-level="middle">
+        <div class="school-level-heading d-flex align-items-center gap-3 mb-3">
+          <div class="level-icon-wrap bg-success-subtle">
+            <i class="bi bi-journal-bookmark-fill text-success"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-0">মাধ্যমিক বিভাগ</h5>
+            <small class="text-muted">শ্রেণি: ৬ষ্ঠ – ৮ম · বয়স: ১১–১৪ বছর</small>
+          </div>
+          <span class="badge bg-success-subtle text-success ms-auto border border-success-subtle">৩টি শ্রেণি</span>
+        </div>
+        <div class="row g-3">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="school-class-card">
+              <div class="scc-color-bar" style="background:#16a34a"></div>
+              <div class="scc-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h6 class="fw-bold mb-0">ষষ্ঠ শ্রেণি</h6>
+                    <small class="text-muted">Class Six · বয়স ১১+</small>
+                  </div>
+                  <span class="status-badge status-active">চলমান</span>
+                </div>
+                <div class="scc-info-grid">
+                  <div><i class="bi bi-person-fill text-success"></i><span>মাহমুদ হোসেন</span></div>
+                  <div><i class="bi bi-people-fill text-success"></i><span>৪২/৪৫ শিক্ষার্থী</span></div>
+                  <div><i class="bi bi-clock-fill text-success"></i><span>সকাল ৮:০০ – দুপুর ২:০০</span></div>
+                  <div><i class="bi bi-door-closed-fill text-success"></i><span>কক্ষ M-201</span></div>
+                </div>
+                <div class="mini-progress mt-2"><div style="width:93%" class="bg-warning"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="school-class-card">
+              <div class="scc-color-bar" style="background:#0891b2"></div>
+              <div class="scc-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h6 class="fw-bold mb-0">সপ্তম শ্রেণি</h6>
+                    <small class="text-muted">Class Seven · বয়স ১২+</small>
+                  </div>
+                  <span class="status-badge status-open">আসন আছে</span>
+                </div>
+                <div class="scc-info-grid">
+                  <div><i class="bi bi-person-fill text-info"></i><span>ফারিদা বেগম</span></div>
+                  <div><i class="bi bi-people-fill text-info"></i><span>৩০/৪৫ শিক্ষার্থী</span></div>
+                  <div><i class="bi bi-clock-fill text-info"></i><span>সকাল ৮:০০ – দুপুর ২:০০</span></div>
+                  <div><i class="bi bi-door-closed-fill text-info"></i><span>কক্ষ M-202</span></div>
+                </div>
+                <div class="mini-progress mt-2"><div style="width:67%" class="bg-success"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="school-class-card">
+              <div class="scc-color-bar" style="background:#7c3aed"></div>
+              <div class="scc-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h6 class="fw-bold mb-0">অষ্টম শ্রেণি</h6>
+                    <small class="text-muted">Class Eight · বয়স ১৩+</small>
+                  </div>
+                  <span class="status-badge status-full">পূর্ণ</span>
+                </div>
+                <div class="scc-info-grid">
+                  <div><i class="bi bi-person-fill text-purple"></i><span>রফিকুল ইসলাম</span></div>
+                  <div><i class="bi bi-people-fill text-purple"></i><span>৪৫/৪৫ শিক্ষার্থী</span></div>
+                  <div><i class="bi bi-clock-fill text-purple"></i><span>সকাল ৮:০০ – দুপুর ২:০০</span></div>
+                  <div><i class="bi bi-door-closed-fill text-purple"></i><span>কক্ষ M-203</span></div>
+                </div>
+                <div class="mini-progress mt-2"><div style="width:100%" class="bg-danger"></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== SECONDARY (9-10) ===== -->
+      <div class="col-12 school-level-group" data-level="secondary">
+        <div class="school-level-heading d-flex align-items-center gap-3 mb-3">
+          <div class="level-icon-wrap bg-danger-subtle">
+            <i class="bi bi-mortarboard-fill text-danger"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-0">উচ্চ মাধ্যমিক বিভাগ</h5>
+            <small class="text-muted">শ্রেণি: ৯ম – ১০ম · বয়স: ১৪–১৬ বছর</small>
+          </div>
+          <span class="badge bg-danger-subtle text-danger ms-auto border border-danger-subtle">২টি শ্রেণি</span>
+        </div>
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <div class="school-class-card">
+              <div class="scc-color-bar" style="background:#dc2626"></div>
+              <div class="scc-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h6 class="fw-bold mb-0">নবম শ্রেণি</h6>
+                    <small class="text-muted">Class Nine · বয়স ১৪+</small>
+                  </div>
+                  <span class="status-badge status-active">চলমান</span>
+                </div>
+                <div class="scc-info-grid">
+                  <div><i class="bi bi-person-fill text-danger"></i><span>জাহানারা খানম</span></div>
+                  <div><i class="bi bi-people-fill text-danger"></i><span>৪৮/৫০ শিক্ষার্থী</span></div>
+                  <div><i class="bi bi-clock-fill text-danger"></i><span>সকাল ৮:০০ – বিকাল ৩:০০</span></div>
+                  <div><i class="bi bi-door-closed-fill text-danger"></i><span>কক্ষ S-301</span></div>
+                </div>
+                <div class="mini-progress mt-2"><div style="width:96%" class="bg-warning"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="school-class-card">
+              <div class="scc-color-bar" style="background:#be123c"></div>
+              <div class="scc-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h6 class="fw-bold mb-0">দশম শ্রেণি</h6>
+                    <small class="text-muted">Class Ten · বয়স ১৫+</small>
+                  </div>
+                  <span class="status-badge status-full">পূর্ণ</span>
+                </div>
+                <div class="scc-info-grid">
+                  <div><i class="bi bi-person-fill text-danger"></i><span>আনিসুর রহমান</span></div>
+                  <div><i class="bi bi-people-fill text-danger"></i><span>৫০/৫০ শিক্ষার্থী</span></div>
+                  <div><i class="bi bi-clock-fill text-danger"></i><span>সকাল ৮:০০ – বিকাল ৩:০০</span></div>
+                  <div><i class="bi bi-door-closed-fill text-danger"></i><span>কক্ষ S-302</span></div>
+                </div>
+                <div class="mini-progress mt-2"><div style="width:100%" class="bg-danger"></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /row -->
+
+    <!-- Summary strip -->
+    <div class="school-summary-strip mt-5">
+      <div class="row g-3 text-center">
+        <div class="col-6 col-md-3">
+          <div class="school-stat-box" style="border-color:#f472b6">
+            <i class="bi bi-balloon-heart-fill mb-2" style="color:#f472b6;font-size:1.5rem"></i>
+            <h5 class="fw-bold mb-0">২</h5>
+            <small class="text-muted">প্রি-স্কুল শ্রেণি</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="school-stat-box" style="border-color:#3b82f6">
+            <i class="bi bi-book-fill mb-2 text-primary" style="font-size:1.5rem"></i>
+            <h5 class="fw-bold mb-0">৫</h5>
+            <small class="text-muted">প্রাথমিক শ্রেণি</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="school-stat-box" style="border-color:#16a34a">
+            <i class="bi bi-journal-bookmark-fill mb-2 text-success" style="font-size:1.5rem"></i>
+            <h5 class="fw-bold mb-0">৩</h5>
+            <small class="text-muted">মাধ্যমিক শ্রেণি</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="school-stat-box" style="border-color:#dc2626">
+            <i class="bi bi-mortarboard-fill mb-2 text-danger" style="font-size:1.5rem"></i>
+            <h5 class="fw-bold mb-0">২</h5>
+            <small class="text-muted">উচ্চ মাধ্যমিক শ্রেণি</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="py-5 py-lg-6 bg-light" id="testimonials">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">শিক্ষার্থীদের কণ্ঠস্বর</span>
+      <h2 class="section-heading">আমাদের <span class="text-primary">শিক্ষার্থীরা কী বলেন</span></h2>
+    </div>
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <div class="testimonial-card text-center p-5 rounded-4 bg-white shadow-sm">
+                <div class="mb-3">
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                </div>
+                <p class="fs-5 text-muted fst-italic mb-4">"এডুপ্রাইম আমার ক্যারিয়ার সম্পূর্ণভাবে বদলে দিয়েছে। শিক্ষকমণ্ডলী অবিশ্বাস্যরকম সহায়ক, এবং হাতে-কলমে প্রকল্পগুলো আমাকে বাস্তব দক্ষতা দিয়েছে যা Google-এ আমার স্বপ্নের চাকরি পেতে সাহায্য করেছে।"</p>
+                <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="রাহুল" class="rounded-circle mb-2" width="60" height="60" />
+                <h6 class="fw-bold mb-0">রাহুল হোসেন</h6>
+                <small class="text-muted">B.Sc কম্পিউটার বিজ্ঞান, ব্যাচ ২০২২</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <div class="testimonial-card text-center p-5 rounded-4 bg-white shadow-sm">
+                <div class="mb-3">
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                </div>
+                <p class="fs-5 text-muted fst-italic mb-4">"এডুপ্রাইমের MBA প্রোগ্রাম অসাধারণ। কেস স্টাডি পদ্ধতি, শিল্প পরামর্শদাতা এবং বৈশ্বিক নেটওয়ার্ক আমাকে নিজের স্টার্টআপ চালু করার আত্মবিশ্বাস দিয়েছে।"</p>
+                <img src="https://randomuser.me/api/portraits/women/29.jpg" alt="নাদিয়া" class="rounded-circle mb-2" width="60" height="60" />
+                <h6 class="fw-bold mb-0">নাদিয়া ইসলাম</h6>
+                <small class="text-muted">MBA, ব্যাচ ২০২৩</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <div class="testimonial-card text-center p-5 rounded-4 bg-white shadow-sm">
+                <div class="mb-3">
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-half text-warning"></i>
+                </div>
+                <p class="fs-5 text-muted fst-italic mb-4">"প্রকৌশল বিভাগ বিশ্বমানের ল্যাব ও যন্ত্রপাতিতে সজ্জিত। আমি শিল্প অংশীদারদের সাথে লাইভ প্রকল্পে কাজ করার সুযোগ পেয়েছিলাম — এটি এমন একটি অভিজ্ঞতা যা আমি কখনো ভুলব না।"</p>
+                <img src="https://randomuser.me/api/portraits/men/53.jpg" alt="করিম" class="rounded-circle mb-2" width="60" height="60" />
+                <h6 class="fw-bold mb-0">করিম উদ্দিন</h6>
+                <small class="text-muted">B.Eng ইলেকট্রিক্যাল, ব্যাচ ২০২১</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-primary rounded-circle p-3"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-primary rounded-circle p-3"></span>
+      </button>
+      <div class="carousel-indicators position-relative mt-4">
+        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active bg-primary" aria-current="true"></button>
+        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" class="bg-primary"></button>
+        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" class="bg-primary"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section py-5 py-lg-6 text-white">
+  <div class="container text-center">
+    <h2 class="display-5 fw-bold mb-3">আপনার যাত্রা শুরু করতে প্রস্তুত?</h2>
+    <p class="lead mb-4 opacity-90 col-lg-6 mx-auto">২০২৬–২৭ শিক্ষাবর্ষে ভর্তি এখন চলছে। আসন সীমিত।</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="admission.html" class="btn btn-warning btn-lg fw-semibold px-5">এখনই আবেদন করুন</a>
+      <a href="admission.html" class="btn btn-outline-light btn-lg px-5">ভর্তি অফিসে যোগাযোগ করুন</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-section pt-5 pb-3 text-white">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-4">
+        <a class="d-flex align-items-center gap-2 text-decoration-none text-white mb-3" href="index.html">
+          <i class="bi bi-mortarboard-fill fs-3 text-warning"></i>
+          <span class="fw-bold fs-4">এডুপ্রাইম</span>
+        </a>
+        <p class="text-white-50 small">১৯৮৫ সাল থেকে মেধা বিকাশ ও ভবিষ্যৎ গড়ার পথে। শ্রেষ্ঠত্বের প্রতি অঙ্গীকারবদ্ধ একটি বিশ্বমানের শিক্ষাপ্রতিষ্ঠান।</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6 class="text-warning fw-bold mb-3">দ্রুত লিংক</h6>
+        <ul class="list-unstyled footer-links small">
+          <li><a href="index.html">হোম</a></li>
+          <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+          <li><a href="courses.html">কোর্সসমূহ</a></li>
+          <li><a href="#faculty">শিক্ষকমণ্ডলী</a></li>
+          <li><a href="contact.html">যোগাযোগ</a></li>
+          <li><a href="admission.html">ভর্তি</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6 class="text-warning fw-bold mb-3">প্রোগ্রামসমূহ</h6>
+        <ul class="list-unstyled footer-links small">
+          <li><a href="courses.html">কম্পিউটার বিজ্ঞান</a></li>
+          <li><a href="courses.html">ব্যবসায় (BBA/MBA)</a></li>
+          <li><a href="courses.html">প্রকৌশল</a></li>
+          <li><a href="courses.html">সমাজবিজ্ঞান</a></li>
+          <li><a href="courses.html">আইন</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="text-warning fw-bold mb-3">যোগাযোগের তথ্য</h6>
+        <ul class="list-unstyled small text-white-50">
+          <li class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i>১২৩ বিশ্ববিদ্যালয় অ্যাভিনিউ, ঢাকা ১২০৭, বাংলাদেশ</li>
+          <li class="mb-2"><i class="bi bi-telephone-fill text-warning me-2"></i>+৮৮০ ১৭০০-০০০০০০</li>
+          <li class="mb-2"><i class="bi bi-envelope-fill text-warning me-2"></i>info@eduprime.edu</li>
+          <li><i class="bi bi-clock-fill text-warning me-2"></i>সোম – শুক্র: সকাল ৮টা – বিকাল ৫টা</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary" />
+    <div class="d-flex flex-wrap justify-content-between align-items-center small text-white-50">
+      <span>&copy; ২০২৬ এডুপ্রাইম ইনস্টিটিউট। সর্বস্বত্ব সংরক্ষিত।</span>
+      <span>শিক্ষার প্রতি <i class="bi bi-heart-fill text-danger"></i> ভালোবাসায় তৈরি</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

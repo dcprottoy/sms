@@ -1,0 +1,198 @@
+/* =============================================
+   MODULE SELECTION - Stylesheet
+   ============================================= */
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.module-card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.75rem;
+  border: 1px solid #e8eef8;
+  box-shadow: 0 4px 18px rgba(13,27,42,0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(13,27,42,0.12);
+  border-color: transparent;
+}
+
+.module-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--mc-color, #0d6efd);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.module-card:hover::before {
+  opacity: 1;
+}
+
+.module-card .mc-icon-wrap {
+  width: 56px; height: 56px;
+  border-radius: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1.1rem;
+  background: var(--mc-bg, #dbeafe);
+  color: var(--mc-color, #0d6efd);
+  transition: all 0.3s ease;
+}
+
+.module-card:hover .mc-icon-wrap {
+  transform: scale(1.08);
+}
+
+.module-card h6 {
+  font-weight: 700;
+  color: #0a1628;
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.module-card .mc-desc {
+  font-size: 0.82rem;
+  color: #6c757d;
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.module-card .mc-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.module-card .mc-meta .mc-count {
+  font-weight: 700;
+  color: var(--mc-color, #0d6efd);
+}
+
+.module-card .mc-meta .mc-arrow {
+  color: #adb5bd;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.module-card:hover .mc-meta .mc-arrow {
+  color: var(--mc-color, #0d6efd);
+  transform: translateX(3px);
+}
+
+/* ---- Module Card Color Variants ---- */
+.module-card.mc-primary { --mc-color: #0d6efd; --mc-bg: #dbeafe; }
+.module-card.mc-success { --mc-color: #198754; --mc-bg: #dcfce7; }
+.module-card.mc-warning { --mc-color: #ffc107; --mc-bg: #fef9c3; }
+.module-card.mc-danger  { --mc-color: #dc3545; --mc-bg: #fee2e2; }
+.module-card.mc-info    { --mc-color: #0dcaf0; --mc-bg: #cffafe; }
+.module-card.mc-purple  { --mc-color: #6f42c1; --mc-bg: #e8daef; }
+.module-card.mc-teal    { --mc-color: #20c997; --mc-bg: #d4f5e9; }
+.module-card.mc-orange  { --mc-color: #fd7e14; --mc-bg: #ffe8d6; }
+
+/* ---- Module Section (Grouped) ---- */
+.module-section {
+  margin-bottom: 2rem;
+}
+
+.module-section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0a1628;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.module-section-title i {
+  color: var(--primary);
+}
+
+.module-section-title .badge-count {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* ---- Quick Stats Row ---- */
+.quick-stats {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.quick-stat {
+  flex: 1;
+  min-width: 130px;
+  background: #fff;
+  border: 1px solid #e8eef8;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.quick-stat:hover {
+  box-shadow: 0 4px 14px rgba(13,27,42,0.08);
+  transform: translateY(-2px);
+}
+
+.quick-stat .qs-icon {
+  width: 42px; height: 42px;
+  border-radius: 0.6rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.quick-stat .qs-info h5 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0;
+  color: #0a1628;
+  line-height: 1;
+}
+
+.quick-stat .qs-info small {
+  font-size: 0.7rem;
+  color: #6c757d;
+  margin-top: 2px;
+  display: block;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 991px) {
+  .module-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .module-grid {
+    grid-template-columns: 1fr;
+  }
+  .quick-stats {
+    flex-direction: column;
+  }
+  .quick-stat {
+    min-width: 100%;
+  }
+}

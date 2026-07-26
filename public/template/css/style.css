@@ -1,0 +1,941 @@
+/* =============================================
+   EduPrime Institute - Custom Styles
+   ============================================= */
+
+/* ---- Root Variables ---- */
+:root {
+  --primary: #0d6efd;
+  --dark-bg: #0a1628;
+  --footer-bg: #0d1b2a;
+  --hero-gradient: linear-gradient(135deg, #0a1628 0%, #1a3a6e 60%, #0d6efd 100%);
+  --cta-gradient: linear-gradient(135deg, #1a3a6e 0%, #0d6efd 100%);
+  --section-tag-color: #0d6efd;
+  --transition: all 0.3s ease;
+}
+
+/* ---- Base ---- */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #2d2d2d;
+}
+
+/* ---- Navbar ---- */
+#mainNav {
+  background-color: transparent;
+  transition: var(--transition);
+  padding: 1rem 0;
+}
+
+#mainNav.scrolled {
+  background-color: var(--dark-bg) !important;
+  padding: 0.5rem 0;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.navbar-brand span { letter-spacing: -0.5px; }
+.nav-link { font-weight: 500; transition: var(--transition); letter-spacing: 0.3px; }
+.nav-link:hover { color: #ffc107 !important; }
+.navbar-nav .nav-link.active { color: #ffc107 !important; }
+
+/* ---- Hero Carousel ---- */
+.hero-slide {
+  height: calc(100vh - 44px); /* full viewport minus ticker height */
+  max-height: 90vh;          /* cap so ticker is always visible above fold */
+  min-height: 420px;          /* floor for very short viewports */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hero-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(10,22,40,0.82) 0%, rgba(13,110,253,0.35) 100%);
+  z-index: 1;
+}
+
+.hero-slide-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 76px;   /* navbar height */
+  padding-bottom: 2rem;
+}
+
+/* carousel height inherits from .hero-slide */
+#heroCarousel,
+#heroCarousel .carousel-inner,
+#heroCarousel .carousel-item {
+  height: 100%;
+}
+
+/* Scale down text inside slides on smaller screens */
+@media (max-width: 768px) {
+  .hero-slide {
+    max-height: 480px;
+  }
+  .hero-slide-content h1 { font-size: 1.75rem !important; }
+  .hero-slide-content .lead { font-size: 1rem !important; }
+  .hero-slide-content .btn { font-size: 0.9rem; padding: 0.5rem 1.25rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-slide {
+    max-height: 400px;
+    min-height: 360px;
+  }
+  .hero-slide-content h1 { font-size: 1.4rem !important; }
+}
+
+/* Custom prev/next buttons */
+.hero-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: rgba(255,255,255,0.15);
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  color: #fff;
+  backdrop-filter: blur(4px);
+  transition: var(--transition);
+}
+
+.hero-ctrl-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+#heroCarousel .carousel-indicators [data-bs-target] {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  opacity: 0.5;
+  background-color: #fff;
+  border: none;
+  transition: var(--transition);
+}
+
+#heroCarousel .carousel-indicators .active {
+  opacity: 1;
+  background-color: #ffc107;
+  width: 44px;
+}
+
+/* ---- News Ticker ---- */
+.news-ticker-bar {
+  background-color: var(--dark-bg);
+  color: #fff;
+  height: 44px;
+  overflow: hidden;
+  border-top: 2px solid #ffc107;
+  margin-bottom: 2.5rem;
+}
+
+.ticker-label {
+  background: #ffc107;
+  color: #000;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0 1.25rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.ticker-wrapper {
+  height: 100%;
+  position: relative;
+}
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  white-space: nowrap;
+  animation: tickerScroll 40s linear infinite;
+}
+
+.ticker-track:hover { animation-play-state: paused; }
+
+.ticker-item {
+  font-size: 0.875rem;
+  padding: 0 2.5rem;
+  color: rgba(255,255,255,0.9);
+}
+
+@keyframes tickerScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ---- Section Tags & Headings ---- */
+.section-tag {
+  display: inline-block;
+  color: var(--section-tag-color);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.section-tag::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 2px;
+  background: var(--primary);
+}
+
+.section-heading {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+/* ---- Stats Section ---- */
+.stats-section { background-color: #ffc107; }
+.stat-item h2 { font-size: clamp(2rem, 4vw, 3rem); }
+
+/* ---- About Section ---- */
+.about-img-grid { max-width: 480px; }
+
+.about-badge {
+  bottom: -20px;
+  right: -20px;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* ---- Course Cards ---- */
+.course-card {
+  border-radius: 1rem !important;
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.12) !important;
+}
+
+.course-thumb {
+  height: 200px;
+  position: relative;
+}
+
+.course-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.course-card:hover .course-thumb img { transform: scale(1.05); }
+
+.course-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  z-index: 2;
+}
+
+/* ---- Faculty Section ---- */
+.faculty-card {
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  transition: var(--transition);
+}
+
+.faculty-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1) !important;
+}
+
+.faculty-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(13,110,253,0.2);
+}
+
+.faculty-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- Testimonials ---- */
+.testimonial-card { border-radius: 1.25rem; }
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 44px;
+  height: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.carousel-control-prev { left: -55px; }
+.carousel-control-next { right: -55px; }
+
+@media (max-width: 768px) {
+  .carousel-control-prev, .carousel-control-next { display: none; }
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  opacity: 0.3;
+}
+
+.carousel-indicators .active { opacity: 1; }
+
+/* ---- CTA Section ---- */
+.cta-section {
+  background: var(--cta-gradient);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: -60px;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+
+/* ---- Footer ---- */
+.footer-section { background-color: var(--footer-bg); }
+
+.footer-links { margin: 0; padding: 0; }
+.footer-links li { margin-bottom: 0.5rem; }
+.footer-links a {
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.footer-links a:hover { color: #ffc107; padding-left: 4px; }
+
+/* ---- Utility ---- */
+.py-lg-6 { padding-top: 5rem !important; padding-bottom: 5rem !important; }
+
+/* ---- Page Banner (inner pages) ---- */
+.page-banner {
+  background: var(--hero-gradient);
+  padding: 120px 0 60px;
+  color: white;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 992px) {
+  .about-badge { bottom: -10px; right: -10px; }
+}
+
+@media (max-width: 576px) {
+  .hero-section { min-height: auto; padding-bottom: 4rem; }
+  .stat-item h2 { font-size: 2rem; }
+}
+
+/* ---- Timeline (about page) ---- */
+.timeline-year { min-width: 80px; }
+
+/* ---- Facility items (about page) ---- */
+.facility-item {
+  transition: var(--transition);
+  border-color: rgba(0,0,0,0.08) !important;
+}
+
+.facility-item:hover {
+  border-color: var(--primary) !important;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(13,110,253,0.1);
+}
+
+/* ---- Contact form ---- */
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.15);
+}
+
+/* ---- Accordion (contact FAQ) ---- */
+.accordion-button:not(.collapsed) {
+  background-color: rgba(13,110,253,0.07);
+  color: var(--primary);
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+}
+
+/* =============================================
+   Notice Board
+   ============================================= */
+
+/* ---- Main board frame ---- */
+.notice-board-frame {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+  border: 1px solid rgba(0,0,0,0.07);
+  background: #fff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.notice-board-header {
+  background: linear-gradient(135deg, #0a1628 0%, #1a3a6e 100%);
+}
+
+.notice-board-body {
+  flex-grow: 1;
+  overflow-y: auto;
+  max-height: 480px;
+  background:
+    repeating-linear-gradient(
+      transparent,
+      transparent 47px,
+      #e8eef8 47px,
+      #e8eef8 48px
+    );
+  background-color: #f8faff;
+}
+
+/* Custom scrollbar for board */
+.notice-board-body::-webkit-scrollbar { width: 5px; }
+.notice-board-body::-webkit-scrollbar-track { background: #f0f4ff; }
+.notice-board-body::-webkit-scrollbar-thumb { background: #b0c4ef; border-radius: 4px; }
+
+.notice-board-footer {
+  background: #f8faff;
+  border-top: 1px solid #e8eef8;
+}
+
+/* ---- Notice items ---- */
+.notice-item {
+  padding: 0.85rem 0.5rem;
+  border-radius: 0.6rem;
+  transition: var(--transition);
+}
+
+.notice-item:hover {
+  background: rgba(13,110,253,0.04);
+}
+
+.notice-pin {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.08);
+}
+
+.notice-divider {
+  border-bottom: 1px dashed #dde6f5;
+  margin: 0 0.5rem;
+}
+
+/* ---- Side cards ---- */
+.notice-side-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+  border: 1px solid rgba(0,0,0,0.07);
+  background: #fff;
+}
+
+.notice-side-header {
+  background: linear-gradient(135deg, #0a1628 0%, #1a3a6e 100%);
+}
+
+/* ---- Event items ---- */
+.event-item {
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.event-item:hover {
+  background: rgba(13,110,253,0.05);
+  border-color: rgba(13,110,253,0.12);
+}
+
+.event-date {
+  min-width: 44px;
+  background: rgba(13,110,253,0.08);
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  color: var(--primary);
+}
+
+/* ---- Download items ---- */
+.download-item {
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.download-item:hover {
+  background: rgba(13,110,253,0.05);
+  border-color: rgba(13,110,253,0.12);
+}
+
+.download-icon { display: flex; align-items: center; justify-content: center; }
+
+/* =============================================
+   Chairman & Principal Speech Section
+   ============================================= */
+
+.speech-section { background: #f8faff; }
+
+/* ---- Card shell ---- */
+.speech-card {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(13,27,42,0.12);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.speech-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 56px rgba(13,27,42,0.16);
+}
+
+/* ---- Header band ---- */
+.speech-card-header {
+  position: relative;
+  padding: 2rem 2rem 3.5rem;
+  overflow: hidden;
+}
+
+.chairman-header  { background: linear-gradient(135deg, #0a1628 0%, #1a3a6e 60%, #0d6efd 100%); }
+.principal-header { background: linear-gradient(135deg, #0a1628 0%, #1e3a5f 50%, #155298 100%); }
+
+/* decorative circle blobs */
+.speech-header-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.speech-header-bg::before,
+.speech-header-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+
+.speech-header-bg::before {
+  width: 220px; height: 220px;
+  top: -80px; right: -60px;
+}
+
+.speech-header-bg::after {
+  width: 130px; height: 130px;
+  bottom: -40px; left: 20px;
+}
+
+.speech-header-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Avatar ---- */
+.speech-avatar-wrap {
+  position: relative;
+  width: 90px;
+  height: 90px;
+}
+
+.speech-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(255,255,255,0.3);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.speech-avatar-icon {
+  position: absolute;
+  bottom: -2px;
+  right: -4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* ---- Body ---- */
+.speech-card-body {
+  flex-grow: 1;
+  padding: 2rem 2rem 1.75rem;
+  position: relative;
+}
+
+/* pull card body up to overlap header */
+.speech-card-body {
+  margin-top: -1.5rem;
+  background: #fff;
+  border-radius: 1.25rem 1.25rem 0 0;
+  position: relative;
+  z-index: 2;
+}
+
+.speech-quote-icon {
+  font-size: 3.5rem;
+  line-height: 1;
+  color: #e8eef8;
+  margin-bottom: 0.5rem;
+  font-family: Georgia, serif;
+  user-select: none;
+}
+
+.speech-text {
+  color: #4a5568;
+  line-height: 1.85;
+  font-size: 0.95rem;
+  margin-bottom: 0.85rem;
+  position: relative;
+}
+
+.speech-text::first-letter {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary);
+  float: left;
+  line-height: 1;
+  margin-right: 4px;
+  margin-top: 3px;
+}
+
+/* ---- Signature ---- */
+.speech-signature { border-top: 1px dashed #dde6f5; padding-top: 1rem; }
+.signature-svg { width: 160px; height: 44px; display: block; }
+
+/* ---- Responsive ---- */
+@media (max-width: 576px) {
+  .speech-card-header  { padding: 1.5rem 1.5rem 3rem; }
+  .speech-card-body    { padding: 1.5rem; }
+  .speech-avatar, .speech-avatar-wrap { width: 70px; height: 70px; }
+}
+
+/* =============================================
+   Class List Section
+   ============================================= */
+
+/* ---- Table card shell ---- */
+.class-table-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(13,27,42,0.10);
+  border: 1px solid rgba(0,0,0,0.07);
+  background: #fff;
+}
+
+.class-table-header {
+  background: linear-gradient(135deg, #0a1628 0%, #1a3a6e 100%);
+}
+
+.class-table-footer {
+  background: #f8faff;
+  border-top: 1px solid #e8eef8;
+}
+
+/* ---- Search input ---- */
+.class-search {
+  width: 200px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  border-color: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+
+.class-search::placeholder { color: rgba(255,255,255,0.55); }
+.class-search:focus {
+  background: rgba(255,255,255,0.2);
+  border-color: #ffc107;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* ---- Table styles ---- */
+.class-table { font-size: 0.875rem; margin-bottom: 0; }
+
+.class-table thead th {
+  background: #f0f5ff;
+  color: #1a3a6e;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #dde6f8;
+  padding: 0.85rem 1rem;
+  white-space: nowrap;
+}
+
+.class-table tbody tr {
+  border-bottom: 1px solid #f0f4fb;
+  transition: var(--transition);
+}
+
+.class-table tbody tr:hover { background: #f5f8ff; }
+.class-table tbody td { padding: 0.9rem 1rem; vertical-align: middle; }
+
+/* ---- Row number ---- */
+.row-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #f0f4fb;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1a3a6e;
+}
+
+/* ---- Class name cell ---- */
+.class-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.class-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+/* ---- Teacher cell ---- */
+.teacher-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.teacher-cell img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e0e8ff;
+  flex-shrink: 0;
+}
+
+/* ---- Department badges ---- */
+.dept-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dept-cs  { background: #dbeafe; color: #1d4ed8; }
+.dept-bba { background: #dcfce7; color: #15803d; }
+.dept-eng { background: #fee2e2; color: #b91c1c; }
+.dept-sci { background: #fef9c3; color: #92400e; }
+
+/* ---- Status badges ---- */
+.status-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-active { background: #dcfce7; color: #15803d; }
+.status-full   { background: #fee2e2; color: #b91c1c; }
+.status-open   { background: #fef9c3; color: #92400e; }
+
+/* ---- Student count + mini progress ---- */
+.student-count { min-width: 90px; }
+
+.mini-progress {
+  height: 4px;
+  background: #e9ecef;
+  border-radius: 2px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.mini-progress div {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+/* ---- Filter buttons ---- */
+#classFilter .btn { font-size: 0.85rem; border-radius: 50px; transition: var(--transition); }
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .class-search { width: 140px; }
+  .teacher-cell span { display: none; }
+}
+
+/* =============================================
+   School Class List Section
+   ============================================= */
+
+.school-class-section { background: #fff; }
+
+/* ---- Level filter tabs ---- */
+.school-tab-btn {
+  padding: 0.45rem 1.25rem;
+  border-radius: 50px;
+  border: 2px solid #dde6f8;
+  background: #fff;
+  color: #1a3a6e;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.school-tab-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.school-tab-btn.active {
+  background: var(--dark-bg);
+  border-color: var(--dark-bg);
+  color: #ffc107;
+}
+
+/* ---- Level group heading ---- */
+.school-level-heading {
+  padding: 0.75rem 1.25rem;
+  background: #f8faff;
+  border-radius: 0.75rem;
+  border: 1px solid #e8eef8;
+}
+
+.level-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* ---- Individual class card ---- */
+.school-class-card {
+  background: #fff;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid #e8eef8;
+  box-shadow: 0 4px 18px rgba(13,27,42,0.07);
+  display: flex;
+  gap: 0;
+  transition: var(--transition);
+}
+
+.school-class-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(13,27,42,0.12);
+}
+
+.scc-color-bar {
+  width: 6px;
+  flex-shrink: 0;
+  border-radius: 1rem 0 0 1rem;
+}
+
+.scc-body {
+  flex-grow: 1;
+  padding: 1.1rem 1.1rem 1rem;
+}
+
+/* ---- Info grid inside card ---- */
+.scc-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.scc-info-grid > div {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: #4a5568;
+}
+
+.scc-info-grid i { font-size: 0.72rem; flex-shrink: 0; }
+
+/* ---- Extra colour helpers ---- */
+.text-pink   { color: #db2777 !important; }
+.text-orange { color: #ea580c !important; }
+.text-purple { color: #7c3aed !important; }
+.bg-pink-subtle { background: #fce7f3 !important; }
+.bg-pink-bar    { background: #f472b6; }
+
+/* ---- Summary strip ---- */
+.school-summary-strip {
+  background: #f8faff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px solid #e8eef8;
+}
+
+.school-stat-box {
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 1.25rem 0.75rem;
+  border: 2px solid #e8eef8;
+  transition: var(--transition);
+}
+
+.school-stat-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}

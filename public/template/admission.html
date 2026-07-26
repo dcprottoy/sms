@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অনলাইন ভর্তি — এডুপ্রাইম ইনস্টিটিউট</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Admission form specific styles */
+    .admission-hero {
+      background: linear-gradient(135deg, #0a1628 0%, #1a3a6e 60%, #0d6efd 100%);
+      padding: 8rem 0 3rem;
+      color: #fff;
+    }
+    .admission-hero h1 { font-weight: 700; }
+    .admission-hero .lead { opacity: 0.85; }
+
+    /* Steps indicator */
+    .steps-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin: 2rem 0 2.5rem;
+      position: relative;
+    }
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      max-width: 180px;
+    }
+    .step-circle {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: #e9ecef;
+      color: #6c757d;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem;
+      border: 3px solid #e9ecef;
+      transition: all 0.4s ease;
+      position: relative;
+      z-index: 2;
+    }
+    .step-item.active .step-circle,
+    .step-item.completed .step-circle {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .step-item.completed .step-circle {
+      background: #198754;
+      border-color: #198754;
+    }
+    .step-label {
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #6c757d;
+      text-align: center;
+      transition: color 0.3s;
+    }
+    .step-item.active .step-label,
+    .step-item.completed .step-label { color: var(--primary); }
+
+    .step-connector {
+      flex: 1;
+      height: 3px;
+      background: #e9ecef;
+      align-self: flex-start;
+      margin-top: 21px;
+      z-index: 0;
+      transition: background 0.4s;
+      max-width: 100px;
+    }
+    .step-connector.completed { background: #198754; }
+
+    /* Form card */
+    .admission-card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      border: 1px solid #e8eef8;
+      overflow: hidden;
+    }
+    .admission-card-header {
+      background: linear-gradient(135deg, #0a1628 0%, #1a3a6e 100%);
+      padding: 1.25rem 1.5rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .admission-card-header i { font-size: 1.25rem; color: #ffc107; }
+    .admission-card-body { padding: 2rem; }
+
+    .form-step { display: none; }
+    .form-step.active { display: block; animation: fadeIn 0.4s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e8eef8;
+    }
+
+    .form-label { font-weight: 600; font-size: 0.875rem; color: #333; }
+    .form-control, .form-select {
+      border-radius: 0.5rem;
+      border-color: #dee2e6;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.15);
+    }
+
+    .upload-zone {
+      border: 2px dashed #dee2e6;
+      border-radius: 0.75rem;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: #f8f9fa;
+    }
+    .upload-zone:hover { border-color: var(--primary); background: #eef3ff; }
+    .upload-zone i { font-size: 2rem; color: #adb5bd; }
+    .upload-zone.has-file { border-color: #198754; background: #f0fdf4; }
+    .upload-zone.has-file i { color: #198754; }
+
+    .review-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #f0f4fb;
+    }
+    .review-row:last-child { border-bottom: none; }
+    .review-label { color: #6c757d; font-size: 0.875rem; }
+    .review-value { font-weight: 600; font-size: 0.9rem; color: #212529; }
+
+    .btn-step {
+      padding: 0.65rem 2rem;
+      font-weight: 600;
+      border-radius: 0.5rem;
+    }
+
+    /* Success screen */
+    .success-screen { text-align: center; padding: 3rem 1rem; }
+    .success-icon {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: #f0fdf4;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+      animation: scaleIn 0.5s ease;
+    }
+    .success-icon i { font-size: 2.5rem; color: #198754; }
+    @keyframes scaleIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .tracking-id {
+      display: inline-block;
+      background: #eef3ff;
+      border: 2px dashed var(--primary);
+      padding: 0.5rem 1.5rem;
+      border-radius: 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 576px) {
+      .step-label { font-size: 0.65rem; }
+      .step-circle { width: 36px; height: 36px; font-size: 0.85rem; }
+      .admission-card-body { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top scrolled" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <i class="bi bi-mortarboard-fill fs-3 text-warning"></i>
+      <span class="fw-bold fs-4">এডুপ্রাইম</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">হোম</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">আমাদের সম্পর্কে</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.html">কোর্সসমূহ</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#faculty">শিক্ষকমণ্ডলী</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">যোগাযোগ</a></li>
+      </ul>
+      <a href="admission.html" class="btn btn-warning ms-lg-3 fw-semibold">এখনই আবেদন করুন</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="admission-hero text-center">
+  <div class="container">
+    <span class="badge bg-warning text-dark mb-3 px-3 py-2 fs-6">
+      <i class="bi bi-calendar-check me-1"></i> ফল সেমিস্টার ২০২৬ — ভর্তি চলছে
+    </span>
+    <h1 class="display-5 mb-3">অনলাইনে ভর্তি আবেদন করুন</h1>
+    <p class="lead col-lg-7 mx-auto">নিচের ধাপগুলো সম্পূর্ণ করে আপনার ভর্তি আবেদন জমা দিন। আপনার আবেদন ট্র্যাক করতে প্রাপ্ত ট্র্যাকিং আইডি ব্যবহার করুন।</p>
+  </div>
+</section>
+
+<!-- ADMISSION FORM -->
+<section class="py-5 py-lg-6 bg-light">
+  <div class="container" style="max-width: 860px;">
+
+    <!-- Steps Indicator -->
+    <div class="steps-indicator" id="stepsIndicator">
+      <div class="step-item active" data-step="1">
+        <div class="step-circle">১</div>
+        <div class="step-label">ব্যক্তিগত তথ্য</div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" data-step="2">
+        <div class="step-circle">২</div>
+        <div class="step-label">একাডেমিক তথ্য</div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" data-step="3">
+        <div class="step-circle">৩</div>
+        <div class="step-label">প্রোগ্রাম নির্বাচন</div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" data-step="4">
+        <div class="step-circle">৪</div>
+        <div class="step-label">নথি ও পর্যালোচনা</div>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="admission-card">
+      <div class="admission-card-header">
+        <i class="bi bi-pencil-square"></i>
+        <div>
+          <h6 class="mb-0 fw-bold">ভর্তি আবেদন ফরম</h6>
+          <small style="opacity:0.7">সকল তথ্য সঠিকভাবে পূরণ করুন (<span class="text-warning">*</span> বাধ্যতামূলক)</small>
+        </div>
+      </div>
+      <div class="admission-card-body">
+
+        <form id="admissionForm" novalidate>
+
+          <!-- ===== STEP 1: Personal Info ===== -->
+          <div class="form-step active" data-step="1">
+            <div class="form-section-title"><i class="bi bi-person-fill me-2"></i>ব্যক্তিগত তথ্য</div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">পুরো নাম (বাংলা) <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="name_bn" required placeholder="যেমন: মোহাম্মদ রাহুল হোসেন" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">পুরো নাম (ইংরেজি) <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="name_en" required placeholder="e.g. Mohammad Rahul Hossain" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">পিতার নাম <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="father_name" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">মাতার নাম <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="mother_name" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">জন্ম তারিখ <span class="text-danger">*</span></label>
+                <input type="date" class="form-control" name="dob" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">লিঙ্গ <span class="text-danger">*</span></label>
+                <select class="form-select" name="gender" required>
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="পুরুষ">পুরুষ</option>
+                  <option value="মহিলা">মহিলা</option>
+                  <option value="অন্যান্য">অন্যান্য</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">মোবাইল নম্বর <span class="text-danger">*</span></label>
+                <input type="tel" class="form-control" name="phone" required placeholder="01XXXXXXXXX" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">ইমেইল</label>
+                <input type="email" class="form-control" name="email" placeholder="example@email.com" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">বর্তমান ঠিকানা <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="address" required placeholder="বাসা নং, রাস্তা, এলাকা, শহর/জেলা" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">অভিভাবকের মোবাইল <span class="text-danger">*</span></label>
+                <input type="tel" class="form-control" name="guardian_phone" required placeholder="01XXXXXXXXX" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">সম্পর্ক</label>
+                <select class="form-select" name="guardian_relation">
+                  <option value="পিতা">পিতা</option>
+                  <option value="মাতা">মাতা</option>
+                  <option value="অভিভাবক">অভিভাবক</option>
+                  <option value="ভাই">ভাই</option>
+                  <option value="বোন">বোন</option>
+                  <option value="অন্যান্য">অন্যান্য</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+              <button type="button" class="btn btn-primary btn-step next-step">
+                পরবর্তী ধাপ <i class="bi bi-arrow-right ms-2"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ===== STEP 2: Academic Info ===== -->
+          <div class="form-step" data-step="2">
+            <div class="form-section-title"><i class="bi bi-book-fill me-2"></i>একাডেমিক তথ্য</div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">শিক্ষাপ্রতিষ্ঠানের নাম <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="prev_school" required placeholder="পূর্ববর্তী শিক্ষাপ্রতিষ্ঠান" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">বোর্ড/বিশ্ববিদ্যালয় <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="board" required placeholder="যেমন: ঢাকা বোর্ড" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">শেষ পরীক্ষার নাম <span class="text-danger">*</span></label>
+                <select class="form-select" name="last_exam" required>
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="SSC">SSC / দশম</option>
+                  <option value="HSC">HSC / উচ্চ মাধ্যমিক</option>
+                  <option value="Diploma">ডিপ্লোমা</option>
+                  <option value="Bachelor">স্নাতক (সম্মান)</option>
+                  <option value="Masters">স্নাতকোত্তর</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">পাসের বছর <span class="text-danger">*</span></label>
+                <select class="form-select" name="passing_year" required>
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="2026">২০২৬</option>
+                  <option value="2025">২০২৫</option>
+                  <option value="2024">২০২৪</option>
+                  <option value="2023">২০২৩</option>
+                  <option value="2022">২০২২</option>
+                  <option value="earlier">২০২২-এর আগে</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">GPA / মার্কস <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="gpa" required placeholder="যেমন: 5.00" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">রোল নম্বর</label>
+                <input type="text" class="form-control" name="roll" placeholder="পরীক্ষার রোল" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">রেজিস্ট্রেশন নম্বর</label>
+                <input type="text" class="form-control" name="reg" placeholder="রেজিস্ট্রেশন" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">অতিরিক্ত যোগ্যতা / অভিজ্ঞতা</label>
+                <textarea class="form-control" name="extras" rows="3" placeholder="কোনো পুরস্কার, সার্টিফিকেট, ক্লাব কার্যক্রম ইত্যাদি উল্লেখ করুন..."></textarea>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+              <button type="button" class="btn btn-outline-secondary btn-step prev-step">
+                <i class="bi bi-arrow-left me-2"></i>পূর্ববর্তী ধাপ
+              </button>
+              <button type="button" class="btn btn-primary btn-step next-step">
+                পরবর্তী ধাপ <i class="bi bi-arrow-right ms-2"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ===== STEP 3: Program Selection ===== -->
+          <div class="form-step" data-step="3">
+            <div class="form-section-title"><i class="bi bi-grid-fill me-2"></i>প্রোগ্রাম ও বিভাগ নির্বাচন</div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">বিভাগ নির্বাচন করুন <span class="text-danger">*</span></label>
+                <select class="form-select" name="department" required>
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="কম্পিউটার বিজ্ঞান">কম্পিউটার বিজ্ঞান (CSE)</option>
+                  <option value="তথ্য ও যোগাযোগ প্রযুক্তি">তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</option>
+                  <option value="ব্যবসায় প্রশাসন">ব্যবসায় প্রশাসন (BBA)</option>
+                  <option value="ইংরেজি">ইংরেজি</option>
+                  <option value="ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং">ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং</option>
+                  <option value="সিভিল ইঞ্জিনিয়ারিং">সিভিল ইঞ্জিনিয়ারিং</option>
+                  <option value="মেকানিক্যাল ইঞ্জিনিয়ারিং">মেকানিক্যাল ইঞ্জিনিয়ারিং</option>
+                  <option value="গণিত">গণিত</option>
+                  <option value="পদার্থবিজ্ঞান">পদার্থবিজ্ঞান</option>
+                  <option value="সমাজবিজ্ঞান">সমাজবিজ্ঞান</option>
+                  <option value="আইন">আইন (LLB)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">প্রোগ্রাম টাইপ <span class="text-danger">*</span></label>
+                <select class="form-select" name="program_type" required>
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="B.Sc">B.Sc (সম্মান)</option>
+                  <option value="BBA">BBA</option>
+                  <option value="B.Eng">B.Eng (প্রকৌশল)</option>
+                  <option value="BA">BA</option>
+                  <option value="LLB">LLB</option>
+                  <option value="M.Sc">M.Sc</option>
+                  <option value="MBA">MBA</option>
+                  <option value="M.Eng">M.Eng</option>
+                  <option value="MA">MA</option>
+                  <option value="Diploma">ডিপ্লোমা</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">পছন্দের শিফট <span class="text-danger">*</span></label>
+                <select class="form-select" name="shift" required>
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="মর্নিং">মর্নিং (সকাল)</option>
+                  <option value="ডে">ডে (দুপুর)</option>
+                  <option value="ইভনিং">ইভনিং (সন্ধ্যা)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">ক্যাম্পাস পছন্দ</label>
+                <select class="form-select" name="campus">
+                  <option value="মূল ক্যাম্পাস">মূল ক্যাম্পাস</option>
+                  <option value="দ্বিতীয় ক্যাম্পাস">দ্বিতীয় ক্যাম্পাস</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">কেন এই বিভাগ নির্বাচন করেছেন?</label>
+                <textarea class="form-control" name="motivation" rows="3" placeholder="আপনার আবেগ ও লক্ষ্য সম্পর্কে সংক্ষেপে লিখুন..."></textarea>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+              <button type="button" class="btn btn-outline-secondary btn-step prev-step">
+                <i class="bi bi-arrow-left me-2"></i>পূর্ববর্তী ধাপ
+              </button>
+              <button type="button" class="btn btn-primary btn-step next-step">
+                পরবর্তী ধাপ <i class="bi bi-arrow-right ms-2"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ===== STEP 4: Documents & Review ===== -->
+          <div class="form-step" data-step="4">
+            <div class="form-section-title"><i class="bi bi-file-earmark me-2"></i>নথি আপলোড</div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label">পাসপোর্ট সাইজ ছবি <span class="text-danger">*</span></label>
+                <div class="upload-zone" id="photoUpload" data-field="photo">
+                  <i class="bi bi-cloud-arrow-up d-block mb-2"></i>
+                  <p class="mb-1 fw-semibold">ছবি আপলোড করুন</p>
+                  <small class="text-muted">JPG/PNG, সর্বোচ্চ 2MB</small>
+                  <input type="file" accept="image/*" class="d-none" />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">শেষ পরীক্ষার সার্টিফিকেট/মার্কশিট <span class="text-danger">*</span></label>
+                <div class="upload-zone" id="certUpload" data-field="certificate">
+                  <i class="bi bi-cloud-arrow-up d-block mb-2"></i>
+                  <p class="mb-1 fw-semibold">সার্টিফিকেট আপলোড করুন</p>
+                  <small class="text-muted">PDF/JPG/PNG, সর্বোচ্চ 5MB</small>
+                  <input type="file" accept=".pdf,image/*" class="d-none" />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">জাতীয় পরিচয়পত্র / জন্মনিবন্ধন</label>
+                <div class="upload-zone" id="idUpload" data-field="id_card">
+                  <i class="bi bi-cloud-arrow-up d-block mb-2"></i>
+                  <p class="mb-1 fw-semibold">নথি আপলোড করুন</p>
+                  <small class="text-muted">PDF/JPG/PNG, সর্বোচ্চ 5MB</small>
+                  <input type="file" accept=".pdf,image/*" class="d-none" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section-title"><i class="bi bi-eye-fill me-2"></i>আবেদন পর্যালোচনা</div>
+            <div id="reviewSection" class="p-3 bg-light rounded-3 mb-4">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="agreeTerms" required />
+              <label class="form-check-label" for="agreeTerms">
+                আমি ঘোষণা করছি যে উপরের সকল তথ্য সত্য ও শুদ্ধ। মিথ্যা তথ্য প্রদানের ফলে আমার আবেদন বাতিল হতে পারে। <span class="text-danger">*</span>
+              </label>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-outline-secondary btn-step prev-step">
+                <i class="bi bi-arrow-left me-2"></i>পূর্ববর্তী ধাপ
+              </button>
+              <button type="submit" class="btn btn-success btn-step fw-bold px-4">
+                <i class="bi bi-send-fill me-2"></i>আবেদন জমা দিন
+              </button>
+            </div>
+          </div>
+
+        </form>
+
+        <!-- ===== SUCCESS SCREEN ===== -->
+        <div class="form-step" data-step="5">
+          <div class="success-screen">
+            <div class="success-icon">
+              <i class="bi bi-check-lg"></i>
+            </div>
+            <h3 class="fw-bold mb-2">আবেদন সফলভাবে জমা হয়েছে!</h3>
+            <p class="text-muted mb-4">আপনার ভর্তি আবেদন সফলভাবে গৃহীত হয়েছে। অনুগ্রহ করে নিচের ট্র্যাকিং আইডি সংরক্ষণ করুন।</p>
+            <div class="mb-4">
+              <small class="text-muted d-block mb-1">আপনার ট্র্যাকিং আইডি</small>
+              <div class="tracking-id" id="trackingId">EDP-2026-0000</div>
+            </div>
+            <div class="mb-4">
+              <small class="text-muted d-block mb-1">আবেদনের তারিখ</small>
+              <strong id="appDate">-</strong>
+            </div>
+            <p class="text-muted small mb-4">আপনার আবেদন ৩-৫ কার্যদিবসের মধ্যে পর্যালোচিত হবে। ফলাফল মোবাইল নম্বরে এসএমএস ও ইমেইলে পাঠানো হবে।</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a href="index.html" class="btn btn-primary px-4">
+                <i class="bi bi-house-fill me-2"></i>হোম পেজ
+              </a>
+              <button type="button" class="btn btn-outline-primary px-4" onclick="window.print()">
+                <i class="bi bi-printer-fill me-2"></i>রিসিট প্রিন্ট
+              </button>
+              <button type="button" class="btn btn-outline-secondary px-4" id="newApplicationBtn">
+                <i class="bi bi-plus-circle me-2"></i>নতুন আবেদন
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK APPLICATION -->
+<section class="py-5" id="trackSection">
+  <div class="container" style="max-width: 600px;">
+    <div class="text-center mb-4">
+      <h4 class="fw-bold">আপনার আবেদন ট্র্যাক করুন</h4>
+      <p class="text-muted">ট্র্যাকিং আইডি দিয়ে আপনার আবেদনের অবস্থা জানুন</p>
+    </div>
+    <div class="admission-card">
+      <div class="admission-card-body">
+        <form id="trackForm" class="d-flex gap-2">
+          <input type="text" class="form-control" id="trackInput" placeholder="ট্র্যাকিং আইডি লিখুন (যেমন: EDP-2026-0001)" required />
+          <button type="submit" class="btn btn-primary px-4 flex-shrink-0">
+            <i class="bi bi-search me-1"></i>খুঁজুন
+          </button>
+        </form>
+        <div id="trackResult" class="mt-3" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-section pt-5 pb-3 text-white">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-4">
+        <a class="d-flex align-items-center gap-2 text-decoration-none text-white mb-3" href="index.html">
+          <i class="bi bi-mortarboard-fill fs-3 text-warning"></i>
+          <span class="fw-bold fs-4">এডুপ্রাইম</span>
+        </a>
+        <p class="text-white-50 small">১৯৮৫ সাল থেকে মেধা বিকাশ ও ভবিষ্যৎ গড়ার পথে।</p>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6 class="text-warning fw-bold mb-3">দ্রুত লিংক</h6>
+        <ul class="list-unstyled footer-links small">
+          <li><a href="index.html">হোম</a></li>
+          <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+          <li><a href="courses.html">কোর্সসমূহ</a></li>
+          <li><a href="admission.html">ভর্তি</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="text-warning fw-bold mb-3">যোগাযোগের তথ্য</h6>
+        <ul class="list-unstyled small text-white-50">
+          <li class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i>১২৩ বিশ্ববিদ্যালয় অ্যাভিনিউ, ঢাকা ১২০৭</li>
+          <li class="mb-2"><i class="bi bi-telephone-fill text-warning me-2"></i>+৮৮০ ১৭০০-০০০০০০</li>
+          <li><i class="bi bi-envelope-fill text-warning me-2"></i>info@eduprime.edu</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary" />
+    <div class="d-flex flex-wrap justify-content-between align-items-center small text-white-50">
+      <span>&copy; ২০২৬ এডুপ্রাইম ইনস্টিটিউট। সর্বস্বত্ব সংরক্ষিত।</span>
+      <span>শিক্ষার প্রতি <i class="bi bi-heart-fill text-danger"></i> ভালোবাসায় তৈরি</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+$(function () {
+
+  var currentStep = 1;
+  var totalSteps  = 4;
+  var uploadedFiles = {};
+
+  function goToStep(step) {
+    $('.form-step').removeClass('active');
+    $('.form-step[data-step="' + step + '"]').addClass('active');
+
+    // Update indicator
+    $('.step-item').each(function () {
+      var s = parseInt($(this).data('step'));
+      $(this).removeClass('active completed');
+      if (s < step) $(this).addClass('completed');
+      else if (s === step) $(this).addClass('active');
+    });
+    $('.step-connector').each(function (i) {
+      $(this).toggleClass('completed', i < step - 1);
+    });
+
+    currentStep = step;
+    $('html, body').animate({ scrollTop: $('#stepsIndicator').offset().top - 100 }, 400);
+  }
+
+  // Next button
+  $(document).on('click', '.next-step', function () {
+    var $step = $('.form-step.active');
+    var $required = $step.find('[required]');
+    var valid = true;
+
+    $required.each(function () {
+      if (!$(this).val()) {
+        $(this).addClass('is-invalid');
+        valid = false;
+      } else {
+        $(this).removeClass('is-invalid');
+      }
+    });
+
+    if (!valid) {
+      return;
+    }
+
+    if (currentStep === 3) {
+      buildReview();
+    }
+    goToStep(currentStep + 1);
+  });
+
+  // Prev button
+  $(document).on('click', '.prev-step', function () {
+    goToStep(currentStep - 1);
+  });
+
+  // Clear validation on input
+  $(document).on('input change', '.is-invalid', function () {
+    $(this).removeClass('is-invalid');
+  });
+
+  // Build review
+  function buildReview() {
+    var labels = {
+      name_bn: 'আবেদনকারীর নাম', name_en: 'নাম (ইংরেজি)', father_name: 'পিতার নাম',
+      mother_name: 'মাতার নাম', dob: 'জন্ম তারিখ', gender: 'লিঙ্গ',
+      phone: 'মোবাইল', email: 'ইমেইল', address: 'ঠিকানা',
+      guardian_phone: 'অভিভাবক মোবাইল', prev_school: 'শিক্ষাপ্রতিষ্ঠান',
+      board: 'বোর্ড', last_exam: 'শেষ পরীক্ষা', passing_year: 'পাসের বছর',
+      gpa: 'GPA/মার্কস', department: 'বিভাগ', program_type: 'প্রোগ্রাম',
+      shift: 'শিফট', campus: 'ক্যাম্পাস'
+    };
+
+    var html = '';
+    var $form = $('#admissionForm');
+    $.each(labels, function (key, label) {
+      var val = $form.find('[name="' + key + '"]').val() || '-';
+      html += '<div class="review-row"><span class="review-label">' + label + '</span><span class="review-value">' + val + '</span></div>';
+    });
+    $('#reviewSection').html(html);
+  }
+
+  // File upload zones
+  $('.upload-zone').on('click', function () {
+    $(this).find('input[type="file"]').trigger('click');
+  });
+
+  $('.upload-zone input[type="file"]').on('change', function () {
+    var $zone = $(this).closest('.upload-zone');
+    var field = $zone.data('field');
+    if (this.files && this.files[0]) {
+      uploadedFiles[field] = this.files[0].name;
+      $zone.addClass('has-file');
+      $zone.find('p').text(this.files[0].name);
+      $zone.find('i').removeClass('bi-cloud-arrow-up').addClass('bi-check-circle-fill');
+    }
+  });
+
+  // Submit
+  $('#admissionForm').on('submit', function (e) {
+    e.preventDefault();
+    if (!$('#agreeTerms').is(':checked')) {
+      $('#agreeTerms').addClass('is-invalid');
+      return;
+    }
+
+    var $btn = $(this).find('[type="submit"]');
+    $btn.html('<span class="spinner-border spinner-border-sm me-2"></span>জমা হচ্ছে...').prop('disabled', true);
+
+    setTimeout(function () {
+      // Generate tracking ID
+      var apps = JSON.parse(localStorage.getItem('eduprime_applications') || '[]');
+      var id = 'EDP-2026-' + String(apps.length + 1).padStart(4, '0');
+
+      // Collect form data
+      var formData = {};
+      $('#admissionForm').find('input, select, textarea').each(function () {
+        var name = $(this).attr('name');
+        if (name) formData[name] = $(this).val();
+      });
+
+      var application = {
+        id: id,
+        data: formData,
+        files: uploadedFiles,
+        status: 'pending',
+        date: new Date().toISOString(),
+        remarks: ''
+      };
+
+      apps.push(application);
+      localStorage.setItem('eduprime_applications', JSON.stringify(apps));
+
+      // Show success
+      goToStep(5);
+      $('#trackingId').text(id);
+      $('#appDate').text(new Date().toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' }));
+      $btn.html('<i class="bi bi-send-fill me-2"></i>আবেদন জমা দিন').prop('disabled', false);
+    }, 1800);
+  });
+
+  // New application
+  $('#newApplicationBtn').on('click', function () {
+    $('#admissionForm')[0].reset();
+    $('.upload-zone').removeClass('has-file').each(function () {
+      $(this).find('i').removeClass('bi-check-circle-fill').addClass('bi-cloud-arrow-up');
+      $(this).find('p').text(
+        $(this).data('field') === 'photo' ? 'ছবি আপলোড করুন' :
+        $(this).data('field') === 'certificate' ? 'সার্টিফিকেট আপলোড করুন' : 'নথি আপলোড করুন'
+      );
+    });
+    uploadedFiles = {};
+    goToStep(1);
+  });
+
+  // Track application
+  $('#trackForm').on('submit', function (e) {
+    e.preventDefault();
+    var query = $('#trackInput').val().trim().toUpperCase();
+    var apps = JSON.parse(localStorage.getItem('eduprime_applications') || '[]');
+    var found = apps.find(function (a) { return a.id === query; });
+
+    if (found) {
+      var statusLabels = {
+        pending: '<span class="badge bg-warning text-dark">পর্যালোচনাধীন</span>',
+        approved: '<span class="badge bg-success">গৃহীত</span>',
+        rejected: '<span class="badge bg-danger">বাতিল</span>'
+      };
+      var date = new Date(found.date).toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+      $('#trackResult').html(
+        '<div class="p-3 bg-light rounded-3">' +
+          '<div class="d-flex justify-content-between align-items-center mb-2">' +
+            '<strong>' + found.id + '</strong>' + (statusLabels[found.status] || '') +
+          '</div>' +
+          '<p class="mb-1 small text-muted">নাম: <strong>' + (found.data.name_bn || '-') + '</strong></p>' +
+          '<p class="mb-1 small text-muted">বিভাগ: <strong>' + (found.data.department || '-') + '</strong></p>' +
+          '<p class="mb-1 small text-muted">আবেদনের তারিখ: <strong>' + date + '</strong></p>' +
+          (found.remarks ? '<p class="mb-0 small text-muted">মন্তব্য: <strong>' + found.remarks + '</strong></p>' : '') +
+        '</div>'
+      ).show();
+    } else {
+      $('#trackResult').html(
+        '<div class="alert alert-warning mb-0"><i class="bi bi-exclamation-triangle me-2"></i>এই ট্র্যাকিং আইডি দিয়ে কোনো আবেদন পাওয়া যায়নি। অনুগ্রহ করে আবার চেক করুন।</div>'
+      ).show();
+    }
+  });
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শ্রেণি ব্যবস্থাপনা — এডুপ্রাইম অ্যাডমিন</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+<div class="sidebar-overlay"></div>
+<div class="dash-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+      <div class="logo-text"><h6>এডুপ্রাইম</h6><small>অ্যাডমিন প্যানেল</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">প্রধান মেনু</div>
+      <a href="index.html"    class="nav-item-dash"><span class="nav-icon"><i class="bi bi-grid-fill"></i></span><span class="nav-label">ড্যাশবোর্ড</span></a>
+      <a href="students.html" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-people-fill"></i></span><span class="nav-label">শিক্ষার্থী</span><span class="nav-badge">১২৪</span></a>
+      <a href="classes.html"  class="nav-item-dash active"><span class="nav-icon"><i class="bi bi-journal-bookmark-fill"></i></span><span class="nav-label">শ্রেণি ব্যবস্থাপনা</span></a>
+      <a href="notices.html"  class="nav-item-dash"><span class="nav-icon"><i class="bi bi-bell-fill"></i></span><span class="nav-label">নোটিশ বোর্ড</span><span class="nav-badge">৬</span></a>
+      <div class="sidebar-section-title">একাডেমিক</div>
+
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-person-badge-fill"></i></span>
+        <span class="nav-label">শিক্ষকমণ্ডলী</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="teachers.html" class="nav-sub-item" data-page="teachers.html"><span class="sub-dot"></span>সকল শিক্ষক</a>
+        <a href="teachers.html#add" class="nav-sub-item" data-page="teachers-add.html"><span class="sub-dot"></span>নতুন শিক্ষক যোগ</a>
+        <a href="teachers.html#departments" class="nav-sub-item" data-page="teachers-dept.html"><span class="sub-dot"></span>বিভাগ অনুযায়ী</a>
+      </div>
+
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-calendar3"></i></span>
+        <span class="nav-label">পরীক্ষা সময়সূচি</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="exams.html" class="nav-sub-item" data-page="exams.html"><span class="sub-dot"></span>সময়সূচি তালিকা</a>
+        <a href="exams.html#add" class="nav-sub-item" data-page="exams-add.html"><span class="sub-dot"></span>নতুন পরীক্ষা যোগ</a>
+        <a href="exams.html#upcoming" class="nav-sub-item" data-page="exams-upcoming.html"><span class="sub-dot"></span>আসন্ন পরীক্ষা</a>
+        <a href="exams.html#archive" class="nav-sub-item" data-page="exams-archive.html"><span class="sub-dot"></span>আর্কাইভ</a>
+      </div>
+
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
+        <span class="nav-label">ফলাফল ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="results.html" class="nav-sub-item" data-page="results.html"><span class="sub-dot"></span>ফলাফল তালিকা</a>
+        <a href="results.html#publish" class="nav-sub-item" data-page="results-publish.html"><span class="sub-dot"></span>ফলাফল প্রকাশ</a>
+        <a href="results.html#marksheet" class="nav-sub-item" data-page="results-marksheet.html"><span class="sub-dot"></span>মার্কশিট</a>
+        <a href="results.html#transcript" class="nav-sub-item" data-page="results-transcript.html"><span class="sub-dot"></span>ট্রান্সক্রিপ্ট</a>
+      </div>
+
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-cash-coin"></i></span>
+        <span class="nav-label">ফি ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="fees.html" class="nav-sub-item" data-page="fees.html"><span class="sub-dot"></span>ফি তালিকা</a>
+        <a href="fees-collect.html" class="nav-sub-item" data-page="fees-collect.html"><span class="sub-dot"></span>ফি আদায়</a>
+        <a href="fees-pending.html" class="nav-sub-item" data-page="fees-pending.html"><span class="sub-dot"></span>বকেয়া ফি</a>
+        <a href="fees-history.html" class="nav-sub-item" data-page="fees-history.html"><span class="sub-dot"></span>আদায়ের ইতিহাস</a>
+        <a href="fees-report.html" class="nav-sub-item" data-page="fees-report.html"><span class="sub-dot"></span>আর্থিক রিপোর্ট</a>
+      </div>
+
+      <div class="sidebar-section-title">সেটিংস</div>
+      <a href="#" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-gear-fill"></i></span><span class="nav-label">সাধারণ সেটিংস</span></a>
+      <a href="../index.html" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-house-fill"></i></span><span class="nav-label">মূল ওয়েবসাইট</span></a>
+      <a href="#" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span><span class="nav-label">লগ আউট</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" />
+        <div class="user-info"><h6>প্রফেসর ড. রফিক</h6><small>সুপার অ্যাডমিন</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area" id="mainArea">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle"><i class="bi bi-list"></i></button>
+        <div class="topbar-breadcrumb">প্রশাসন / <span>শ্রেণি ব্যবস্থাপনা</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn"><i class="bi bi-search"></i></button>
+        <button class="topbar-icon-btn"><i class="bi bi-bell-fill"></i><span class="notif-dot"></span></button>
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" class="topbar-avatar" />
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+        <div>
+          <h4><i class="bi bi-journal-bookmark-fill me-2 text-primary"></i>শ্রেণি ব্যবস্থাপনা</h4>
+          <p>সকল শ্রেণির তালিকা, নতুন শ্রেণি তৈরি, সম্পাদনা ও মুছে ফেলুন।</p>
+        </div>
+        <button class="btn btn-primary px-4" data-bs-toggle="modal" data-bs-target="#addClassModal">
+          <i class="bi bi-plus-circle-fill me-2"></i>নতুন শ্রেণি যোগ করুন
+        </button>
+      </div>
+
+      <!-- Stat row -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#0d6efd">
+            <div class="stat-icon-wrap" style="background:#dbeafe"><i class="bi bi-journal-bookmark-fill text-primary"></i></div>
+            <div class="stat-info"><h3 class="stat-count" data-target="32">0</h3><p>মোট শ্রেণি</p></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#198754">
+            <div class="stat-icon-wrap" style="background:#dcfce7"><i class="bi bi-check-circle-fill text-success"></i></div>
+            <div class="stat-info"><h3 class="stat-count" data-target="26">0</h3><p>চলমান</p></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#ffc107">
+            <div class="stat-icon-wrap" style="background:#fef9c3"><i class="bi bi-exclamation-circle-fill text-warning"></i></div>
+            <div class="stat-info"><h3 class="stat-count" data-target="4">0</h3><p>পূর্ণ শ্রেণি</p></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card" style="--sc-color:#0dcaf0">
+            <div class="stat-icon-wrap" style="background:#cffafe"><i class="bi bi-door-open-fill text-info"></i></div>
+            <div class="stat-info"><h3 class="stat-count" data-target="2">0</h3><p>আসন আছে</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View toggle + search -->
+      <div class="dash-card mb-4">
+        <div class="dash-card-body d-flex flex-wrap gap-3 align-items-center justify-content-between">
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary btn-sm px-3 view-btn active" data-view="table"><i class="bi bi-table me-1"></i>টেবিল</button>
+            <button class="btn btn-outline-primary btn-sm px-3 view-btn" data-view="cards"><i class="bi bi-grid-3x3-gap-fill me-1"></i>কার্ড</button>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <input type="text" class="dash-input table-search" data-target="#classTbody" placeholder="শ্রেণি খুঁজুন..." style="width:220px" />
+            <select class="dash-input" style="width:180px">
+              <option>সব বিভাগ</option>
+              <option>কম্পিউটার বিজ্ঞান</option>
+              <option>ব্যবসায় প্রশাসন</option>
+              <option>প্রকৌশল</option>
+              <option>সমাজবিজ্ঞান</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table view -->
+      <div id="tableView">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h6><i class="bi bi-list-ul"></i> শ্রেণির তালিকা (ফল সেমিস্টার ২০২৬)</h6>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-outline-success"><i class="bi bi-file-earmark-excel me-1"></i>Excel</button>
+              <button class="btn btn-sm btn-outline-danger"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</button>
+            </div>
+          </div>
+          <div class="dash-card-body p-0">
+            <div class="table-responsive">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>শ্রেণির নাম</th>
+                    <th>কোর্স কোড</th>
+                    <th>বিভাগ</th>
+                    <th>শিক্ষক</th>
+                    <th>সময়</th>
+                    <th>কক্ষ</th>
+                    <th>শিক্ষার্থী</th>
+                    <th>অবস্থা</th>
+                    <th>কার্যক্রম</th>
+                  </tr>
+                </thead>
+                <tbody id="classTbody">
+                  <tr>
+                    <td class="text-muted small">০১</td>
+                    <td class="fw-semibold">ডেটা স্ট্রাকচার ও অ্যালগরিদম</td>
+                    <td><span class="tag tag-primary">CSE-২০১</span></td>
+                    <td>কম্পিউটার বিজ্ঞান</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-1">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" width="26" height="26" class="rounded-circle" />
+                        <small>ড. আহমেদ খান</small>
+                      </div>
+                    </td>
+                    <td class="text-muted small">রবি, মঙ্গল · ১০:০০</td>
+                    <td class="text-muted small">CSE-৩০১</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-1">
+                        <span class="fw-semibold">৪৫</span><span class="text-muted">/৫০</span>
+                        <div class="mini-progress ms-1" style="width:50px"><div style="width:90%;background:#ffc107"></div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-success">চলমান</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-xs btn-outline-primary"><i class="bi bi-eye-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editClassModal"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-danger btn-delete" data-name="ডেটা স্ট্রাকচার ও অ্যালগরিদম"><i class="bi bi-trash-fill"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted small">০২</td>
+                    <td class="fw-semibold">আর্টিফিশিয়াল ইন্টেলিজেন্স</td>
+                    <td><span class="tag tag-primary">CSE-৪০৫</span></td>
+                    <td>কম্পিউটার বিজ্ঞান</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-1">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" width="26" height="26" class="rounded-circle" />
+                        <small>ড. আহমেদ খান</small>
+                      </div>
+                    </td>
+                    <td class="text-muted small">বৃহস্পতি · ১৪:০০</td>
+                    <td class="text-muted small">AI-ল্যাব</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-1">
+                        <span class="fw-semibold">৩২</span><span class="text-muted">/৪০</span>
+                        <div class="mini-progress ms-1" style="width:50px"><div style="width:80%;background:#198754"></div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-success">চলমান</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-xs btn-outline-primary"><i class="bi bi-eye-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editClassModal"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-danger btn-delete" data-name="আর্টিফিশিয়াল ইন্টেলিজেন্স"><i class="bi bi-trash-fill"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted small">০৩</td>
+                    <td class="fw-semibold">কর্পোরেট ফিন্যান্স</td>
+                    <td><span class="tag tag-success">BBA-৩১৫</span></td>
+                    <td>ব্যবসায় প্রশাসন</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-1">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" width="26" height="26" class="rounded-circle" />
+                        <small>ড. সারাহ জনসন</small>
+                      </div>
+                    </td>
+                    <td class="text-muted small">সোম, বুধ · ১১:০০</td>
+                    <td class="text-muted small">BBA-১১০</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-1">
+                        <span class="fw-semibold">২৮</span><span class="text-muted">/৪৫</span>
+                        <div class="mini-progress ms-1" style="width:50px"><div style="width:62%;background:#198754"></div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-warning">আসন আছে</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-xs btn-outline-primary"><i class="bi bi-eye-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editClassModal"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-danger btn-delete" data-name="কর্পোরেট ফিন্যান্স"><i class="bi bi-trash-fill"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted small">০৪</td>
+                    <td class="fw-semibold">ইলেকট্রিক্যাল সার্কিট বিশ্লেষণ</td>
+                    <td><span class="tag tag-danger">EEE-২০৩</span></td>
+                    <td>প্রকৌশল</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-1">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" width="26" height="26" class="rounded-circle" />
+                        <small>প্রফেসর উইলিয়ামস</small>
+                      </div>
+                    </td>
+                    <td class="text-muted small">রবি, মঙ্গল · ০৮:০০</td>
+                    <td class="text-muted small">EEE-ল্যাব-A</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-1">
+                        <span class="fw-semibold">৬০</span><span class="text-muted">/৬০</span>
+                        <div class="mini-progress ms-1" style="width:50px"><div style="width:100%;background:#dc3545"></div></div>
+                      </div>
+                    </td>
+                    <td><span class="tag tag-danger">পূর্ণ</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-xs btn-outline-primary"><i class="bi bi-eye-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editClassModal"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="btn btn-xs btn-outline-danger btn-delete" data-name="ইলেকট্রিক্যাল সার্কিট বিশ্লেষণ"><i class="bi bi-trash-fill"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dash-card-body border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <small class="text-muted">৩২টির মধ্যে ১–৪ দেখাচ্ছে</small>
+            <nav><ul class="pagination pagination-sm mb-0">
+              <li class="page-item disabled"><a class="page-link" href="#">পূর্ববর্তী</a></li>
+              <li class="page-item active"><a class="page-link" href="#">১</a></li>
+              <li class="page-item"><a class="page-link" href="#">২</a></li>
+              <li class="page-item"><a class="page-link" href="#">পরবর্তী</a></li>
+            </ul></nav>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div>
+</div>
+
+<!-- Add Class Modal -->
+<div class="modal fade" id="addClassModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#0a1628,#1a3a6e)">
+        <h5 class="modal-title text-white"><i class="bi bi-plus-circle-fill me-2 text-warning"></i>নতুন শ্রেণি যোগ করুন</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form class="dash-form">
+          <div class="row g-3">
+            <div class="col-md-8"><label class="dash-label">শ্রেণির নাম <span class="text-danger">*</span></label><input type="text" class="dash-input" placeholder="যেমন: ডেটা স্ট্রাকচার ও অ্যালগরিদম" required /></div>
+            <div class="col-md-4"><label class="dash-label">কোর্স কোড <span class="text-danger">*</span></label><input type="text" class="dash-input" placeholder="CSE-২০১" required /></div>
+            <div class="col-md-6"><label class="dash-label">বিভাগ</label><select class="dash-input"><option>কম্পিউটার বিজ্ঞান</option><option>ব্যবসায় প্রশাসন</option><option>প্রকৌশল</option><option>সমাজবিজ্ঞান</option></select></div>
+            <div class="col-md-6"><label class="dash-label">দায়িত্বপ্রাপ্ত শিক্ষক</label><select class="dash-input"><option>প্রফেসর ড. আহমেদ খান</option><option>ড. সারাহ জনসন</option><option>প্রফেসর জেমস উইলিয়ামস</option><option>ড. প্রিয়া শর্মা</option></select></div>
+            <div class="col-md-4"><label class="dash-label">কক্ষ নম্বর</label><input type="text" class="dash-input" placeholder="CSE-৩০১" /></div>
+            <div class="col-md-4"><label class="dash-label">সর্বোচ্চ শিক্ষার্থী</label><input type="number" class="dash-input" placeholder="৫০" /></div>
+            <div class="col-md-4"><label class="dash-label">ক্রেডিট</label><input type="number" class="dash-input" placeholder="৩" /></div>
+            <div class="col-12"><label class="dash-label">সময়সূচি</label><input type="text" class="dash-input" placeholder="যেমন: রবি, মঙ্গল · ১০:০০–১১:৩০" /></div>
+          </div>
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">বাতিল</button>
+            <button type="submit" class="btn btn-primary px-4"><i class="bi bi-floppy-fill me-2"></i>সংরক্ষণ করুন</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Class Modal -->
+<div class="modal fade" id="editClassModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#0a1628,#1a3a6e)">
+        <h5 class="modal-title text-white"><i class="bi bi-pencil-fill me-2 text-warning"></i>শ্রেণি সম্পাদনা</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form class="dash-form">
+          <div class="row g-3">
+            <div class="col-12"><label class="dash-label">শ্রেণির নাম</label><input type="text" class="dash-input" value="ডেটা স্ট্রাকচার ও অ্যালগরিদম" /></div>
+            <div class="col-md-6"><label class="dash-label">কোর্স কোড</label><input type="text" class="dash-input" value="CSE-২০১" /></div>
+            <div class="col-md-6"><label class="dash-label">কক্ষ নম্বর</label><input type="text" class="dash-input" value="CSE-৩০১" /></div>
+            <div class="col-12"><label class="dash-label">অবস্থা</label><select class="dash-input"><option selected>চলমান</option><option>পূর্ণ</option><option>বন্ধ</option></select></div>
+          </div>
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">বাতিল</button>
+            <button type="submit" class="btn btn-warning px-4"><i class="bi bi-floppy-fill me-2"></i>আপডেট করুন</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="js/dashboard.js"></script>
+<style>.btn-xs{padding:3px 8px;font-size:.75rem}</style>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses - EduPrime Institute</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top scrolled" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <i class="bi bi-mortarboard-fill fs-3 text-warning"></i>
+      <span class="fw-bold fs-4">EduPrime</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="courses.html">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#faculty">Faculty</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="admission.html">Admission</a></li>
+      </ul>
+      <a href="admission.html" class="btn btn-warning ms-lg-3 fw-semibold">Apply Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== PAGE BANNER ===== -->
+<section class="page-banner text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold mb-2">Our Programs</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="index.html" class="text-warning text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item active text-white-50" aria-current="page">Courses</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- ===== FILTER + COURSE GRID ===== -->
+<section class="py-5 py-lg-6">
+  <div class="container">
+    <!-- Filter Tabs -->
+    <div class="text-center mb-5">
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-heading mb-4">Explore All <span class="text-primary">Programs</span></h2>
+      <ul class="nav nav-pills justify-content-center gap-2" id="courseFilter">
+        <li class="nav-item">
+          <button class="nav-link active px-4" data-filter="all">All Programs</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link px-4" data-filter="undergraduate">Undergraduate</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link px-4" data-filter="postgraduate">Postgraduate</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link px-4" data-filter="diploma">Diploma</button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Course Cards -->
+    <div class="row g-4" id="courseGrid">
+
+      <!-- Computer Science -->
+      <div class="col-sm-6 col-lg-4 course-item" data-category="undergraduate">
+        <div class="course-card card h-100 border-0 shadow-sm">
+          <div class="card-img-top course-thumb overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&q=80" alt="CS" class="img-fluid" />
+            <span class="course-badge bg-primary">B.Sc</span>
+          </div>
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-laptop-fill text-primary fs-5"></i>
+              <h5 class="mb-0 fw-bold">Computer Science</h5>
+            </div>
+            <p class="text-muted small mb-3">Software engineering, AI, machine learning, data science, and cybersecurity. Industry-aligned curriculum.</p>
+            <ul class="list-unstyled small text-muted mb-3">
+              <li><i class="bi bi-check2 text-success me-2"></i>Duration: 4 Years</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Credits: 140</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Intake: Fall & Spring</li>
+            </ul>
+            <div class="d-flex justify-content-between small text-muted border-top pt-3">
+              <span><i class="bi bi-people-fill me-1"></i>1,200 Students</span>
+              <span><i class="bi bi-star-fill text-warning me-1"></i>4.9</span>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-0 px-4 pb-4">
+            <a href="contact.html" class="btn btn-primary w-100">Apply for This Program</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Business Administration (BBA) -->
+      <div class="col-sm-6 col-lg-4 course-item" data-category="undergraduate">
+        <div class="course-card card h-100 border-0 shadow-sm">
+          <div class="card-img-top course-thumb overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" alt="BBA" class="img-fluid" />
+            <span class="course-badge bg-success">BBA</span>
+          </div>
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-briefcase-fill text-success fs-5"></i>
+              <h5 class="mb-0 fw-bold">Business Administration</h5>
+            </div>
+            <p class="text-muted small mb-3">Finance, marketing, HRM, operations, and entrepreneurship. Build your leadership foundation.</p>
+            <ul class="list-unstyled small text-muted mb-3">
+              <li><i class="bi bi-check2 text-success me-2"></i>Duration: 4 Years</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Credits: 130</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Intake: Fall & Spring</li>
+            </ul>
+            <div class="d-flex justify-content-between small text-muted border-top pt-3">
+              <span><i class="bi bi-people-fill me-1"></i>980 Students</span>
+              <span><i class="bi bi-star-fill text-warning me-1"></i>4.8</span>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-0 px-4 pb-4">
+            <a href="contact.html" class="btn btn-success w-100">Apply for This Program</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Engineering -->
+      <div class="col-sm-6 col-lg-4 course-item" data-category="undergraduate">
+        <div class="course-card card h-100 border-0 shadow-sm">
+          <div class="card-img-top course-thumb overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1532094349884-543559c0b254?w=400&q=80" alt="Engineering" class="img-fluid" />
+            <span class="course-badge bg-danger">B.Eng</span>
+          </div>
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-gear-fill text-danger fs-5"></i>
+              <h5 class="mb-0 fw-bold">Engineering</h5>
+            </div>
+            <p class="text-muted small mb-3">Civil, mechanical, electrical, and chemical engineering with cutting-edge lab infrastructure.</p>
+            <ul class="list-unstyled small text-muted mb-3">
+              <li><i class="bi bi-check2 text-success me-2"></i>Duration: 4 Years</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Credits: 160</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Intake: Fall Only</li>
+            </ul>
+            <div class="d-flex justify-content-between small text-muted border-top pt-3">
+              <span><i class="bi bi-people-fill me-1"></i>1,500 Students</span>
+              <span><i class="bi bi-star-fill text-warning me-1"></i>4.7</span>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-0 px-4 pb-4">
+            <a href="contact.html" class="btn btn-danger w-100">Apply for This Program</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- MBA -->
+      <div class="col-sm-6 col-lg-4 course-item" data-category="postgraduate">
+        <div class="course-card card h-100 border-0 shadow-sm">
+          <div class="card-img-top course-thumb overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&q=80" alt="MBA" class="img-fluid" />
+            <span class="course-badge bg-dark">MBA</span>
+          </div>
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-graph-up-arrow text-dark fs-5"></i>
+              <h5 class="mb-0 fw-bold">Master of Business Admin</h5>
+            </div>
+            <p class="text-muted small mb-3">Strategic management, corporate finance, and global business leadership for working professionals.</p>
+            <ul class="list-unstyled small text-muted mb-3">
+              <li><i class="bi bi-check2 text-success me-2"></i>Duration: 2 Years</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Credits: 60</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Intake: Fall & Spring</li>
+            </ul>
+            <div class="d-flex justify-content-between small text-muted border-top pt-3">
+              <span><i class="bi bi-people-fill me-1"></i>420 Students</span>
+              <span><i class="bi bi-star-fill text-warning me-1"></i>4.9</span>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-0 px-4 pb-4">
+            <a href="contact.html" class="btn btn-dark w-100">Apply for This Program</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- M.Sc Computer Science -->
+      <div class="col-sm-6 col-lg-4 course-item" data-category="postgraduate">
+        <div class="course-card card h-100 border-0 shadow-sm">
+          <div class="card-img-top course-thumb overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=400&q=80" alt="MSc CS" class="img-fluid" />
+            <span class="course-badge bg-primary">M.Sc</span>
+          </div>
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-braces text-primary fs-5"></i>
+              <h5 class="mb-0 fw-bold">M.Sc Computer Science</h5>
+            </div>
+            <p class="text-muted small mb-3">Advanced algorithms, AI research, distributed systems, and thesis or project track options.</p>
+            <ul class="list-unstyled small text-muted mb-3">
+              <li><i class="bi bi-check2 text-success me-2"></i>Duration: 2 Years</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Credits: 66</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Intake: Fall Only</li>
+            </ul>
+            <div class="d-flex justify-content-between small text-muted border-top pt-3">
+              <span><i class="bi bi-people-fill me-1"></i>310 Students</span>
+              <span><i class="bi bi-star-fill text-warning me-1"></i>4.8</span>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-0 px-4 pb-4">
+            <a href="contact.html" class="btn btn-primary w-100">Apply for This Program</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diploma Web Development -->
+      <div class="col-sm-6 col-lg-4 course-item" data-category="diploma">
+        <div class="course-card card h-100 border-0 shadow-sm">
+          <div class="card-img-top course-thumb overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=400&q=80" alt="Web Dev" class="img-fluid" />
+            <span class="course-badge bg-info text-dark">Diploma</span>
+          </div>
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-code-slash text-info fs-5"></i>
+              <h5 class="mb-0 fw-bold">Web Development</h5>
+            </div>
+            <p class="text-muted small mb-3">HTML, CSS, JavaScript, React, Node.js, and full-stack project work. Job-ready in 12 months.</p>
+            <ul class="list-unstyled small text-muted mb-3">
+              <li><i class="bi bi-check2 text-success me-2"></i>Duration: 1 Year</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Credits: 36</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Intake: Every Semester</li>
+            </ul>
+            <div class="d-flex justify-content-between small text-muted border-top pt-3">
+              <span><i class="bi bi-people-fill me-1"></i>280 Students</span>
+              <span><i class="bi bi-star-fill text-warning me-1"></i>4.7</span>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-0 px-4 pb-4">
+            <a href="contact.html" class="btn btn-info text-dark w-100">Apply for This Program</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section py-5 py-lg-6 text-white">
+  <div class="container text-center">
+    <h2 class="display-5 fw-bold mb-3">Not Sure Which Program Is Right for You?</h2>
+    <p class="lead mb-4 opacity-90 col-lg-6 mx-auto">Our admissions counselors are happy to guide you through the selection process.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="contact.html" class="btn btn-warning btn-lg fw-semibold px-5">Talk to an Advisor</a>
+      <a href="about.html" class="btn btn-outline-light btn-lg px-5">Learn About Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-section pt-5 pb-3 text-white">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-4">
+        <a class="d-flex align-items-center gap-2 text-decoration-none text-white mb-3" href="index.html">
+          <i class="bi bi-mortarboard-fill fs-3 text-warning"></i>
+          <span class="fw-bold fs-4">EduPrime</span>
+        </a>
+        <p class="text-white-50 small">Empowering minds and shaping futures since 1985.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6 class="text-warning fw-bold mb-3">Quick Links</h6>
+        <ul class="list-unstyled footer-links small">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6 class="text-warning fw-bold mb-3">Programs</h6>
+        <ul class="list-unstyled footer-links small">
+          <li><a href="courses.html">Computer Science</a></li>
+          <li><a href="courses.html">Business (BBA/MBA)</a></li>
+          <li><a href="courses.html">Engineering</a></li>
+          <li><a href="courses.html">Social Sciences</a></li>
+          <li><a href="courses.html">Law</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="text-warning fw-bold mb-3">Contact Info</h6>
+        <ul class="list-unstyled small text-white-50">
+          <li class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i>123 University Avenue, Dhaka 1207, Bangladesh</li>
+          <li class="mb-2"><i class="bi bi-telephone-fill text-warning me-2"></i>+880 1700-000000</li>
+          <li class="mb-2"><i class="bi bi-envelope-fill text-warning me-2"></i>info@eduprime.edu</li>
+          <li><i class="bi bi-clock-fill text-warning me-2"></i>Mon – Fri: 8:00 AM – 5:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary" />
+    <div class="d-flex flex-wrap justify-content-between align-items-center small text-white-50">
+      <span>&copy; 2026 EduPrime Institute. All rights reserved.</span>
+      <span>Designed with <i class="bi bi-heart-fill text-danger"></i> for education</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script>
+  // Course filter logic (jQuery)
+  $(function () {
+    $('#courseFilter button').on('click', function () {
+      $('#courseFilter button').removeClass('active');
+      $(this).addClass('active');
+      const filter = $(this).data('filter');
+      $('.course-item').each(function () {
+        if (filter === 'all' || $(this).data('category') === filter) {
+          $(this).show();
+        } else {
+          $(this).hide();
+        }
+      });
+    });
+  });
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

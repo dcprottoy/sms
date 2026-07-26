@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>পরীক্ষা সময়সূচি — এডুপ্রাইম অ্যাডমিন</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <style>
+    /* Exam Planning Board Styles */
+    .exam-calendar-wrapper {
+      background: #fff;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 18px rgba(13,27,42,0.06);
+      border: 1px solid #e8eef8;
+      overflow: hidden;
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid #e8eef8;
+      background: linear-gradient(135deg, #0a1628 0%, #1a3a6e 100%);
+    }
+
+    .calendar-header h5 {
+      color: #fff;
+      margin: 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .calendar-nav-btn {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .calendar-nav-btn:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      background: #e8eef8;
+    }
+
+    .calendar-day-header {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: #f0f5ff;
+      border-bottom: 2px solid #e8eef8;
+    }
+
+    .calendar-day-header div {
+      padding: 0.75rem 0.5rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: #1a3a6e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .calendar-day {
+      background: #fff;
+      min-height: 100px;
+      padding: 0.5rem;
+      position: relative;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .calendar-day:hover {
+      background: #f8faff;
+    }
+
+    .calendar-day.other-month {
+      background: #fafbfc;
+      opacity: 0.5;
+    }
+
+    .calendar-day.today {
+      background: rgba(13,110,253,0.05);
+    }
+
+    .calendar-day.today .day-number {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .day-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .exam-chip {
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+      cursor: pointer;
+      transition: var(--transition);
+      border-left: 3px solid var(--primary);
+    }
+
+    .exam-chip:hover {
+      background: #bfdbfe;
+      transform: translateX(2px);
+    }
+
+    .exam-chip.exam-final {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-left-color: var(--danger);
+    }
+
+    .exam-chip.exam-midterm {
+      background: #fef9c3;
+      color: #92400e;
+      border-left-color: var(--warning);
+    }
+
+    /* Exam Form Modal */
+    .exam-form-section {
+      background: #f8faff;
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #e8eef8;
+    }
+
+    .exam-form-section h6 {
+      color: var(--dark-bg);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .time-slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .time-slot-btn {
+      padding: 0.5rem;
+      border: 1.5px solid #dde6f8;
+      background: #fff;
+      border-radius: 0.5rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .time-slot-btn:hover {
+      border-color: var(--primary);
+      background: #f0f4fb;
+    }
+
+    .time-slot-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .time-slot-btn.booked {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #b91c1c;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    /* Exam List Table */
+    .exam-list-table {
+      font-size: 0.85rem;
+    }
+
+    .exam-list-table thead th {
+      background: #f0f5ff;
+      color: #1a3a6e;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid #dde6f8;
+    }
+
+    .exam-list-table tbody tr {
+      border-bottom: 1px solid #f0f4fb;
+      transition: var(--transition);
+    }
+
+    .exam-list-table tbody tr:hover {
+      background: #f5f8ff;
+    }
+
+    .exam-list-table tbody td {
+      padding: 0.85rem 1rem;
+      vertical-align: middle;
+    }
+
+    /* Conflict Alert */
+    .conflict-alert {
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      border-radius: 0.6rem;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .conflict-alert i {
+      color: var(--danger);
+      font-size: 1.1rem;
+    }
+
+    .conflict-alert small {
+      color: #991b1b;
+      font-size: 0.8rem;
+    }
+
+    /* Stats Cards for Exam */
+    .exam-stat-card {
+      background: #fff;
+      border-radius: 0.6rem;
+      padding: 1rem;
+      border: 1px solid #e8eef8;
+      text-align: center;
+    }
+
+    .exam-stat-card .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .exam-stat-card .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dark-bg);
+    }
+
+    .exam-stat-card .stat-label {
+      font-size: 0.75rem;
+      color: #6c757d;
+    }
+
+    /* Quick Actions */
+    .quick-action-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .quick-action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Venue Selection */
+    .venue-option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border: 1.5px solid #dde6f8;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .venue-option:hover {
+      border-color: var(--primary);
+      background: #f0f4fb;
+    }
+
+    .venue-option.selected {
+      border-color: var(--primary);
+      background: rgba(13,110,253,0.05);
+    }
+
+    .venue-capacity {
+      font-size: 0.75rem;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sidebar-overlay"></div>
+
+<div class="dash-wrapper">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+      <div class="logo-text">
+        <h6>এডুপ্রাইম</h6>
+        <small>অ্যাডমিন প্যানেল</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">প্রধান মেনু</div>
+
+      <a href="index.html" class="nav-item-dash" data-page="index.html">
+        <span class="nav-icon"><i class="bi bi-grid-fill"></i></span>
+        <span class="nav-label">ড্যাশবোর্ড</span>
+      </a>
+      <a href="students.html" class="nav-item-dash" data-page="students.html">
+        <span class="nav-icon"><i class="bi bi-people-fill"></i></span>
+        <span class="nav-label">শিক্ষার্থী</span>
+        <span class="nav-badge">১২৪</span>
+      </a>
+      <a href="classes.html" class="nav-item-dash" data-page="classes.html">
+        <span class="nav-icon"><i class="bi bi-journal-bookmark-fill"></i></span>
+        <span class="nav-label">শ্রেণি ব্যবস্থাপনা</span>
+      </a>
+      <a href="notices.html" class="nav-item-dash" data-page="notices.html">
+        <span class="nav-icon"><i class="bi bi-bell-fill"></i></span>
+        <span class="nav-label">নোটিশ বোর্ড</span>
+        <span class="nav-badge">৬</span>
+      </a>
+
+      <div class="sidebar-section-title">একাডেমিক</div>
+
+      <!-- শিক্ষকমণ্ডলী -->
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-person-badge-fill"></i></span>
+        <span class="nav-label">শিক্ষকমণ্ডলী</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="teachers.html" class="nav-sub-item" data-page="teachers.html"><span class="sub-dot"></span>সকল শিক্ষক</a>
+        <a href="teachers.html#add" class="nav-sub-item" data-page="teachers-add.html"><span class="sub-dot"></span>নতুন শিক্ষক যোগ</a>
+        <a href="teachers.html#departments" class="nav-sub-item" data-page="teachers-dept.html"><span class="sub-dot"></span>বিভাগ অনুযায়ী</a>
+      </div>
+
+      <!-- পরীক্ষা সময়সূচি -->
+      <div class="nav-item-parent open">
+        <span class="nav-icon"><i class="bi bi-calendar3"></i></span>
+        <span class="nav-label">পরীক্ষা সময়সূচি</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu open">
+        <a href="exams.html" class="nav-sub-item active" data-page="exams.html"><span class="sub-dot"></span>সময়সূচি তালিকা</a>
+        <a href="exams.html#add" class="nav-sub-item" data-page="exams-add.html"><span class="sub-dot"></span>নতুন পরীক্ষা যোগ</a>
+        <a href="exams.html#upcoming" class="nav-sub-item" data-page="exams-upcoming.html"><span class="sub-dot"></span>আসন্ন পরীক্ষা</a>
+        <a href="exams.html#archive" class="nav-sub-item" data-page="exams-archive.html"><span class="sub-dot"></span>আর্কাইভ</a>
+      </div>
+
+      <!-- ফলাফল ব্যবস্থাপনা -->
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
+        <span class="nav-label">ফলাফল ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="results.html" class="nav-sub-item" data-page="results.html"><span class="sub-dot"></span>ফলাফল তালিকা</a>
+        <a href="results.html#publish" class="nav-sub-item" data-page="results-publish.html"><span class="sub-dot"></span>ফলাফল প্রকাশ</a>
+        <a href="results.html#marksheet" class="nav-sub-item" data-page="results-marksheet.html"><span class="sub-dot"></span>মার্কশিট</a>
+        <a href="results.html#transcript" class="nav-sub-item" data-page="results-transcript.html"><span class="sub-dot"></span>ট্রান্সক্রিপ্ট</a>
+      </div>
+
+      <!-- ফি ব্যবস্থাপনা -->
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-cash-coin"></i></span>
+        <span class="nav-label">ফি ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="fees.html" class="nav-sub-item" data-page="fees.html"><span class="sub-dot"></span>ফি তালিকা</a>
+        <a href="fees-collect.html" class="nav-sub-item" data-page="fees-collect.html"><span class="sub-dot"></span>ফি আদায়</a>
+        <a href="fees-pending.html" class="nav-sub-item" data-page="fees-pending.html"><span class="sub-dot"></span>বকেয়া ফি</a>
+        <a href="fees-history.html" class="nav-sub-item" data-page="fees-history.html"><span class="sub-dot"></span>আদায়ের ইতিহাস</a>
+        <a href="fees-report.html" class="nav-sub-item" data-page="fees-report.html"><span class="sub-dot"></span>আর্থিক রিপোর্ট</a>
+      </div>
+
+      <div class="sidebar-section-title">সেটিংস</div>
+
+      <a href="#" class="nav-item-dash">
+        <span class="nav-icon"><i class="bi bi-gear-fill"></i></span>
+        <span class="nav-label">সাধারণ সেটিংস</span>
+      </a>
+      <a href="../index.html" class="nav-item-dash">
+        <span class="nav-icon"><i class="bi bi-house-fill"></i></span>
+        <span class="nav-label">মূল ওয়েবসাইট</span>
+      </a>
+      <a href="#" class="nav-item-dash">
+        <span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span>
+        <span class="nav-label">লগ আউট</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" />
+        <div class="user-info">
+          <h6>প্রফেসর ড. রফিক</h6>
+          <small>সুপার অ্যাডমিন</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN AREA ===== -->
+  <div class="main-area" id="mainArea">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle"><i class="bi bi-list"></i></button>
+        <div class="topbar-breadcrumb">
+          প্রশাসন / একাডেমিক / <span>পরীক্ষা সময়সূচি</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn"><i class="bi bi-search"></i></button>
+        <button class="topbar-icon-btn">
+          <i class="bi bi-bell-fill"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="topbar-icon-btn"><i class="bi bi-envelope-fill"></i></button>
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" class="topbar-avatar" />
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+      <!-- Page header -->
+      <div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+        <div>
+          <h4><i class="bi bi-calendar3 me-2 text-primary"></i>পরীক্ষা সময়সূচি পরিকল্পনা</h4>
+          <p>পরীক্ষার সময়সূচি তৈরি ও ব্যবস্থাপনা করুন</p>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#examModal">
+            <i class="bi bi-plus-lg me-1"></i>নতুন পরীক্ষা
+          </button>
+          <button class="btn btn-sm btn-primary">
+            <i class="bi bi-printer me-1"></i>প্রিন্ট
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="exam-stat-card">
+            <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+              <i class="bi bi-calendar-check"></i>
+            </div>
+            <div class="stat-value">১২</div>
+            <div class="stat-label">এই মাসে পরীক্ষা</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="exam-stat-card">
+            <div class="stat-icon bg-success bg-opacity-10 text-success">
+              <i class="bi bi-check-circle"></i>
+            </div>
+            <div class="stat-value">৮</div>
+            <div class="stat-label">সম্পন্ন হয়েছে</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="exam-stat-card">
+            <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+              <i class="bi bi-clock"></i>
+            </div>
+            <div class="stat-value">৪</div>
+            <div class="stat-label">আসন্ন</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="exam-stat-card">
+            <div class="stat-icon bg-danger bg-opacity-10 text-danger">
+              <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <div class="stat-value">২</div>
+            <div class="stat-label">সংঘাত</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conflict Alert -->
+      <div class="conflict-alert" id="conflictAlert" style="display: none;">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <div>
+          <strong>সতর্কতা:</strong>
+          <small>১৫ জুলাই, ২০২৬ - কম্পিউটার বিজ্ঞান ও ব্যবসায় প্রশাসনের পরীক্ষা একই সময়ে নির্ধারিত হয়েছে।</small>
+        </div>
+      </div>
+
+      <!-- Calendar and Form Row -->
+      <div class="row g-4 mb-4">
+        
+        <!-- Calendar -->
+        <div class="col-lg-8">
+          <div class="exam-calendar-wrapper">
+            <div class="calendar-header">
+              <h5><i class="bi bi-calendar4-range"></i> জুলাই ২০২৬</h5>
+              <div class="d-flex gap-2">
+                <button class="calendar-nav-btn" id="prevMonth"><i class="bi bi-chevron-left"></i></button>
+                <button class="calendar-nav-btn" id="nextMonth"><i class="bi bi-chevron-right"></i></button>
+                <button class="calendar-nav-btn" id="todayBtn"><i class="bi bi-calendar3"></i></button>
+              </div>
+            </div>
+            <div class="calendar-day-header">
+              <div>রবি</div>
+              <div>সোম</div>
+              <div>মঙ্গল</div>
+              <div>বুধ</div>
+              <div>বৃহঃ</div>
+              <div>শুক্র</div>
+              <div>শনি</div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+              <!-- Calendar days will be generated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Add Form -->
+        <div class="col-lg-4">
+          <div class="dash-card h-100">
+            <div class="dash-card-header">
+              <h6><i class="bi bi-plus-circle"></i> দ্রুত পরীক্ষা যোগ</h6>
+            </div>
+            <div class="dash-card-body">
+              <form class="dash-form" id="quickExamForm">
+                <div class="mb-3">
+                  <label class="dash-label">পরীক্ষার নাম</label>
+                  <input type="text" class="dash-input" placeholder="যেমন: মিড-টার্ম পরীক্ষা" required>
+                </div>
+                <div class="mb-3">
+                  <label class="dash-label">বিষয়</label>
+                  <select class="dash-input" required>
+                    <option value="">বিষয় নির্বাচন করুন</option>
+                    <option>কম্পিউটার বিজ্ঞান</option>
+                    <option>ব্যবসায় প্রশাসন</option>
+                    <option>প্রকৌশল</option>
+                    <option>গণিত</option>
+                    <option>পদার্থবিজ্ঞান</option>
+                  </select>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label class="dash-label">তারিখ</label>
+                    <input type="date" class="dash-input" id="quickDate" required>
+                  </div>
+                  <div class="col-6">
+                    <label class="dash-label">সময়</label>
+                    <input type="time" class="dash-input" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="dash-label">পরীক্ষার ধরন</label>
+                  <select class="dash-input" required>
+                    <option value="midterm">মিড-টার্ম</option>
+                    <option value="final">ফাইনাল</option>
+                    <option value="quiz">কুইজ</option>
+                    <option value="practical">ব্যবহারিক</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="dash-label">স্থান (ভেন্যু)</label>
+                  <select class="dash-input" required>
+                    <option value="">ভেন্যু নির্বাচন করুন</option>
+                    <option>হল এ - ১০০ আসন</option>
+                    <option>হল বি - ৮০ আসন</option>
+                    <option>হল সি - ১২০ আসন</option>
+                    <option>ল্যাব - ৩০ আসন</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                  <i class="bi bi-plus-lg me-1"></i>পরীক্ষা যোগ করুন
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Exam Schedule List -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h6><i class="bi bi-list-ul"></i> পরীক্ষার তালিকা</h6>
+          <div class="d-flex gap-2">
+            <input type="text" class="dash-input table-search" data-target="#examListBody" placeholder="অনুসন্ধান..." style="width: 180px;">
+            <select class="dash-input" style="width: auto;">
+              <option>সকল ধরন</option>
+              <option>মিড-টার্ম</option>
+              <option>ফাইনাল</option>
+              <option>কুইজ</option>
+            </select>
+          </div>
+        </div>
+        <div class="dash-card-body p-0">
+          <table class="exam-list-table w-100">
+            <thead>
+              <tr>
+                <th>পরীক্ষা</th>
+                <th>বিষয়</th>
+                <th>তারিখ</th>
+                <th>সময়</th>
+                <th>ভেন্যু</th>
+                <th>ধরন</th>
+                <th>অবস্থা</th>
+                <th>পরিচালনা</th>
+              </tr>
+            </thead>
+            <tbody id="examListBody">
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="bg-primary bg-opacity-10 rounded p-1">
+                      <i class="bi bi-file-earmark-text text-primary"></i>
+                    </div>
+                    <span class="fw-semibold">মিড-টার্ম পরীক্ষা</span>
+                  </div>
+                </td>
+                <td>কম্পিউটার বিজ্ঞান</td>
+                <td>১০ জুলাই, ২০২৬</td>
+                <td>১০:০০ - ১২:০০</td>
+                <td>হল এ</td>
+                <td><span class="tag tag-warning">মিড-টার্ম</span></td>
+                <td><span class="tag tag-success">সম্পন্ন</span></td>
+                <td>
+                  <button class="btn btn-xs btn-outline-primary me-1"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-danger btn-delete" data-name="মিড-টার্ম পরীক্ষা"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="bg-danger bg-opacity-10 rounded p-1">
+                      <i class="bi bi-file-earmark-text text-danger"></i>
+                    </div>
+                    <span class="fw-semibold">ফাইনাল পরীক্ষা</span>
+                  </div>
+                </td>
+                <td>ব্যবসায় প্রশাসন</td>
+                <td>১৫ জুলাই, ২০২৬</td>
+                <td>১৪:০০ - ১৬:০০</td>
+                <td>হল বি</td>
+                <td><span class="tag tag-danger">ফাইনাল</span></td>
+                <td><span class="tag tag-warning">আসন্ন</span></td>
+                <td>
+                  <button class="btn btn-xs btn-outline-primary me-1"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-danger btn-delete" data-name="ফাইনাল পরীক্ষা"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="bg-info bg-opacity-10 rounded p-1">
+                      <i class="bi bi-file-earmark-text text-info"></i>
+                    </div>
+                    <span class="fw-semibold">কুইজ পরীক্ষা</span>
+                  </div>
+                </td>
+                <td>প্রকৌশল</td>
+                <td>১৮ জুলাই, ২০২৬</td>
+                <td>০৯:০০ - ১০:০০</td>
+                <td>হল সি</td>
+                <td><span class="tag tag-info">কুইজ</span></td>
+                <td><span class="tag tag-warning">আসন্ন</span></td>
+                <td>
+                  <button class="btn btn-xs btn-outline-primary me-1"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-danger btn-delete" data-name="কুইজ পরীক্ষা"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="bg-success bg-opacity-10 rounded p-1">
+                      <i class="bi bi-file-earmark-text text-success"></i>
+                    </div>
+                    <span class="fw-semibold">ব্যবহারিক পরীক্ষা</span>
+                  </div>
+                </td>
+                <td>কম্পিউটার বিজ্ঞান</td>
+                <td>২০ জুলাই, ২০২৬</td>
+                <td>১১:০০ - ১৩:০০</td>
+                <td>ল্যাব</td>
+                <td><span class="tag tag-success">ব্যবহারিক</span></td>
+                <td><span class="tag tag-warning">আসন্ন</span></td>
+                <td>
+                  <button class="btn btn-xs btn-outline-primary me-1"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-danger btn-delete" data-name="ব্যবহারিক পরীক্ষা"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="bg-primary bg-opacity-10 rounded p-1">
+                      <i class="bi bi-file-earmark-text text-primary"></i>
+                    </div>
+                    <span class="fw-semibold">মিড-টার্ম পরীক্ষা</span>
+                  </div>
+                </td>
+                <td>গণিত</td>
+                <td>২২ জুলাই, ২০২৬</td>
+                <td>১০:০০ - ১২:০০</td>
+                <td>হল এ</td>
+                <td><span class="tag tag-warning">মিড-টার্ম</span></td>
+                <td><span class="tag tag-warning">আসন্ন</span></td>
+                <td>
+                  <button class="btn btn-xs btn-outline-primary me-1"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-danger btn-delete" data-name="মিড-টার্ম পরীক্ষা"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-area -->
+</div><!-- /dash-wrapper -->
+
+<!-- New Exam Modal -->
+<div class="modal fade" id="examModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-plus-circle me-2"></i>নতুন পরীক্ষা তৈরি করুন</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form class="dash-form" id="fullExamForm">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="dash-label">পরীক্ষার নাম *</label>
+              <input type="text" class="dash-input" placeholder="পরীক্ষার নাম লিখুন" required>
+            </div>
+            <div class="col-md-6">
+              <label class="dash-label">বিষয় *</label>
+              <select class="dash-input" required>
+                <option value="">বিষয় নির্বাচন করুন</option>
+                <option>কম্পিউটার বিজ্ঞান</option>
+                <option>ব্যবসায় প্রশাসন</option>
+                <option>প্রকৌশল</option>
+                <option>গণিত</option>
+                <option>পদার্থবিজ্ঞান</option>
+                <option>রসায়ন</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="dash-label">তারিখ *</label>
+              <input type="date" class="dash-input" required>
+            </div>
+            <div class="col-md-4">
+              <label class="dash-label">শুরু সময় *</label>
+              <input type="time" class="dash-input" required>
+            </div>
+            <div class="col-md-4">
+              <label class="dash-label">শেষ্বার সময় *</label>
+              <input type="time" class="dash-input" required>
+            </div>
+            <div class="col-md-6">
+              <label class="dash-label">পরীক্ষার ধরন *</label>
+              <select class="dash-input" required>
+                <option value="midterm">মিড-টার্ম</option>
+                <option value="final">ফাইনাল</option>
+                <option value="quiz">কুইজ</option>
+                <option value="practical">ব্যবহারিক</option>
+                <option value="assignment">অ্যাসাইনমেন্ট</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="dash-label">শ্রেণি/ব্যাচ</label>
+              <select class="dash-input">
+                <option value="">সকল শ্রেণি</option>
+                <option>ব্যাচ - ২০২৬</option>
+                <option>ব্যাচ - ২০২৫</option>
+                <option>ব্যাচ - ২০২৪</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="dash-label">ভেন্যু নির্বাচন *</label>
+              <div class="row g-2">
+                <div class="col-md-3">
+                  <div class="venue-option selected">
+                    <input type="radio" name="venue" value="hall-a" checked class="d-none">
+                    <div>
+                      <div class="fw-semibold">হল এ</div>
+                      <div class="venue-capacity">১০০ আসন</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="venue-option">
+                    <input type="radio" name="venue" value="hall-b" class="d-none">
+                    <div>
+                      <div class="fw-semibold">হল বি</div>
+                      <div class="venue-capacity">৮০ আসন</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="venue-option">
+                    <input type="radio" name="venue" value="hall-c" class="d-none">
+                    <div>
+                      <div class="fw-semibold">হল সি</div>
+                      <div class="venue-capacity">১২০ আসন</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="venue-option">
+                    <input type="radio" name="venue" value="lab" class="d-none">
+                    <div>
+                      <div class="fw-semibold">ল্যাব</div>
+                      <div class="venue-capacity">৩০ আসন</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="dash-label">নির্দেশনা / মন্তব্য</label>
+              <textarea class="dash-input" rows="3" placeholder="পরীক্ষা সংক্রান্ত কোনো বিশেষ নির্দেশনা থাকলে লিখুন..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">বন্ধ করুন</button>
+        <button type="submit" form="fullExamForm" class="btn btn-primary">
+          <i class="bi bi-check-lg me-1"></i>পরীক্ষা তৈরি করুন
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+$(function() {
+  // Calendar generation
+  function generateCalendar(year, month) {
+    const grid = $('#calendarGrid');
+    grid.empty();
+    
+    const firstDay = new Date(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0);
+    const startingDay = firstDay.getDay();
+    const totalDays = lastDay.getDate();
+    
+    // Sample exam data
+    const exams = [
+      { day: 10, title: 'CS Midterm', type: 'midterm' },
+      { day: 15, title: 'BBA Final', type: 'final' },
+      { day: 18, title: 'Eng Quiz', type: 'quiz' },
+      { day: 20, title: 'CS Practical', type: 'practical' },
+      { day: 22, title: 'Math Midterm', type: 'midterm' }
+    ];
+    
+    // Previous month days
+    const prevMonthLastDay = new Date(year, month, 0).getDate();
+    for (let i = startingDay - 1; i >= 0; i--) {
+      const day = prevMonthLastDay - i;
+      grid.append(`<div class="calendar-day other-month"><div class="day-number">${day}</div></div>`);
+    }
+    
+    // Current month days
+    const today = new Date();
+    for (let day = 1; day <= totalDays; day++) {
+      const isToday = day === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+      let dayContent = `<div class="calendar-day ${isToday ? 'today' : ''}" data-day="${day}">
+        <div class="day-number">${day}</div>`;
+      
+      // Add exams for this day
+      const dayExams = exams.filter(e => e.day === day);
+      dayExams.forEach(exam => {
+        const chipClass = exam.type === 'final' ? 'exam-final' : (exam.type === 'midterm' ? 'exam-midterm' : '');
+        dayContent += `<div class="exam-chip ${chipClass}">${exam.title}</div>`;
+      });
+      
+      dayContent += '</div>';
+      grid.append(dayContent);
+    }
+    
+    // Next month days
+    const remainingCells = 42 - (startingDay + totalDays);
+    for (let i = 1; i <= remainingCells; i++) {
+      grid.append(`<div class="calendar-day other-month"><div class="day-number">${i}</div></div>`);
+    }
+  }
+  
+  // Initialize calendar for July 2026
+  generateCalendar(2026, 6);
+  
+  // Venue selection
+  $('.venue-option').on('click', function() {
+    $('.venue-option').removeClass('selected');
+    $(this).addClass('selected');
+    $(this).find('input').prop('checked', true);
+  });
+  
+  // Set today's date in quick form
+  const today = new Date().toISOString().split('T')[0];
+  $('#quickDate').val(today);
+  
+  // Show conflict alert for demo
+  setTimeout(function() {
+    $('#conflictAlert').fadeIn();
+  }, 1000);
+});
+</script>
+</body>
+</html>

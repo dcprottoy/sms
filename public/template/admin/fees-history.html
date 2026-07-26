@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আদায়ের ইতিহাস — এডুপ্রাইম অ্যাডমিন</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <style>
+    .history-summary-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(13,27,42,0.05);
+      border: 1px solid #e8eef8;
+      padding: 1.25rem;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .history-summary-card:hover { transform: translateY(-2px); }
+    .history-summary-card .summary-icon {
+      width: 48px; height: 48px;
+      border-radius: 0.75rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 0.75rem;
+      font-size: 1.25rem;
+    }
+    .history-summary-card .summary-value { font-size: 1.5rem; font-weight: 700; margin: 0; }
+    .history-summary-card .summary-label { font-size: 0.78rem; color: #6c757d; margin: 0; }
+
+    .receipt-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #f0f4fb;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .method-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 2rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid #dee2e6;
+      background: #fff;
+      color: #495057;
+      transition: all 0.2s;
+    }
+    .filter-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .filter-chip .chip-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 0.65rem;
+      background: rgba(0,0,0,0.1);
+    }
+    .filter-chip.active .chip-count { background: rgba(255,255,255,0.3); }
+
+    .timeline-dot-sm {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .payment-row-detail {
+      display: none;
+      background: #f8f9ff;
+    }
+    .payment-row-detail.show { display: table-row; }
+
+    .empty-history {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #6c757d;
+    }
+    .empty-history i { font-size: 3rem; opacity: 0.2; margin-bottom: 1rem; display: block; }
+
+    .day-group-header {
+      background: #f0f4fb;
+      padding: 0.5rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #495057;
+      border-bottom: 1px solid #e8eef8;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="sidebar-overlay"></div>
+<div class="dash-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+      <div class="logo-text"><h6>এডুপ্রাইম</h6><small>অ্যাডমিন প্যানেল</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">প্রধান মেনু</div>
+      <a href="index.html" class="nav-item-dash" data-page="index.html"><span class="nav-icon"><i class="bi bi-grid-fill"></i></span><span class="nav-label">ড্যাশবোর্ড</span></a>
+      <a href="students.html" class="nav-item-dash" data-page="students.html"><span class="nav-icon"><i class="bi bi-people-fill"></i></span><span class="nav-label">শিক্ষার্থী</span><span class="nav-badge">১২৪</span></a>
+      <a href="classes.html" class="nav-item-dash" data-page="classes.html"><span class="nav-icon"><i class="bi bi-journal-bookmark-fill"></i></span><span class="nav-label">শ্রেণি ব্যবস্থাপনা</span></a>
+      <a href="notices.html" class="nav-item-dash" data-page="notices.html"><span class="nav-icon"><i class="bi bi-bell-fill"></i></span><span class="nav-label">নোটিশ বোর্ড</span><span class="nav-badge">৬</span></a>
+      <div class="sidebar-section-title">একাডেমিক</div>
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-person-badge-fill"></i></span>
+        <span class="nav-label">শিক্ষকমণ্ডলী</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="teachers.html" class="nav-sub-item" data-page="teachers.html"><span class="sub-dot"></span>সকল শিক্ষক</a>
+        <a href="teachers.html#add" class="nav-sub-item" data-page="teachers-add.html"><span class="sub-dot"></span>নতুন শিক্ষক যোগ</a>
+        <a href="teachers.html#departments" class="nav-sub-item" data-page="teachers-dept.html"><span class="sub-dot"></span>বিভাগ অনুযায়ী</a>
+      </div>
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-calendar3"></i></span>
+        <span class="nav-label">পরীক্ষা সময়সূচি</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="exams.html" class="nav-sub-item" data-page="exams.html"><span class="sub-dot"></span>সময়সূচি তালিকা</a>
+        <a href="exams.html#add" class="nav-sub-item" data-page="exams-add.html"><span class="sub-dot"></span>নতুন পরীক্ষা যোগ</a>
+        <a href="exams.html#upcoming" class="nav-sub-item" data-page="exams-upcoming.html"><span class="sub-dot"></span>আসন্ন পরীক্ষা</a>
+        <a href="exams.html#archive" class="nav-sub-item" data-page="exams-archive.html"><span class="sub-dot"></span>আর্কাইভ</a>
+      </div>
+      <div class="nav-item-parent">
+        <span class="nav-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
+        <span class="nav-label">ফলাফল ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu">
+        <a href="results.html" class="nav-sub-item" data-page="results.html"><span class="sub-dot"></span>ফলাফল তালিকা</a>
+        <a href="results.html#publish" class="nav-sub-item" data-page="results-publish.html"><span class="sub-dot"></span>ফলাফল প্রকাশ</a>
+        <a href="results.html#marksheet" class="nav-sub-item" data-page="results-marksheet.html"><span class="sub-dot"></span>মার্কশিট</a>
+        <a href="results.html#transcript" class="nav-sub-item" data-page="results-transcript.html"><span class="sub-dot"></span>ট্রান্সক্রিপ্ট</a>
+      </div>
+      <div class="nav-item-parent open">
+        <span class="nav-icon"><i class="bi bi-cash-coin"></i></span>
+        <span class="nav-label">ফি ব্যবস্থাপনা</span>
+        <i class="bi bi-chevron-right nav-arrow"></i>
+      </div>
+      <div class="nav-submenu open" style="display:block">
+        <a href="fees.html" class="nav-sub-item" data-page="fees.html"><span class="sub-dot"></span>ফি তালিকা</a>
+        <a href="fees-collect.html" class="nav-sub-item" data-page="fees-collect.html"><span class="sub-dot"></span>ফি আদায়</a>
+        <a href="fees-pending.html" class="nav-sub-item" data-page="fees-pending.html"><span class="sub-dot"></span>বকেয়া ফি</a>
+        <a href="fees-history.html" class="nav-sub-item active" data-page="fees-history.html"><span class="sub-dot"></span>আদায়ের ইতিহাস</a>
+        <a href="fees-report.html" class="nav-sub-item" data-page="fees-report.html"><span class="sub-dot"></span>আর্থিক রিপোর্ট</a>
+      </div>
+      <div class="sidebar-section-title">সেটিংস</div>
+      <a href="#" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-gear-fill"></i></span><span class="nav-label">সাধারণ সেটিংস</span></a>
+      <a href="../index.html" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-house-fill"></i></span><span class="nav-label">মূল ওয়েবসাইট</span></a>
+      <a href="#" class="nav-item-dash"><span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span><span class="nav-label">লগ আউট</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" />
+        <div class="user-info"><h6>প্রফেসর ড. রফিক</h6><small>সুপার অ্যাডমিন</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area" id="mainArea">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle"><i class="bi bi-list"></i></button>
+        <div class="topbar-breadcrumb">প্রশাসন / ফি ব্যবস্থাপনা / <span>আদায়ের ইতিহাস</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn"><i class="bi bi-search"></i></button>
+        <button class="topbar-icon-btn"><i class="bi bi-bell-fill"></i><span class="notif-dot"></span></button>
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Admin" class="topbar-avatar" />
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- Page Header -->
+      <div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+        <div>
+          <h4><i class="bi bi-clock-history me-2 text-primary"></i>আদায়ের ইতিহাস</h4>
+          <p>সকল ফি আদায়ের লেনদেন ইতিহাস দেখুন ও ফিল্টার করুন।</p>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-success px-3" id="exportCsvBtn">
+            <i class="bi bi-file-earmark-excel me-1"></i>CSV এক্সপোর্ট
+          </button>
+          <button class="btn btn-sm btn-outline-danger px-3" id="exportPdfBtn">
+            <i class="bi bi-file-earmark-pdf me-1"></i>PDF এক্সপোর্ট
+          </button>
+          <button class="btn btn-sm btn-primary px-3" id="refreshBtn">
+            <i class="bi bi-arrow-clockwise me-1"></i>রিফ্রেশ
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="history-summary-card">
+            <div class="summary-icon" style="background:#dbeafe;color:#0d6efd"><i class="bi bi-receipt"></i></div>
+            <p class="summary-value" id="totalTransactions">০</p>
+            <p class="summary-label">মোট লেনদেন</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="history-summary-card">
+            <div class="summary-icon" style="background:#dcfce7;color:#198754"><i class="bi bi-currency-dollar"></i></div>
+            <p class="summary-value" id="totalAmount">৳০</p>
+            <p class="summary-label">মোট আদায়</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="history-summary-card">
+            <div class="summary-icon" style="background:#fef9c3;color:#ffc107"><i class="bi bi-people"></i></div>
+            <p class="summary-value" id="uniqueStudents">০</p>
+            <p class="summary-label">অনন্য শিক্ষার্থী</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="history-summary-card">
+            <div class="summary-icon" style="background:#fce4ec;color:#e91e63"><i class="bi bi-calendar-check"></i></div>
+            <p class="summary-value" id="todayTotal">৳০</p>
+            <p class="summary-label">আজকের আদায়</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="dash-card mb-4 no-print">
+        <div class="dash-card-body">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+              <label class="dash-label">খুঁজুন</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                <input type="text" class="dash-input border-start-0" id="searchInput" placeholder="রিসিট, নাম, রোল..." style="border-radius:0 0.5rem 0.5rem 0" />
+              </div>
+            </div>
+            <div class="col-md-2">
+              <label class="dash-label">থেকে</label>
+              <input type="date" class="dash-input" id="dateFrom" />
+            </div>
+            <div class="col-md-2">
+              <label class="dash-label">পর্যন্ত</label>
+              <input type="date" class="dash-input" id="dateTo" />
+            </div>
+            <div class="col-md-2">
+              <label class="dash-label">পদ্ধতি</label>
+              <select class="dash-input" id="methodFilter">
+                <option value="">সব</option>
+                <option>নগদ</option>
+                <option>bKash</option>
+                <option>Nagad</option>
+                <option>ব্যাংক ট্রান্সফার</option>
+                <option>কার্ড</option>
+                <option>অনলাইন</option>
+              </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+              <button class="btn btn-primary flex-grow-1" id="applyFilterBtn">
+                <i class="bi bi-funnel-fill me-1"></i>ফিল্টার
+              </button>
+              <button class="btn btn-outline-secondary" id="resetFilterBtn" title="রিসেট">
+                <i class="bi bi-x-circle"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active filter chips -->
+          <div class="d-flex flex-wrap gap-2 mt-3" id="activeFilters" style="display:none">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Method Summary Chips -->
+      <div class="d-flex flex-wrap gap-2 mb-4 no-print" id="methodChips">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Payment History Table -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h6><i class="bi bi-list-columns-reverse"></i> সকল লেনদেন</h6>
+          <div class="d-flex align-items-center gap-2">
+            <span class="text-muted small" id="resultCount">০টি ফলাফল</span>
+            <select class="form-select form-select-sm" style="width:auto" id="sortBy">
+              <option value="date-desc">নতুন আগে</option>
+              <option value="date-asc">পুরানো আগে</option>
+              <option value="amount-desc">বেশি আগে</option>
+              <option value="amount-asc">কম আগে</option>
+              <option value="name-asc">নাম অনুযায়ী</option>
+            </select>
+          </div>
+        </div>
+        <div class="dash-card-body p-0">
+          <div class="table-responsive">
+            <table class="dash-table" id="historyTable">
+              <thead>
+                <tr>
+                  <th style="width:30px"></th>
+                  <th>রিসিট নং</th>
+                  <th>শিক্ষার্থী</th>
+                  <th>রোল</th>
+                  <th>ফি</th>
+                  <th>পরিমাণ (৳)</th>
+                  <th>পদ্ধতি</th>
+                  <th>তারিখ</th>
+                  <th>কার্যক্রম</th>
+                </tr>
+              </thead>
+              <tbody id="historyTbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="empty-history" id="emptyState" style="display:none">
+            <i class="bi bi-inbox"></i>
+            <h5 class="fw-bold">কোনো লেনদেন পাওয়া যায়নি</h5>
+            <p class="mb-0">ফিল্টার পরিবর্তন করুন অথবা <a href="fees-collect.html">ফি আদায়</a> পেজ থেকে নতুন আদায় করুন।</p>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="dash-card-body border-top d-flex justify-content-between align-items-center flex-wrap gap-2" id="paginationArea">
+          <small class="text-muted" id="pageInfo">০টির মধ্যে ০–০ দেখাচ্ছে</small>
+          <nav>
+            <ul class="pagination pagination-sm mb-0" id="pagination">
+              <!-- Populated by JS -->
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Daily Summary -->
+      <div class="row g-3 mt-4">
+        <div class="col-lg-8">
+          <div class="dash-card h-100">
+            <div class="dash-card-header">
+              <h6><i class="bi bi-bar-chart-fill"></i> দৈনিক আদায়</h6>
+            </div>
+            <div class="dash-card-body">
+              <div id="dailyChart" class="d-flex align-items-end gap-1" style="height:200px">
+                <!-- Populated by JS -->
+              </div>
+              <div id="dailyLabels" class="d-flex gap-1 mt-2" style="font-size:0.65rem;color:#6c757d">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="dash-card h-100">
+            <div class="dash-card-header">
+              <h6><i class="bi bi-pie-chart-fill"></i> পদ্ধতি অনুযায়ী</h6>
+            </div>
+            <div class="dash-card-body">
+              <div id="methodBreakdown">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-area -->
+</div><!-- /dash-wrapper -->
+
+<!-- Detail Modal -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#0a1628,#1a3a6e)">
+        <h5 class="modal-title text-white"><i class="bi bi-receipt me-2 text-warning"></i>লেনদেনের বিস্তারিত</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="detailModalBody">
+        <!-- Populated by JS -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" onclick="window.print()"><i class="bi bi-printer me-1"></i>প্রিন্ট</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">বন্ধ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+$(function () {
+
+  /* ==============================
+     DATA
+     ============================== */
+  var PAYMENTS_KEY = 'eduprime_payments';
+  var STUDENTS_KEY = 'eduprime_students';
+  var FEES_KEY = 'eduprime_fee_structures';
+  var ITEMS_PER_PAGE = 15;
+
+  function getPayments() {
+    var payments = JSON.parse(localStorage.getItem(PAYMENTS_KEY) || '[]');
+    if (payments.length === 0) {
+      payments = seedPayments();
+      localStorage.setItem(PAYMENTS_KEY, JSON.stringify(payments));
+    }
+    return payments;
+  }
+
+  function getStudents() {
+    var students = JSON.parse(localStorage.getItem(STUDENTS_KEY) || '[]');
+    if (students.length === 0) {
+      students = seedStudents();
+      localStorage.setItem(STUDENTS_KEY, JSON.stringify(students));
+    }
+    return students;
+  }
+
+  function getStudentById(id) {
+    return getStudents().find(function (s) { return s.id === id; });
+  }
+
+  function seedStudents() {
+    return [
+      { id: 'EDU-001', name_bn: 'মোহাম্মদ রাহুল হোসেন', roll: 'CSE-2024-001', dept: 'কম্পিউটার বিজ্ঞান' },
+      { id: 'EDU-002', name_bn: 'ফাতিমা আক্তার', roll: 'BBA-2024-015', dept: 'ব্যবসায় প্রশাসন' },
+      { id: 'EDU-003', name_bn: 'তানভীর ইবনে আহমেদ', roll: 'EEE-2024-008', dept: 'ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং' },
+      { id: 'EDU-004', name_bn: 'সাবরিনা রহমান', roll: 'ENG-2024-022', dept: 'ইংরেজি' },
+      { id: 'EDU-005', name_bn: 'রাকিব হাসান', roll: 'CSE-2023-045', dept: 'কম্পিউটার বিজ্ঞান' },
+      { id: 'EDU-006', name_bn: 'নাদিয়া ইসলাম', roll: 'MATH-2024-003', dept: 'গণিত' }
+    ];
+  }
+
+  function seedPayments() {
+    return [
+      { receiptNo: 'RCP-20260718-001', studentId: 'EDU-001', studentName: 'মোহাম্মদ রাহুল হোসেন', feeId: 'FEE-AD-001', feeName: 'নতুন ভর্তি ফি', amount: 15000, method: 'নগদ', transactionNo: '', date: '2026-07-18', remarks: '', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-18T10:30:00' },
+      { receiptNo: 'RCP-20260717-001', studentId: 'EDU-002', studentName: 'ফাতিমা আক্তার', feeId: 'FEE-AD-001', feeName: 'নতুন ভর্তি ফি', amount: 15000, method: 'bKash', transactionNo: '8K3H2J1L', date: '2026-07-17', remarks: '', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-17T14:15:00' },
+      { receiptNo: 'RCP-20260716-001', studentId: 'EDU-005', studentName: 'রাকিব হাসান', feeId: 'FEE-TU-001', feeName: 'স্নাতক টিউশন ফি', amount: 45000, method: 'ব্যাংক ট্রান্সফার', transactionNo: 'BRAC-20260716-4521', date: '2026-07-16', remarks: 'BRAC Bank', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-16T09:45:00' },
+      { receiptNo: 'RCP-20260715-001', studentId: 'EDU-003', studentName: 'তানভীর ইবনে আহমেদ', feeId: 'FEE-EX-001', feeName: 'মিড-টার্ম পরীক্ষা ফি', amount: 2500, method: 'নগদ', transactionNo: '', date: '2026-07-15', remarks: '', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-15T11:20:00' },
+      { receiptNo: 'RCP-20260714-001', studentId: 'EDU-001', studentName: 'মোহাম্মদ রাহুল হোসেন', feeId: 'FEE-LB-001', feeName: 'কম্পিউটার ল্যাব ফি', amount: 5000, method: 'bKash', transactionNo: '9L2M5N8P', date: '2026-07-14', remarks: '', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-14T16:00:00' },
+      { receiptNo: 'RCP-20260713-001', studentId: 'EDU-004', studentName: 'সাবরিনা রহমান', feeId: 'FEE-LI-001', feeName: 'গ্রন্থাগার সদস্যপদ ফি', amount: 1200, method: 'Nagad', transactionNo: 'NGD-887766', date: '2026-07-13', remarks: '', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-13T13:10:00' },
+      { receiptNo: 'RCP-20260712-001', studentId: 'EDU-006', studentName: 'নাদিয়া ইসলাম', feeId: 'FEE-AD-001', feeName: 'নতুন ভর্তি ফি', amount: 15000, method: 'কার্ড', transactionNo: 'VISA-4532-XXXX', date: '2026-07-12', remarks: 'Visa Debit', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-12T10:00:00' },
+      { receiptNo: 'RCP-20260711-001', studentId: 'EDU-005', studentName: 'রাকিব হাসান', feeId: 'FEE-EX-001', feeName: 'মিড-টার্ম পরীক্ষা ফি', amount: 2500, method: 'নগদ', transactionNo: '', date: '2026-07-11', remarks: '', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-11T09:30:00' },
+      { receiptNo: 'RCP-20260710-001', studentId: 'EDU-002', studentName: 'ফাতিমা আক্তার', feeId: 'FEE-TU-001', feeName: 'স্নাতক টিউশন ফি', amount: 45000, method: 'অনলাইন', transactionNo: 'NBL-IPG-20260710', date: '2026-07-10', remarks: 'NBL Internet Banking', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-10T15:45:00' },
+      { receiptNo: 'RCP-20260709-001', studentId: 'EDU-003', studentName: 'তানভীর ইবনে আহমেদ', feeId: 'FEE-TU-001', feeName: 'স্নাতক টিউশন ফি', amount: 45000, method: 'ব্যাংক ট্রান্সফার', transactionNo: 'DBBL-20260709-1122', date: '2026-07-09', remarks: 'Dutch-Bangla Bank', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-09T11:00:00' },
+      { receiptNo: 'RCP-20260708-001', studentId: 'EDU-001', studentName: 'মোহাম্মদ রাহুল হোসেন', feeId: 'FEE-TU-001', feeName: 'স্নাতক টিউশন ফি', amount: 22500, method: 'bKash', transactionNo: '7A1B3C5D', date: '2026-07-08', remarks: 'আংশিক পরিশোধ', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-08T14:30:00' },
+      { receiptNo: 'RCP-20260707-001', studentId: 'EDU-004', studentName: 'সাবরিনা রহমান', feeId: 'FEE-AD-001', feeName: 'নতুন ভর্তি ফি', amount: 15000, method: 'নগদ', transactionNo: '', date: '2026-07-07', remarks: '', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-07T10:15:00' },
+      { receiptNo: 'RCP-20260706-001', studentId: 'EDU-006', studentName: 'নাদিয়া ইসলাম', feeId: 'FEE-TU-001', feeName: 'স্নাতক টিউশন ফি', amount: 45000, method: 'bKash', transactionNo: '5E6F7G8H', date: '2026-07-06', remarks: '', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-06T09:00:00' },
+      { receiptNo: 'RCP-20260705-001', studentId: 'EDU-005', studentName: 'রাকিব হাসান', feeId: 'FEE-LB-001', feeName: 'কম্পিউটার ল্যাব ফি', amount: 5000, method: 'Nagad', transactionNo: 'NGD-112233', date: '2026-07-05', remarks: '', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-05T12:45:00' },
+      { receiptNo: 'RCP-20260704-001', studentId: 'EDU-002', studentName: 'ফাতিমা আক্তার', feeId: 'FEE-EX-001', feeName: 'মিড-টার্ম পরীক্ষা ফি', amount: 2500, method: 'কার্ড', transactionNo: 'MC-5678-XXXX', date: '2026-07-04', remarks: 'Mastercard', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-04T16:30:00' },
+      { receiptNo: 'RCP-20260703-001', studentId: 'EDU-003', studentName: 'তানভীর ইবনে আহমেদ', feeId: 'FEE-AD-001', feeName: 'নতুন ভর্তি ফি', amount: 15000, method: 'অনলাইন', transactionNo: 'NBL-IPG-20260703', date: '2026-07-03', remarks: '', processedBy: 'প্রফেসর ড. রফিক', processedAt: '2026-07-03T11:20:00' }
+    ];
+  }
+
+  /* ==============================
+     HELPERS
+     ============================== */
+  function banglaNum(str) {
+    var map = { '0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯' };
+    return String(str).replace(/[0-9]/g, function (d) { return map[d]; });
+  }
+
+  function todayStr() { return new Date().toISOString().slice(0, 10); }
+
+  var methodColors = {
+    'নগদ': { bg: '#dcfce7', text: '#198754', icon: 'bi-cash-stack' },
+    'bKash': { bg: '#fce4ec', text: '#e91e63', icon: 'bi-phone' },
+    'Nagad': { bg: '#fff3e0', text: '#ff9800', icon: 'bi-wallet2' },
+    'ব্যাংক ট্রান্সফার': { bg: '#e3f2fd', text: '#1976d2', icon: 'bi-bank' },
+    'কার্ড': { bg: '#ede7f6', text: '#7c4dff', icon: 'bi-credit-card' },
+    'অনলাইন': { bg: '#e0f7fa', text: '#00897b', icon: 'bi-globe' }
+  };
+
+  function getMethodStyle(method) {
+    return methodColors[method] || { bg: '#f0f0f0', text: '#6c757d', icon: 'bi-question-circle' };
+  }
+
+  /* ==============================
+     STATE
+     ============================== */
+  var allPayments = [];
+  var filteredPayments = [];
+  var currentPage = 1;
+
+  /* ==============================
+     INIT
+     ============================== */
+  function init() {
+    allPayments = getPayments();
+    filteredPayments = allPayments.slice();
+    applySort();
+    renderAll();
+  }
+
+  function renderAll() {
+    renderSummaryCards();
+    renderMethodChips();
+    renderTable();
+    renderDailyChart();
+    renderMethodBreakdown();
+    updateActiveFilters();
+  }
+
+  /* ==============================
+     SUMMARY CARDS
+     ============================== */
+  function renderSummaryCards() {
+    var total = filteredPayments.length;
+    var totalAmt = filteredPayments.reduce(function (s, p) { return s + p.amount; }, 0);
+    var students = {};
+    filteredPayments.forEach(function (p) { students[p.studentId] = true; });
+    var today = todayStr();
+    var todayAmt = filteredPayments.filter(function (p) { return p.date === today; })
+      .reduce(function (s, p) { return s + p.amount; }, 0);
+
+    $('#totalTransactions').text(banglaNum(total));
+    $('#totalAmount').text('৳' + banglaNum(totalAmt.toLocaleString()));
+    $('#uniqueStudents').text(banglaNum(Object.keys(students).length));
+    $('#todayTotal').text('৳' + banglaNum(todayAmt.toLocaleString()));
+  }
+
+  /* ==============================
+     METHOD CHIPS
+     ============================== */
+  function renderMethodChips() {
+    var counts = {};
+    filteredPayments.forEach(function (p) {
+      counts[p.method] = (counts[p.method] || 0) + 1;
+    });
+
+    var $chips = $('#methodChips');
+    $chips.empty();
+    $chips.append('<span class="filter-chip active" data-method="">সব <span class="chip-count">' + banglaNum(filteredPayments.length) + '</span></span>');
+
+    Object.keys(methodColors).forEach(function (method) {
+      if (counts[method]) {
+        var style = getMethodStyle(method);
+        $chips.append(
+          '<span class="filter-chip" data-method="' + method + '">' +
+            '<i class="bi ' + style.icon + '" style="color:' + style.text + '"></i> ' + method +
+            ' <span class="chip-count">' + banglaNum(counts[method]) + '</span>' +
+          '</span>'
+        );
+      }
+    });
+  }
+
+  $(document).on('click', '.filter-chip', function () {
+    var method = $(this).data('method');
+    $('.filter-chip').removeClass('active');
+    $(this).addClass('active');
+
+    if (method) {
+      filteredPayments = allPayments.filter(function (p) { return p.method === method; });
+    } else {
+      filteredPayments = allPayments.slice();
+    }
+
+    // Re-apply other filters
+    applySearchFilter();
+    applyDateFilter();
+    applySort();
+    currentPage = 1;
+    renderSummaryCards();
+    renderMethodChips();
+    renderTable();
+    renderDailyChart();
+    renderMethodBreakdown();
+  });
+
+  /* ==============================
+     FILTERS
+     ============================== */
+  function applySearchFilter() {
+    var query = $('#searchInput').val().trim().toLowerCase();
+    if (!query) return;
+    filteredPayments = filteredPayments.filter(function (p) {
+      var student = getStudentById(p.studentId);
+      var roll = student ? student.roll : '';
+      return p.receiptNo.toLowerCase().includes(query) ||
+             p.studentName.toLowerCase().includes(query) ||
+             p.feeName.toLowerCase().includes(query) ||
+             roll.toLowerCase().includes(query) ||
+             (p.transactionNo && p.transactionNo.toLowerCase().includes(query));
+    });
+  }
+
+  function applyDateFilter() {
+    var from = $('#dateFrom').val();
+    var to = $('#dateTo').val();
+    if (from) filteredPayments = filteredPayments.filter(function (p) { return p.date >= from; });
+    if (to) filteredPayments = filteredPayments.filter(function (p) { return p.date <= to; });
+  }
+
+  function applySort() {
+    var sort = $('#sortBy').val();
+    filteredPayments.sort(function (a, b) {
+      switch (sort) {
+        case 'date-desc': return new Date(b.date) - new Date(a.date);
+        case 'date-asc': return new Date(a.date) - new Date(b.date);
+        case 'amount-desc': return b.amount - a.amount;
+        case 'amount-asc': return a.amount - b.amount;
+        case 'name-asc': return a.studentName.localeCompare(b.studentName);
+        default: return new Date(b.date) - new Date(a.date);
+      }
+    });
+  }
+
+  $('#applyFilterBtn').on('click', function () {
+    filteredPayments = allPayments.slice();
+
+    // Reset method chip to "all"
+    var activeMethod = $('.filter-chip.active').data('method');
+    if (activeMethod) {
+      filteredPayments = allPayments.filter(function (p) { return p.method === activeMethod; });
+    }
+
+    applySearchFilter();
+    applyDateFilter();
+    applySort();
+    currentPage = 1;
+    renderAll();
+    window.showToast('ফিল্টার প্রয়োগ করা হয়েছে', 'info');
+  });
+
+  $('#resetFilterBtn').on('click', function () {
+    $('#searchInput').val('');
+    $('#dateFrom').val('');
+    $('#dateTo').val('');
+    $('#methodFilter').val('');
+    filteredPayments = allPayments.slice();
+    $('.filter-chip').removeClass('active');
+    $('.filter-chip[data-method=""]').addClass('active');
+    applySort();
+    currentPage = 1;
+    renderAll();
+    window.showToast('ফিল্টার রিসেট করা হয়েছে', 'info');
+  });
+
+  $('#searchInput').on('keyup', function (e) {
+    if (e.key === 'Enter') $('#applyFilterBtn').click();
+  });
+
+  $('#sortBy').on('change', function () {
+    applySort();
+    renderTable();
+  });
+
+  function updateActiveFilters() {
+    var $filters = $('#activeFilters');
+    $filters.empty();
+    var hasFilter = false;
+
+    if ($('#searchInput').val()) {
+      hasFilter = true;
+      $filters.append('<span class="badge bg-primary d-flex align-items-center gap-1 py-2 px-3">খুঁজুন: "' + $('#searchInput').val() + '" <button class="btn-close btn-close-white" style="font-size:0.6rem" onclick="$(\'#searchInput\').val(\'\');$(\'#applyFilterBtn\').click()"></button></span>');
+    }
+    if ($('#dateFrom').val()) {
+      hasFilter = true;
+      $filters.append('<span class="badge bg-info d-flex align-items-center gap-1 py-2 px-3">থেকে: ' + banglaNum($('#dateFrom').val()) + ' <button class="btn-close btn-close-white" style="font-size:0.6rem" onclick="$(\'#dateFrom\').val(\'\');$(\'#applyFilterBtn\').click()"></button></span>');
+    }
+    if ($('#dateTo').val()) {
+      hasFilter = true;
+      $filters.append('<span class="badge bg-info d-flex align-items-center gap-1 py-2 px-3">পর্যন্ত: ' + banglaNum($('#dateTo').val()) + ' <button class="btn-close btn-close-white" style="font-size:0.6rem" onclick="$(\'#dateTo\').val(\'\');$(\'#applyFilterBtn\').click()"></button></span>');
+    }
+
+    $filters.toggle(hasFilter);
+  }
+
+  /* ==============================
+     TABLE
+     ============================== */
+  function renderTable() {
+    var $tbody = $('#historyTbody');
+    $tbody.empty();
+
+    if (filteredPayments.length === 0) {
+      $('#emptyState').show();
+      $tbody.closest('.table-responsive').hide();
+      $('#paginationArea').hide();
+      $('#resultCount').text('০টি ফলাফল');
+      return;
+    }
+
+    $('#emptyState').hide();
+    $tbody.closest('.table-responsive').show();
+    $('#paginationArea').show();
+
+    var totalPages = Math.ceil(filteredPayments.length / ITEMS_PER_PAGE);
+    if (currentPage > totalPages) currentPage = totalPages;
+    var start = (currentPage - 1) * ITEMS_PER_PAGE;
+    var pageData = filteredPayments.slice(start, start + ITEMS_PER_PAGE);
+
+    $('#resultCount').text(banglaNum(filteredPayments.length) + 'টি ফলাফল');
+    $('#pageInfo').text(
+      banglaNum(filteredPayments.length) + 'টির মধ্যে ' +
+      banglaNum(start + 1) + '–' +
+      banglaNum(Math.min(start + ITEMS_PER_PAGE, filteredPayments.length)) +
+      ' দেখাচ্ছে'
+    );
+
+    // Group by date
+    var lastDate = '';
+    pageData.forEach(function (p, idx) {
+      var student = getStudentById(p.studentId);
+      var roll = student ? student.roll : '-';
+      var style = getMethodStyle(p.method);
+      var globalIdx = start + idx;
+
+      // Date group header
+      if (p.date !== lastDate) {
+        var dateLabel = banglaNum(p.date);
+        var d = new Date(p.date);
+        var days = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+        dateLabel += ' (' + days[d.getDay()] + ')';
+        $tbody.append('<tr><td colspan="9" class="day-group-header"><i class="bi bi-calendar3 me-1"></i>' + dateLabel + '</td></tr>');
+        lastDate = p.date;
+      }
+
+      $tbody.append(
+        '<tr class="payment-row" data-idx="' + globalIdx + '">' +
+          '<td><button class="btn btn-xs btn-outline-primary expand-btn" title="বিস্তারিত"><i class="bi bi-chevron-down"></i></button></td>' +
+          '<td><span class="receipt-mini"><i class="bi bi-receipt"></i>' + p.receiptNo + '</span></td>' +
+          '<td><div class="d-flex align-items-center gap-2">' +
+            '<img src="https://randomuser.me/api/portraits/lego/' + (p.studentId.charCodeAt(p.studentId.length-1) % 10) + '.jpg" width="28" height="28" class="rounded-circle" />' +
+            '<span class="fw-semibold small">' + p.studentName + '</span>' +
+          '</div></td>' +
+          '<td class="text-muted small">' + roll + '</td>' +
+          '<td class="small">' + p.feeName + '</td>' +
+          '<td class="fw-bold">' + banglaNum(p.amount.toLocaleString()) + '</td>' +
+          '<td><span class="method-badge" style="background:' + style.bg + ';color:' + style.text + '"><i class="bi ' + style.icon + '"></i> ' + p.method + '</span></td>' +
+          '<td class="text-muted small">' + banglaNum(p.date) + '</td>' +
+          '<td><button class="btn btn-xs btn-outline-primary detail-btn" data-idx="' + globalIdx + '" title="বিস্তারিত"><i class="bi bi-eye-fill"></i></button></td>' +
+        '</tr>' +
+        '<tr class="payment-row-detail" data-detail="' + globalIdx + '">' +
+          '<td colspan="9">' +
+            '<div class="d-flex flex-wrap gap-4 py-2 px-3">' +
+              '<div><small class="text-muted d-block">রিসিট</small><strong>' + p.receiptNo + '</strong></div>' +
+              '<div><small class="text-muted d-block">শিক্ষার্থী</small><strong>' + p.studentName + ' (' + p.studentId + ')</strong></div>' +
+              '<div><small class="text-muted d-block">ফি কোড</small><strong>' + (p.feeId || '-') + '</strong></div>' +
+              '<div><small class="text-muted d-block">পরিমাণ</small><strong class="text-success">' + banglaNum(p.amount.toLocaleString()) + ' ৳</strong></div>' +
+              '<div><small class="text-muted d-block">পদ্ধতি</small><strong>' + p.method + '</strong></div>' +
+              (p.transactionNo ? '<div><small class="text-muted d-block">ট্রানজেকশন</small><strong>' + p.transactionNo + '</strong></div>' : '') +
+              '<div><small class="text-muted d-block">সময়</small><strong>' + (p.processedAt ? new Date(p.processedAt).toLocaleTimeString('bn-BD') : '-') + '</strong></div>' +
+              '<div><small class="text-muted d-block">প্রক্রিয়াকারী</small><strong>' + (p.processedBy || '-') + '</strong></div>' +
+              (p.remarks ? '<div><small class="text-muted d-block">মন্তব্য</small><strong>' + p.remarks + '</strong></div>' : '') +
+            '</div>' +
+          '</td>' +
+        '</tr>'
+      );
+    });
+
+    renderPagination(totalPages);
+  }
+
+  // Expand row
+  $(document).on('click', '.expand-btn', function () {
+    var $row = $(this).closest('.payment-row');
+    var idx = $row.data('idx');
+    var $detail = $('tr[data-detail="' + idx + '"]');
+    $detail.toggleClass('show');
+    $(this).find('i').toggleClass('bi-chevron-down bi-chevron-up');
+  });
+
+  // Detail modal
+  $(document).on('click', '.detail-btn', function () {
+    var idx = $(this).data('idx');
+    var p = filteredPayments[idx];
+    if (!p) return;
+
+    var student = getStudentById(p.studentId);
+    var roll = student ? student.roll : '-';
+    var dept = student ? student.dept : '-';
+    var style = getMethodStyle(p.method);
+
+    var html =
+      '<div class="mb-3 pb-3 border-bottom">' +
+        '<div class="d-flex align-items-center gap-3">' +
+          '<img src="https://randomuser.me/api/portraits/lego/' + (p.studentId.charCodeAt(p.studentId.length-1) % 10) + '.jpg" width="48" height="48" class="rounded-circle" />' +
+          '<div><h5 class="fw-bold mb-0">' + p.studentName + '</h5><small class="text-muted">' + p.studentId + ' | ' + roll + ' | ' + dept + '</small></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="row g-3">' +
+        '<div class="col-6"><small class="text-muted d-block">রিসিট নং</small><strong>' + p.receiptNo + '</strong></div>' +
+        '<div class="col-6"><small class="text-muted d-block">তারিখ</small><strong>' + banglaNum(p.date) + '</strong></div>' +
+        '<div class="col-6"><small class="text-muted d-block">ফি</small><strong>' + p.feeName + '</strong></div>' +
+        '<div class="col-6"><small class="text-muted d-block">ফি কোড</small><strong>' + (p.feeId || '-') + '</strong></div>' +
+        '<div class="col-6"><small class="text-muted d-block">পরিমাণ</small><strong class="text-success fs-5">' + banglaNum(p.amount.toLocaleString()) + ' ৳</strong></div>' +
+        '<div class="col-6"><small class="text-muted d-block">পদ্ধতি</small><span class="method-badge" style="background:' + style.bg + ';color:' + style.text + '"><i class="bi ' + style.icon + '"></i> ' + p.method + '</span></div>' +
+        (p.transactionNo ? '<div class="col-12"><small class="text-muted d-block">ট্রানজেকশন/রেফারেন্স</small><strong>' + p.transactionNo + '</strong></div>' : '') +
+        '<div class="col-6"><small class="text-muted d-block">প্রক্রিয়াকরণের সময়</small><strong>' + (p.processedAt ? new Date(p.processedAt).toLocaleString('bn-BD') : '-') + '</strong></div>' +
+        '<div class="col-6"><small class="text-muted d-block">প্রক্রিয়াকারী</small><strong>' + (p.processedBy || '-') + '</strong></div>' +
+        (p.remarks ? '<div class="col-12"><small class="text-muted d-block">মন্তব্য</small><strong>' + p.remarks + '</strong></div>' : '') +
+      '</div>';
+
+    $('#detailModalBody').html(html);
+    var modal = new bootstrap.Modal(document.getElementById('detailModal'));
+    modal.show();
+  });
+
+  /* ==============================
+     PAGINATION
+     ============================== */
+  function renderPagination(totalPages) {
+    var $pag = $('#pagination');
+    $pag.empty();
+
+    $pag.append('<li class="page-item ' + (currentPage <= 1 ? 'disabled' : '') + '"><a class="page-link" href="#" data-page="prev">পূর্ববর্তী</a></li>');
+
+    var startP = Math.max(1, currentPage - 2);
+    var endP = Math.min(totalPages, startP + 4);
+    startP = Math.max(1, endP - 4);
+
+    for (var i = startP; i <= endP; i++) {
+      $pag.append('<li class="page-item ' + (i === currentPage ? 'active' : '') + '"><a class="page-link" href="#" data-page="' + i + '">' + banglaNum(i) + '</a></li>');
+    }
+
+    $pag.append('<li class="page-item ' + (currentPage >= totalPages ? 'disabled' : '') + '"><a class="page-link" href="#" data-page="next">পরবর্তী</a></li>');
+  }
+
+  $(document).on('click', '#pagination .page-link', function (e) {
+    e.preventDefault();
+    var page = $(this).data('page');
+    var totalPages = Math.ceil(filteredPayments.length / ITEMS_PER_PAGE);
+
+    if (page === 'prev') currentPage = Math.max(1, currentPage - 1);
+    else if (page === 'next') currentPage = Math.min(totalPages, currentPage + 1);
+    else currentPage = parseInt(page);
+
+    renderTable();
+    $('html, body').animate({ scrollTop: $('#historyTable').offset().top - 100 }, 300);
+  });
+
+  /* ==============================
+     DAILY CHART
+     ============================== */
+  function renderDailyChart() {
+    var dailyMap = {};
+    filteredPayments.forEach(function (p) {
+      dailyMap[p.date] = (dailyMap[p.date] || 0) + p.amount;
+    });
+
+    var dates = Object.keys(dailyMap).sort().slice(-14);
+    var maxVal = Math.max.apply(null, dates.map(function (d) { return dailyMap[d]; })) || 1;
+
+    var $chart = $('#dailyChart');
+    var $labels = $('#dailyLabels');
+    $chart.empty();
+    $labels.empty();
+
+    dates.forEach(function (date) {
+      var val = dailyMap[date];
+      var pct = (val / maxVal) * 100;
+      var d = new Date(date);
+      var dayName = ['র','স','ম','ব','ব','শ','শ'][d.getDay()];
+      var isToday = date === todayStr();
+
+      $chart.append(
+        '<div class="flex-grow-1 d-flex flex-column align-items-center justify-content-end h-100">' +
+          '<small class="fw-bold small mb-1" style="font-size:0.65rem;color:#495057">' + banglaNum(val.toLocaleString()) + '</small>' +
+          '<div style="width:100%;max-width:40px;height:' + pct + '%;background:' + (isToday ? '#198754' : '#0d6efd') + ';border-radius:4px 4px 0 0;transition:height 0.5s;min-height:4px"></div>' +
+        '</div>'
+      );
+      $labels.append('<div class="flex-grow-1 text-center">' + dayName + '<br>' + banglaNum(d.getDate()) + '</div>');
+    });
+  }
+
+  /* ==============================
+     METHOD BREAKDOWN
+     ============================== */
+  function renderMethodBreakdown() {
+    var methodTotals = {};
+    var methodCounts = {};
+    filteredPayments.forEach(function (p) {
+      methodTotals[p.method] = (methodTotals[p.method] || 0) + p.amount;
+      methodCounts[p.method] = (methodCounts[p.method] || 0) + 1;
+    });
+
+    var $bd = $('#methodBreakdown');
+    $bd.empty();
+    var total = filteredPayments.reduce(function (s, p) { return s + p.amount; }, 0) || 1;
+
+    Object.keys(methodColors).forEach(function (method) {
+      if (!methodTotals[method]) return;
+      var style = getMethodStyle(method);
+      var pct = Math.round((methodTotals[method] / total) * 100);
+
+      $bd.append(
+        '<div class="mb-3">' +
+          '<div class="d-flex justify-content-between align-items-center mb-1">' +
+            '<span class="small fw-semibold d-flex align-items-center gap-1">' +
+              '<i class="bi ' + style.icon + '" style="color:' + style.text + '"></i>' + method +
+            '</span>' +
+            '<span class="small text-muted">' + banglaNum(methodCounts[method]) + 'টি | ৳' + banglaNum(methodTotals[method].toLocaleString()) + '</span>' +
+          '</div>' +
+          '<div class="progress" style="height:8px;border-radius:4px">' +
+            '<div class="progress-bar" style="width:' + pct + '%;background:' + style.text + ';border-radius:4px"></div>' +
+          '</div>' +
+        '</div>'
+      );
+    });
+
+    if (filteredPayments.length === 0) {
+      $bd.html('<div class="text-center text-muted py-3"><small>ডেটা নেই</small></div>');
+    }
+  }
+
+  /* ==============================
+     EXPORT
+     ============================== */
+  $('#exportCsvBtn').on('click', function () {
+    if (filteredPayments.length === 0) { window.showToast('এক্সপোর্ট করার মতো ডেটা নেই', 'warning'); return; }
+
+    var csv = '\uFEFFরিসিট নং,শিক্ষার্থী,শিক্ষার্থী আইডি,ফি,পরিমাণ,পদ্ধতি,ট্রানজেকশন,তারিখ,মন্তব্য,প্রক্রিয়াকারী\n';
+    filteredPayments.forEach(function (p) {
+      var student = getStudentById(p.studentId);
+      csv += [
+        p.receiptNo, p.studentName, p.studentId, p.feeName, p.amount,
+        p.method, p.transactionNo || '', p.date, p.remarks || '', p.processedBy || ''
+      ].map(function (f) { return '"' + String(f).replace(/"/g, '""') + '"'; }).join(',') + '\n';
+    });
+
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'fee_history_' + todayStr() + '.csv';
+    link.click();
+    window.showToast('CSV ফাইল ডাউনলোড হচ্ছে', 'success');
+  });
+
+  $('#exportPdfBtn').on('click', function () {
+    window.print();
+  });
+
+  /* ==============================
+     REFRESH
+     ============================== */
+  $('#refreshBtn').on('click', function () {
+    allPayments = getPayments();
+    filteredPayments = allPayments.slice();
+    $('#searchInput').val('');
+    $('#dateFrom').val('');
+    $('#dateTo').val('');
+    $('#methodFilter').val('');
+    $('.filter-chip').removeClass('active');
+    $('.filter-chip[data-method=""]').addClass('active');
+    applySort();
+    currentPage = 1;
+    renderAll();
+    window.showToast('ডেটা রিফ্রেশ করা হয়েছে', 'info');
+  });
+
+  /* ==============================
+     START
+     ============================== */
+  init();
+
+});
+</script>
+</body>
+</html>
